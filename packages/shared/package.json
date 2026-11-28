@@ -1,0 +1,19 @@
+{
+  "name": "@peng/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "API contract, country metadata, cost model, wage fallback and budget fit.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vp test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

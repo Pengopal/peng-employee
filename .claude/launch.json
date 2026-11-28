@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "peng-employee-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@peng/web", "dev"],
+      "port": 5190
+    },
+    {
+      "name": "peng-employee-api",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@peng/api", "dev"],
+      "port": 8787
+    }
+  ]
+}

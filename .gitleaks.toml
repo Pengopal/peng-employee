@@ -1,0 +1,19 @@
+# gitleaks config: default rules plus the key formats this app uses.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "groq-api-key"
+description = "Groq API key"
+regex = '''gsk_[A-Za-z0-9]{40,}'''
+keywords = ["gsk_"]
+
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''sk-or-v1-[a-f0-9]{40,}'''
+keywords = ["sk-or-"]
+
+[allowlist]
+description = "Placeholders in example files"
+regexes = ['''replace-me''']

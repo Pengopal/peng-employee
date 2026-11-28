@@ -1,0 +1,22 @@
+{
+  "name": "@peng/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Country-pack data import, embeddings, golden-set eval, repo and security checks.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vp test --passWithNoTests"
+  },
+  "dependencies": {
+    "@peng/db": "workspace:*",
+    "@peng/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

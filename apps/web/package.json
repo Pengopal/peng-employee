@@ -1,0 +1,27 @@
+{
+  "name": "@peng/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React app: intake flow and hiring plan page.",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev --port 5190",
+    "build": "tsc -b && vp build",
+    "test": "vp test --passWithNoTests",
+    "preview": "vp preview"
+  },
+  "dependencies": {
+    "@peng/shared": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
