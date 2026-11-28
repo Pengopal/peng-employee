@@ -5,14 +5,21 @@
   "description": "Drizzle schema and migrations for Cloudflare D1 (SQLite).",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./test": "./src/test-db.ts"
   },
   "scripts": {
-    "test": "vp test --passWithNoTests"
+    "test": "vp test",
+    "db:generate": "drizzle-kit generate"
   },
-  "dependencies": {},
+  "dependencies": {
+    "drizzle-orm": "catalog:"
+  },
   "devDependencies": {
+    "@cloudflare/workers-types": "catalog:",
+    "@libsql/client": "catalog:",
     "@types/node": "catalog:",
+    "drizzle-kit": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   }
