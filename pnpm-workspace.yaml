@@ -10,14 +10,21 @@ catalog:
   csv-parse: 7.0.3
   drizzle-kit: 0.31.11
   drizzle-orm: 0.45.4
+  hono: 4.13.23
+  nanoid: 6.0.2
   esbuild: 0.28.2
   tsx: 4.23.15
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
+  wrangler: 4.169.1
   zod: ^4.6.7
 
 catalogMode: prefer
 
 overrides:
   vite@*: 'catalog:'
+
+# Packages allowed to run install scripts. workerd fetches the local Workers runtime used by wrangler dev.
+onlyBuiltDependencies:
+  - workerd
