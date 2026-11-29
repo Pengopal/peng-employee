@@ -91,6 +91,9 @@ describe('parseGb places', () => {
     expect(place('Glasgow')).toMatchObject({ regionCode: 'S92000003' });
     expect(place('Richmond upon Thames')).toMatchObject({ regionCode: 'E12000007' });
   });
+  it('English region from the electoral region, not the index region column (wrong for Bristol)', () => {
+    expect(place('Bristol')).toMatchObject({ regionCode: 'E12000009', regionName: 'South West' });
+  });
   it('Wales and Scotland by country', () => {
     expect(place('Cardiff')).toMatchObject({ regionCode: 'W92000004', regionName: 'Wales' });
   });
@@ -126,9 +129,13 @@ describe.skipIf(!existsSync(`${raw}${GB_FILES.wages}.xlsx`))('the real UK files'
       expect(regions).toContain(code);
     }
   });
-  it('Leeds is in Yorkshire', () => {
-    expect(real.places.find((pl) => pl.name === 'Leeds')).toMatchObject({
-      regionCode: 'E12000003',
-    });
+  it('cities land in their own regions', () => {
+    const region = (name: string) => real.places.find((pl) => pl.name === name)?.regionCode;
+    expect(region('Leeds')).toBe('E12000003');
+    expect(region('Bristol')).toBe('E12000009');
+    expect(region('York')).toBe('E12000003');
+    expect(region('Leicester')).toBe('E12000004');
+    expect(region('Newcastle upon Tyne')).toBe('E12000001');
+    expect(region('Norwich')).toBe('E12000006');
   });
 });

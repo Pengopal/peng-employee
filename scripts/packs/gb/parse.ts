@@ -148,32 +148,34 @@ export function placeName(name: string): string {
 }
 
 /**
- * Built-up areas (2022) from the Index of Place Names, one per area code. The index gives the English region only
- * on locality rows, so each council's region is learned from those, and a built-up area takes its council's.
+ * A row's region. Wales and Scotland by country. England by the European Electoral Region, whose nine codes
+ * (E15000001–9) are the nine English regions (E12000001–9) in the same order. The index's own region column
+ * (`rgn23cd`) is not used: it is blank on built-up-area rows and says "North East" for many unitary authorities,
+ * Bristol and York among them.
  */
+function rowRegion(r: Record<string, string>): string | null {
+  const country = COUNTRY_REGION[clean(r['ctry23nm'])];
+  if (country) return country;
+  const eer = /^E1500000([1-9])$/.exec(clean(r['eer23cd']));
+  return eer ? `E1200000${eer[1]}` : null;
+}
+
+/** Built-up areas (2022) from the Index of Place Names, one per area code, in the region most of its rows give. */
 async function parsePlaces(dir: string): Promise<ParsedPlace[]> {
-  const ladRegion = new Map<string, string>();
-  const buas = new Map<string, { name: string; country: string; lads: string[] }>();
+  const buas = new Map<string, { name: string; regions: Map<string, number> }>();
   for await (const r of streamCsv(required(dir, GB_FILES.places), 'latin1')) {
-    const lad = clean(r['lad23cd']);
-    const rgn = clean(r['rgn23cd']);
-    if (/^E12\d{6}$/.test(rgn) && lad) ladRegion.set(lad, rgn);
     if (clean(r['descnm']) !== 'BUA') continue;
     const bua = clean(r['bua22cd']);
     if (!/^[EWS]\d{8}$/.test(bua)) continue;
-    const b = buas.get(bua) ?? {
-      name: placeName(r['place23nm']!),
-      country: clean(r['ctry23nm']),
-      lads: [],
-    };
-    b.lads.push(lad);
+    const b = buas.get(bua) ?? { name: placeName(r['place23nm']!), regions: new Map() };
+    const region = rowRegion(r);
+    if (region) b.regions.set(region, (b.regions.get(region) ?? 0) + 1);
     buas.set(bua, b);
   }
 
   const places: ParsedPlace[] = [];
   for (const [bua, b] of buas) {
-    const region =
-      COUNTRY_REGION[b.country] ?? b.lads.map((l) => ladRegion.get(l)).find((x) => x !== undefined);
+    const region = [...b.regions].sort((x, y) => y[1] - x[1])[0]?.[0];
     if (!region || !b.name) continue;
     places.push({
       id: `gb-${bua}`,

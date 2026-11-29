@@ -95,8 +95,10 @@ Notes on the United Kingdom files:
   falls back to. There is no smaller area level.
 - ASHE hides weak estimates with `x`; they become "no number". Often the median is hidden but the mean is not, and
   the plan then shows the mean. Low and high are the 10th and 90th percentiles. Hourly pay excludes overtime.
-- Places are the 2022 built-up areas in the index, one per area code. The index gives the English region only on
-  locality rows, so each council's region is learned from those. London as a whole and the six cities of Northern
+- Places are the 2022 built-up areas in the index, one per area code. **Do not use the index's `rgn23cd` column**:
+  it is blank on built-up-area rows and says "North East" for many unitary authorities (Bristol, York, Leicester and
+  others). The English region comes from the European Electoral Region (`eer23cd`, E15000001–9), which matches the
+  nine regions one to one. Wales and Scotland come from the country column. London as a whole and the six cities of Northern
   Ireland are added by hand in `packs/gb/parse.ts`, because the index splits London by borough and covers Great
   Britain only. The index has no population, so search results are in name order.
 - Employer cost rates (`packages/shared/src/cost/gb.ts`) come from GOV.UK pages, not from a file.
