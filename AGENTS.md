@@ -70,6 +70,7 @@ Vite+ is a project dev dependency. Without the global `vp` CLI, prefix commands 
 | LLM providers and fallback            | `apps/api/src/llm/`                                                  |
 | Prompts                               | `apps/api/src/services/industry.ts`, `apps/api/src/services/plan.ts` |
 | Country data parsers                  | `scripts/packs/<country>/parse.ts`                                   |
+| Raw data files, URLs and licences     | `scripts/SOURCES.md`                                                 |
 | Security headers for the site         | `apps/web/public/_headers`                                           |
 
 ## Never

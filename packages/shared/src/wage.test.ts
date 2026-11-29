@@ -11,6 +11,8 @@ const row = (geoLevel: WageRow['geoLevel'], geoCode: string, median: number | nu
   average: null,
   isAnnual: false,
   comment: null,
+  source: null,
+  refPeriod: null,
 });
 
 const nat = row('national', 'CA', 20);
@@ -48,6 +50,12 @@ describe('pickWage', () => {
   });
   it('no usable row → null', () => {
     expect(pickWage(set([{ ...nat, median: null }]), w)).toBeNull();
+  });
+  it('row source and period override the set', () => {
+    const lfs = { ...nat, source: 'Job Bank (Labour Force Survey)', refPeriod: '2024-2025' };
+    const wage = pickWage(set([lfs]), w)!;
+    expect(wage.source).toBe('Job Bank (Labour Force Survey)');
+    expect(wage.refPeriod).toBe('2024-2025');
   });
   it('carries source and refPeriod', () => {
     const wage = pickWage(set([nat]), w)!;

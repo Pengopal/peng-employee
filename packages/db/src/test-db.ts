@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createClient } from '@libsql/client';
+import { createClient, type Client } from '@libsql/client';
 import { drizzle, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import type { Schema } from './client.ts';
 import * as schema from './schema.ts';
 
-export type TestDb = LibSQLDatabase<Schema>;
+export type TestDb = LibSQLDatabase<Schema> & { $client: Client };
 
 const MIGRATIONS = fileURLToPath(new URL('../migrations/', import.meta.url));
 

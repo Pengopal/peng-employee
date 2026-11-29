@@ -1,0 +1,23 @@
+﻿Level,Code - NOC 2021 V1.0,Class title,Element Type Label English,Element Description English
+5,63202,Bakers,Illustrative example(s),baker 
+5,63202,Bakers,Illustrative example(s),baker apprentice 
+5,63202,Bakers,Illustrative example(s),bakery supervisor 
+5,63202,Bakers,All examples,apprentice baker - retail 
+5,63202,Bakers,All examples,bagel baker 
+5,63202,Bakers,All examples,bagel maker 
+5,63202,Bakers,Exclusion(s),"Bakery machine operator - food and beverage processing  (See 94140 Process control and machine operators, food and beverage processing)"
+5,63202,Bakers,Main duties,This group performs some or all of the following duties: 
+5,63202,Bakers,Main duties,"Prepare dough for pies, bread, rolls and sweet goods, batters for muffins, cookies and cakes and icings and frostings according to recipes or special customer orders "
+5,63202,Bakers,Main duties,Bake mixed doughs and batters 
+5,63202,Bakers,Employment requirements,Completion of secondary school is usually required. 
+5,00010,Legislators,Illustrative example(s),cabinet minister 
+5,00010,Legislators,Illustrative example(s),city councillor 
+5,00010,Legislators,Illustrative example(s),First Nations band chief 
+5,00010,Legislators,All examples,Aboriginal band chief 
+5,00010,Legislators,All examples,Aboriginal band council member 
+5,00010,Legislators,All examples,alderman/woman 
+5,00010,Legislators,Exclusion(s),"Chief executive officer (CEO) - health, education, social and community services and membership organizations  (See 00013 Senior managers - health, education, social and community services and membership organizations)"
+5,00010,Legislators,Main duties,This group performs some or all of the following duties: 
+5,00010,Legislators,Main duties,"Enact, amend or repeal laws and regulations "
+5,00010,Legislators,Main duties,"Participate in developing or amending government policies, programs or procedures "
+5,00010,Legislators,Employment requirements,"Election to a legislative body, or appointment to positions such as senator, lieutenant-governor or governor general, is required. "

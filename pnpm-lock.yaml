@@ -15,12 +15,21 @@ catalogs:
     '@types/node':
       specifier: ^26.6.5
       version: 26.6.11
+    csv-parse:
+      specifier: 7.0.3
+      version: 7.0.3
     drizzle-kit:
       specifier: 0.31.11
       version: 0.31.11
     drizzle-orm:
       specifier: 0.45.4
       version: 0.45.4
+    esbuild:
+      specifier: 0.28.2
+      version: 0.28.2
+    tsx:
+      specifier: 4.23.15
+      version: 4.23.15
     typescript:
       specifier: ^7.0.2
       version: 7.0.2
@@ -41,6 +50,12 @@ importers:
 
   .:
     devDependencies:
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.28.2
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
       vite-plus:
         specifier: 'catalog:'
         version: 1.8.0(@types/node@26.6.11)(@vitest/ui@5.1.1(vitest@5.1.1))(esbuild@0.28.2)(tsx@4.23.15)(typescript@7.0.2)
@@ -147,10 +162,16 @@ importers:
       '@peng/shared':
         specifier: workspace:*
         version: link:../packages/shared
+      csv-parse:
+        specifier: 'catalog:'
+        version: 7.0.3
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@cloudflare/workers-types@5.20261128.1)(@libsql/client@0.18.0)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1414,6 +1435,9 @@ packages:
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
 
+  csv-parse@7.0.3:
+    resolution: {integrity: sha512-YFd3QM/yo17vH91L1IOZuvl09zM0zEEtdfTcOCKWcMdM++MNaQSyp09slXyFCLaPXvHstQFx/xC8myiFHSMUvw==}
+
   dequal@2.0.3:
     resolution: {integrity: sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==}
     engines: {node: '>=6'}
@@ -2639,6 +2663,8 @@ snapshots:
   convert-source-map@2.0.0: {}
 
   csstype@3.2.4: {}
+
+  csv-parse@7.0.3: {}
 
   dequal@2.0.3: {}
 

@@ -51,8 +51,26 @@ Every secret, where it lives in production and how to rotate it is listed in [se
 
 ## Loading data
 
-Data loading is added as the country packs land (plan Tasks 6, 15 and 16). This section will list the exact
-download, load and embed commands per country.
+1. Download the raw files listed in [scripts/SOURCES.md](../scripts/SOURCES.md) into `../peng-data-raw/<pack>/`
+   (next to the repo folder, never inside it), using the local names shown there.
+2. Build the SQL. The loader prints the row writes; each run must stay under 90,000 (D1's free plan allows 100,000
+   per day, and replacing an earlier load costs about the same again).
+
+```bash
+pnpm vp run @peng/scripts#load -- --pack industry --dir ../../peng-data-raw/industry --version NAICS:2022-v1 --out out/industry.sql
+```
+
+```bash
+pnpm vp run @peng/scripts#load -- --pack ca --dir ../../peng-data-raw/ca --version CA:jobbank-2026 --out out/ca.sql
+```
+
+3. Apply it to D1 from `apps/api` (drop `--remote` for the local database):
+
+```bash
+wrangler d1 execute peng --remote --file ../../scripts/out/ca.sql
+```
+
+The US and UK packs and the embedding step are added with plan Tasks 7, 15 and 16.
 
 ## Running
 

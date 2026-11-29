@@ -19,6 +19,7 @@ const insertPlace = (id: string, name: string, nameNormalized: string) =>
     regionName: 'Nova Scotia',
     areaCode: '1210',
     areaName: 'Halifax',
+    population: 1000,
   });
 
 const ftsMatch = async (q: string) =>

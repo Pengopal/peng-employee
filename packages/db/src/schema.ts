@@ -64,6 +64,8 @@ export const place = sqliteTable(
     regionName: text('region_name').notNull(),
     areaCode: text('area_code'),
     areaName: text('area_name'),
+    /** Used to rank autocomplete results; null when the source has none. */
+    population: integer('population'),
   },
   (t) => [
     uniqueIndex('place_id_unique').on(t.id),

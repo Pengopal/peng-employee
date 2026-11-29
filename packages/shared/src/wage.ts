@@ -11,6 +11,10 @@ export interface WageRow {
   average: number | null;
   isAnnual: boolean;
   comment: string | null;
+  /** Overrides the set's source for this row (Job Bank mixes surveys). */
+  source: string | null;
+  /** Overrides the set's reference period for this row. */
+  refPeriod: string | null;
 }
 
 /** All wage rows for one occupation in one country, from one source and period. */
@@ -45,8 +49,8 @@ export function pickWage(
     isAnnual: row.isAnnual,
     geoLevel: row.geoLevel,
     geoName: row.geoName,
-    source: set.source,
-    refPeriod: set.refPeriod,
+    source: row.source ?? set.source,
+    refPeriod: row.refPeriod ?? set.refPeriod,
     comment: row.comment,
   };
 }

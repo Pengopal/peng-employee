@@ -9,6 +9,8 @@
     "build": "vp run -r build"
   },
   "devDependencies": {
+    "esbuild": "catalog:",
+    "tsx": "catalog:",
     "vite-plus": "catalog:"
   },
   "devEngines": {

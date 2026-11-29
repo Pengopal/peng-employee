@@ -15,6 +15,13 @@
       "when": 1795895227818,
       "tag": "0001_place_fts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795936095379,
+      "tag": "0002_place_population",
+      "breakpoints": true
     }
   ]
 }

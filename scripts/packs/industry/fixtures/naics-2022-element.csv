@@ -1,0 +1,15 @@
+﻿Level,Code,Class title,Element Type Label,Element Description
+5,311811,"Bakeries, manufacture of products for retail sale",All examples,"bakeries, baking from flour on the premises, for retail sale (except for immediate consumption)"
+5,311811,"Bakeries, manufacture of products for retail sale",Exclusion(s),"manufacturing bakery products, other than for retail sale (See 311814 Commercial bakeries and frozen bakery product manufacturing (CAN))"
+5,311811,"Bakeries, manufacture of products for retail sale",Exclusion(s),"selling bakery products for immediate consumption (e.g., food court outlets, fast food outlets) (See 722512 Limited-service eating places (CAN))"
+5,311811,"Bakeries, manufacture of products for retail sale",Exclusion(s),"selling bakery products, not manufactured on the premises, not for immediate consumption; or made from prepared doughs, for retail sale (See 445291 Baked goods retailers (US))"
+5,722512,Limited-service eating places,Illustrative example(s),coffee shops
+5,722512,Limited-service eating places,Illustrative example(s),doughnut shops
+5,722512,Limited-service eating places,Illustrative example(s),drive-in restaurants
+5,722512,Limited-service eating places,Illustrative example(s),fast food restaurants
+5,722512,Limited-service eating places,Illustrative example(s),ice cream parlour
+5,722512,Limited-service eating places,Illustrative example(s),soup and sandwich shop
+5,722512,Limited-service eating places,Illustrative example(s),take-out restaurants
+5,722512,Limited-service eating places,All examples,"bakery products, selling for immediate consumption"
+5,722512,Limited-service eating places,All examples,box lunch service
+5,722512,Limited-service eating places,All examples,box lunch stands
