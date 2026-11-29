@@ -10,10 +10,13 @@ const TURNSTILE_STUB = `window.turnstile = {
 
 /**
  * Answers every `/api/*` call with the CA fixtures and remembers created plans, so a shared link opens the
- * same plan. Each test gets its own store.
+ * same plan. `preload` adds saved plans that open by link (`/plan/<id>`). Each test gets its own store.
  */
-export async function mockApi(page: Page): Promise<{ requests: PlanRequest[] }> {
-  const plans = new Map<string, Plan>();
+export async function mockApi(
+  page: Page,
+  preload: Plan[] = [],
+): Promise<{ requests: PlanRequest[] }> {
+  const plans = new Map<string, Plan>(preload.map((p) => [p.id, p]));
   const requests: PlanRequest[] = [];
   const json = (body: unknown, status = 200) => ({
     status,
@@ -33,7 +36,7 @@ export async function mockApi(page: Page): Promise<{ requests: PlanRequest[] }> 
     requests.push(req);
     const plan: Plan = {
       ...caPlan,
-      id: `p_e2e${plans.size}`,
+      id: `p_e2e${requests.length - 1}`,
       mode: req.mode,
       budget: req.budget ?? null,
       teamSize: req.teamSize,

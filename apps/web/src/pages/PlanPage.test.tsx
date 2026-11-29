@@ -205,7 +205,7 @@ describe('PlanPage, United States', () => {
   it('dollars per hour, metro-area wage label and US cost', async () => {
     await show(usPlan);
     const c = within(card('Cooks, Restaurant'));
-    expect(c.getByText('$14.00 – $18.10 – $23.10 /hr')).toBeInTheDocument();
+    expect(c.getByText('$13.24 – $17.70 – $21.39 /hr')).toBeInTheDocument();
     expect(c.getByText(p.geo('area', 'Austin-Round Rock-San Marcos, TX'))).toBeInTheDocument();
     const total = estimateYearlyCost(cooks.wage!, 'full', 'TX', us)!.total;
     expect(c.getByText(p.costPerYear(formatMoney(total, 'US')))).toBeInTheDocument();

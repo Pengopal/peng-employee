@@ -128,4 +128,37 @@ pnpm vp run @peng/api#dev
 ```
 
 Plan creation needs a Turnstile token. Locally, set `TURNSTILE_SECRET` in `.dev.vars` to Cloudflare's always-pass
-test secret `1x0000000000000000000000000000000AA`; any token then passes. The web dev server comes with plan Task 12.
+test secret `1x0000000000000000000000000000000AA`; any token then passes.
+
+**Working on the pages only** — the web dev server reloads as you edit and sends `/api` to the Worker on port 8787,
+so start one of the above first:
+
+```bash
+pnpm vp run @peng/web#dev
+```
+
+## Testing
+
+```bash
+pnpm vp check
+```
+
+```bash
+pnpm vp run -r test
+```
+
+Browser journeys build the site and answer the API with fixtures, so they need no data or keys. Use a browser you
+already have:
+
+```powershell
+$env:PW_CHANNEL = "msedge"; pnpm --filter @peng/web test:e2e
+```
+
+To refresh the README screenshots in `docs/images`, add `$env:SCREENSHOTS = "1"` first.
+
+The golden-set eval needs real vectors and LLM keys: see [eval-results.md](eval-results.md).
+
+## More
+
+- [Adding a country](guides/adding-a-country.md) and [refreshing the data](guides/refreshing-data.md)
+- [API reference](guides/api.md)

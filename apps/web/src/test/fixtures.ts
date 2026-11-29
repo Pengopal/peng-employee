@@ -114,7 +114,7 @@ const usWage = (low: number, median: number, high: number, geoName: string) => (
   comment: null,
 });
 
-/** A ranked United States plan for a taco truck in Austin, with metro-area wages. */
+/** A ranked United States plan for a taco truck in Austin, with the real OEWS May 2025 metro-area wages. */
 export const usPlan: Plan = {
   id: 'p_us123456',
   createdAt: '2026-11-29T12:00:00.000Z',
@@ -138,7 +138,7 @@ export const usPlan: Plan = {
       tier: 'first',
       reason: 'A second cook keeps orders moving while you take payments at the window.',
       suggestedHours: 'full',
-      wage: usWage(14, 18.1, 23.1, 'Austin-Round Rock-San Marcos, TX'),
+      wage: usWage(13.24, 17.7, 21.39, 'Austin-Round Rock-San Marcos, TX'),
     },
     {
       code: '35-3023',
@@ -147,7 +147,7 @@ export const usPlan: Plan = {
       tier: 'next',
       reason: 'Someone at the window lets you stay at the grill during the lunch rush.',
       suggestedHours: 'part',
-      wage: usWage(11.5, 14.2, 17.4, 'Austin-Round Rock-San Marcos, TX'),
+      wage: usWage(10.81, 14.09, 17.73, 'Austin-Round Rock-San Marcos, TX'),
     },
   ],
   dataVersion: 'US:oews-2025',
@@ -190,6 +190,79 @@ export const gbPlan: Plan = {
         comment: null,
       },
     },
+    {
+      code: '6222',
+      title: 'Beauticians and related occupations',
+      whatTheyDo: 'Beauticians give facials, manicures and other beauty treatments.',
+      tier: 'next',
+      reason: 'Nails and facials bring new clients in on quieter weekdays.',
+      suggestedHours: 'part',
+      wage: gbRegionWage(12.72, 12.97),
+    },
+    {
+      code: '4216',
+      title: 'Receptionists',
+      whatTheyDo: 'Receptionists greet clients, answer the phone and keep the booking diary.',
+      tier: 'grow',
+      reason: 'Someone on the desk keeps bookings flowing while every stylist is busy.',
+      suggestedHours: 'part',
+      wage: gbRegionWage(13.15, 13.93),
+    },
   ],
   dataVersion: 'GB:ashe-2026p',
+};
+
+function gbRegionWage(median: number, average: number) {
+  return {
+    low: null,
+    median,
+    high: null,
+    average,
+    isAnnual: false,
+    geoLevel: 'region' as const,
+    geoName: 'Yorkshire and The Humber',
+    source: 'ONS ASHE',
+    refPeriod: '2026 (provisional)',
+    comment: null,
+  };
+}
+
+/** A US plan in budget mode: about $60,000 a year for the Austin taco truck. */
+export const usBudgetPlan: Plan = {
+  ...usPlan,
+  id: 'p_us654321',
+  mode: 'budget',
+  budget: { amount: 60000, period: 'year' },
+  roles: [
+    ...usPlan.roles,
+    {
+      code: '35-1012',
+      title: 'First-Line Supervisors of Food Preparation and Serving Workers',
+      whatTheyDo: 'Supervise workers who prepare and serve food.',
+      tier: 'grow',
+      reason: 'A shift lead can run the truck on days you are buying supplies.',
+      suggestedHours: 'full',
+      wage: usWage(14.53, 19.55, 32.55, 'Austin-Round Rock-San Marcos, TX'),
+    },
+  ],
+};
+
+export const austin: Place = {
+  id: 'us-4805000',
+  country: 'US',
+  name: 'Austin',
+  regionCode: 'TX',
+  regionName: 'Texas',
+  areaCode: '12420',
+  areaName: 'Austin-Round Rock-San Marcos, TX',
+};
+
+export const leeds: Place = {
+  id: 'gb-E63000784',
+  country: 'GB',
+  name: 'Leeds',
+  regionCode: 'E12000003',
+  regionName: 'Yorkshire and The Humber',
+  areaCode: null,
+  areaName: null,
 };
