@@ -9,6 +9,9 @@ The React app: the intake flow (country, business, place, team size, industry, m
 - Money is formatted only by `src/format.ts`.
 - The only build-time variable allowed is `VITE_TURNSTILE_SITE_KEY`; `env-guard.ts` stops the build otherwise.
 - Security headers for the deployed site: `public/_headers`.
+- The intake lives in `src/pages/IntakePage.tsx` with one file per step in `src/pages/intake/`. The person check is
+  `src/components/Turnstile.tsx`: it uses `VITE_TURNSTILE_SITE_KEY`, or Cloudflare's always-pass test key in `vp dev` only.
+- Page tests render through `src/test/render.tsx` (QueryClient + memory router) with fixtures in `src/test/fixtures.ts`.
 
 **May import:** `@peng/shared` only.
 

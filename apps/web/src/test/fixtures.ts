@@ -1,0 +1,102 @@
+import type { IndustryMatchResponse, Place, Plan } from '@peng/shared';
+
+export const halifax: Place = {
+  id: 'ca-1209034',
+  country: 'CA',
+  name: 'Halifax',
+  regionCode: 'NS',
+  regionName: 'Nova Scotia',
+  areaCode: '1250',
+  areaName: 'Halifax',
+};
+
+export const bakeryMatch: IndustryMatchResponse = {
+  needsMoreDetail: false,
+  top: {
+    code: '311811',
+    title: 'Retail bakeries',
+    plainSentence: 'Shops that bake bread and pastries and sell them on site.',
+  },
+  alternatives: [
+    {
+      code: '722512',
+      title: 'Limited-service eating places',
+      plainSentence: 'Cafés and counters where people order and pay before eating.',
+    },
+    {
+      code: '445291',
+      title: 'Baked goods stores',
+      plainSentence: 'Shops that sell baked goods made somewhere else.',
+    },
+  ],
+};
+
+const wage = (low: number, median: number, high: number) => ({
+  low,
+  median,
+  high,
+  average: null,
+  isAnnual: false,
+  geoLevel: 'area' as const,
+  geoName: 'Halifax',
+  source: 'Job Bank wages (LFS)',
+  refPeriod: '2024-2025',
+  comment: null,
+});
+
+/** A ranked Canadian plan with the real Halifax Job Bank wages. */
+export const caPlan: Plan = {
+  id: 'p_ca123456',
+  createdAt: '2026-11-29T12:00:00.000Z',
+  country: 'CA',
+  mode: 'ranked',
+  budget: null,
+  teamSize: '2-5',
+  industry: { code: '311811', title: 'Retail bakeries' },
+  location: {
+    placeName: 'Halifax',
+    regionCode: 'NS',
+    regionName: 'Nova Scotia',
+    areaName: 'Halifax',
+  },
+  degraded: false,
+  roles: [
+    {
+      code: '63202',
+      title: 'Bakers',
+      whatTheyDo: 'Bakers prepare bread, rolls, muffins, pies and pastries.',
+      tier: 'first',
+      reason: 'You bake every morning on site, so a baker frees you to run the business.',
+      suggestedHours: 'full',
+      wage: wage(17, 17, 25.7),
+    },
+    {
+      code: '65201',
+      title: 'Food counter attendants',
+      whatTheyDo: 'They take orders and serve food at the counter.',
+      tier: 'next',
+      reason: 'Someone at the counter lets the bakers keep baking during the morning rush.',
+      suggestedHours: 'part',
+      wage: wage(17, 17, 20.03),
+    },
+    {
+      code: '63200',
+      title: 'Cooks',
+      whatTheyDo: 'Cooks prepare and cook meals.',
+      tier: 'next',
+      reason: 'A cook adds lunch items without taking bakers off bread.',
+      suggestedHours: 'full',
+      wage: wage(17, 17.5, 22),
+    },
+    {
+      code: '62020',
+      title: 'Food service supervisors',
+      whatTheyDo: 'They run shifts and train staff.',
+      tier: 'grow',
+      reason: 'A supervisor can run shifts when you are away.',
+      suggestedHours: 'full',
+      wage: null,
+    },
+  ],
+  dataVersion: 'ca-jobbank-2025',
+};

@@ -30,3 +30,12 @@ export function formatWage(value: number, isAnnual: boolean, country: CountryCod
     ? `${money(country, 0).format(value)}${en.units.perYear}`
     : `${money(country, 2).format(value)}${en.units.perHour}`;
 }
+
+/** The country's currency sign on its own ("$", "£"), for the prefix on a money field. */
+export function currencySymbol(country: CountryCode): string {
+  return (
+    money(country, 0)
+      .formatToParts(0)
+      .find((p) => p.type === 'currency')?.value ?? ''
+  );
+}
