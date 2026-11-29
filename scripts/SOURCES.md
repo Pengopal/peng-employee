@@ -72,6 +72,35 @@ Notes on the United States files:
 - Employer cost rates (`packages/shared/src/cost/us.ts`) come from the SSA, the IRS and a state-by-state table of 2026
   new-employer unemployment rates. They are not read from a file.
 
+## United Kingdom
+
+Downloaded 2026-11-29. ONS data under the
+[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains OS
+data © Crown copyright and database right 2024 (Index of Place Names).
+
+| Local name                     | Source                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `gb/ashe-table15-6a-2026.xlsx` | [ASHE 2026 provisional, Table 15](https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/regionbyoccupation4digitsoc2010ashetable15/2026provisional/ashetable152026provisional.zip). From the zip take `Table 15 (4)/Work Region Occupation SOC20 (4) Table 15.6a   Hourly pay - Excluding overtime 2026.xlsx` and rename it. It uses SOC 2020 |
+| `gb/ashe-table14-6a-2026.xlsx` | Optional, not yet downloaded. [ASHE 2026 provisional, Table 14](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14), file 14.6a (hourly pay excluding overtime, SOC 2020 4-digit), for UK-wide rows                                                                                                               |
+| `gb/soc2020-volume1.xlsx`      | [SOC 2020 Volume 1: structure and descriptions of unit groups](https://www.ons.gov.uk/methodology/classificationsandstandards/standardoccupationalclassificationsoc/soc2020/soc2020volume1structureanddescriptionsofunitgroups) (the August 2026 Excel edition)                                                                                                                                  |
+| `gb/IPN_GB_2024.csv`           | [Index of Place Names in Great Britain, May 2024](https://geoportal.statistics.gov.uk/datasets/ons::index-of-place-names-in-great-britain-may-2024/about). Unzip and keep only the CSV. Latin-1                                                                                                                                                                                                  |
+
+Last load: 412 occupations, 408 wage sets, 8,542 places, 17,905 row writes (regions only, without Table 14). Data
+version `GB:ashe-2026p`.
+
+Notes on the United Kingdom files:
+
+- ASHE Table 15 covers the nine English regions, Wales and Scotland, but not Northern Ireland and not the UK as a
+  whole. Table 14 adds UK-wide rows, which are what a Northern Ireland plan (and any region with a hidden figure)
+  falls back to. There is no smaller area level.
+- ASHE hides weak estimates with `x`; they become "no number". Often the median is hidden but the mean is not, and
+  the plan then shows the mean. Low and high are the 10th and 90th percentiles. Hourly pay excludes overtime.
+- Places are the 2022 built-up areas in the index, one per area code. The index gives the English region only on
+  locality rows, so each council's region is learned from those. London as a whole and the six cities of Northern
+  Ireland are added by hand in `packs/gb/parse.ts`, because the index splits London by borough and covers Great
+  Britain only. The index has no population, so search results are in name order.
+- Employer cost rates (`packages/shared/src/cost/gb.ts`) come from GOV.UK pages, not from a file.
+
 ## Embeddings
 
 Workers AI `@cf/baai/bge-m3` (1024 dimensions), called over REST by `embed/cli.ts`. The text for each item is built by
@@ -82,8 +111,9 @@ Workers AI `@cf/baai/bge-m3` (1024 dimensions), called over REST by `embed/cli.t
 | Industries (`*`)   | 923     | 195,000              | 923        |
 | Canada occupations | 516     | 212,000              | 516        |
 | US occupations     | 867     | 62,000               | 867        |
+| UK occupations     | 412     | 102,000              | 412        |
 
 bge-m3 costs 1,075 neurons per million input tokens and the free allocation is 10,000 neurons a day
-([pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)), so a full Canada + US + industry embed uses
-about 505 neurons. In the Worker, each index is about 2 MB (Canada) to 4 MB (industries) of Float32 data, far inside
+([pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)), so embedding everything uses
+about 615 neurons. In the Worker, each index is about 2 MB (Canada) to 4 MB (industries) of Float32 data, far inside
 the 128 MB isolate memory limit, so float16 storage is not needed.

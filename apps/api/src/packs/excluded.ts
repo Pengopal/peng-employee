@@ -18,6 +18,10 @@ export const EXCLUDED_TITLES: Record<CountryCode, string[]> = {
     'Judges, Magistrate Judges, and Magistrates',
     'Administrative Law Judges, Adjudicators, and Hearing Officers',
   ],
-  // Filled in with the UK pack (plan Task 16).
-  GB: [],
+  // SOC 2020 unit group titles.
+  GB: [
+    'Elected officers and representatives',
+    'Officers in armed forces',
+    'Non-commissioned officers and other ranks',
+  ],
 };

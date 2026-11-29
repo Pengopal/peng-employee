@@ -33,7 +33,7 @@ function cellText(v: Cell): string {
   return String(v as string | number | boolean);
 }
 
-async function* xlsxRows(path: string): AsyncGenerator<string[]> {
+async function* xlsxRows(path: string): AsyncGenerator<{ sheet: number; cells: string[] }> {
   const ExcelJS = require('exceljs') as ExcelJsModule;
   const reader = new ExcelJS.stream.xlsx.WorkbookReader(path, {
     sharedStrings: 'cache',
@@ -41,19 +41,20 @@ async function* xlsxRows(path: string): AsyncGenerator<string[]> {
     styles: 'ignore',
     hyperlinks: 'ignore',
   });
-  // Only the first sheet: the data. Later sheets are notes.
-  for await (const sheet of reader) {
-    for await (const row of sheet) {
+  let sheet = 0;
+  for await (const ws of reader) {
+    for await (const row of ws) {
       // exceljs rows are 1-based: values[0] is always empty.
-      yield row.values.slice(1).map((v) => cellText(v));
+      yield { sheet, cells: row.values.slice(1).map((v) => cellText(v)) };
     }
-    return;
+    sheet++;
   }
 }
 
 /**
- * Read a table from a CSV or the first sheet of an XLSX file, keyed by header. Government spreadsheets open
- * with title lines, so the header row is the first row whose first cell is `firstHeader`.
+ * Read a table from a CSV or an XLSX file, keyed by header. Government spreadsheets open with title lines and
+ * often a notes sheet, so the header row is the first row (on any sheet) whose first cell is `firstHeader`, and
+ * the table ends with that sheet.
  * Raw files are untrusted: every value is cleaned before use (see `clean`).
  */
 export async function* readTable(path: string, firstHeader: string): AsyncGenerator<CsvRecord> {
@@ -62,11 +63,16 @@ export async function* readTable(path: string, firstHeader: string): AsyncGenera
     return;
   }
   let header: string[] | null = null;
-  for await (const cells of xlsxRows(path)) {
+  let headerSheet = -1;
+  for await (const { sheet, cells } of xlsxRows(path)) {
     if (!header) {
-      if (clean(cells[0]) === firstHeader) header = cells.map((c) => clean(c));
+      if (clean(cells[0]) === firstHeader) {
+        header = cells.map((c) => clean(c));
+        headerSheet = sheet;
+      }
       continue;
     }
+    if (sheet !== headerSheet) break;
     if (cells.every((c) => clean(c) === '')) continue;
     const rec: CsvRecord = {};
     header.forEach((h, i) => {

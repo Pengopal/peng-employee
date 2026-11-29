@@ -1,0 +1,16 @@
+placeid,place23nm,splitind,descnm,ctry23nm,rgn23cd,lad23cd,lad23nm,bua22cd
+236779,Leeds,0,BUA,England,,E08000035,Leeds,E63000784
+236800,Headingley,0,LOC,England,E12000003,E08000035,Leeds,
+237000,Westminster,0,LOC,England,E12000007,E09000033,Westminster,
+237001,London,0,LOC,England,E12000007,E09000033,Westminster,
+237002,London,0,RGN,England,,,,
+243851,Richmond upon Thames,1,BUA,England,,E09000027,Richmond upon Thames,E63005073
+243850,Richmond upon Thames,1,BUA,England,,E09000018,Hounslow,E63005073
+243900,Kew,0,LOC,England,E12000007,E09000027,Richmond upon Thames,
+231489,Glasgow,1,BUA,Scotland,,S12000045,East Dunbartonshire,S45000364
+231491,Glasgow,1,BUA,Scotland,,S12000049,Glasgow City,S45000364
+224982,Cardiff,1,BUA,Wales,,W06000015,Cardiff,W45000596
+240696,Newport (Newport),1,BUA,Wales,,W06000022,Newport,W45000557
+240694,Newport (East Riding of Yorkshire),0,BUA,England,,E06000011,East Riding of Yorkshire,E63000829
+240800,Beverley,0,LOC,England,E12000003,E06000011,East Riding of Yorkshire,
+382,A' Chill,0,LOC,Scotland,S99999999,S12000017,Highland,

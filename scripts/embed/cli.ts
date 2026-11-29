@@ -19,6 +19,7 @@ import {
   type Embedder,
 } from '@peng/shared';
 import { parseCaOccupations } from '../packs/ca/parse.ts';
+import { parseGbOccupations } from '../packs/gb/parse.ts';
 import { parseIndustry } from '../packs/industry/parse.ts';
 import { parseUsOccupations } from '../packs/us/parse.ts';
 import type { ParsedOccupation } from '../packs/types.ts';
@@ -31,6 +32,7 @@ const OCCUPATIONS: Record<
 > = {
   ca: { country: 'CA', parse: parseCaOccupations },
   us: { country: 'US', parse: parseUsOccupations },
+  gb: { country: 'GB', parse: parseGbOccupations },
 };
 
 const { values } = parseArgs({
@@ -52,7 +54,7 @@ function fail(message: string): never {
 const { kind, pack, dir, out, fake } = values;
 if ((kind !== 'industry' && kind !== 'occupation') || !dir || !out) {
   fail(
-    'Usage: --kind <industry|occupation> [--pack <ca|us>] --dir <raw folder> --out <file.sql> [--fake]',
+    'Usage: --kind <industry|occupation> [--pack <ca|us|gb>] --dir <raw folder> --out <file.sql> [--fake]',
   );
 }
 

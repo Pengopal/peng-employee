@@ -152,3 +152,44 @@ export const usPlan: Plan = {
   ],
   dataVersion: 'US:oews-2025',
 };
+
+/** A ranked UK plan for a hair salon in Leeds, with region-level wages (ASHE has no smaller areas). */
+export const gbPlan: Plan = {
+  id: 'p_gb123456',
+  createdAt: '2026-11-29T12:00:00.000Z',
+  country: 'GB',
+  mode: 'ranked',
+  budget: null,
+  teamSize: '2-5',
+  industry: { code: '812111', title: 'Barber shops' },
+  location: {
+    placeName: 'Leeds',
+    regionCode: 'E12000003',
+    regionName: 'Yorkshire and The Humber',
+    areaName: null,
+  },
+  degraded: false,
+  roles: [
+    {
+      code: '6221',
+      title: 'Hairdressers and barbers',
+      whatTheyDo: 'Hairdressers and barbers wash, cut, colour and style hair.',
+      tier: 'first',
+      reason: 'Another stylist lets you take more bookings on your busiest days.',
+      suggestedHours: 'full',
+      wage: {
+        low: null,
+        median: 12.71,
+        high: null,
+        average: 13,
+        isAnnual: false,
+        geoLevel: 'region',
+        geoName: 'Yorkshire and The Humber',
+        source: 'ONS ASHE',
+        refPeriod: '2026 (provisional)',
+        comment: null,
+      },
+    },
+  ],
+  dataVersion: 'GB:ashe-2026p',
+};

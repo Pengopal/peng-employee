@@ -68,6 +68,10 @@ pnpm vp run @peng/scripts#load -- --pack ca --dir ../../peng-data-raw/ca --versi
 pnpm vp run @peng/scripts#load -- --pack us --dir ../../peng-data-raw/us --version US:oews-2025 --out out/us.sql
 ```
 
+```bash
+pnpm vp run @peng/scripts#load -- --pack gb --dir ../../peng-data-raw/gb --version GB:ashe-2026p --out out/gb.sql
+```
+
 3. Apply each file to D1 from `apps/api` (use `--local` instead of `--remote` for the local database):
 
 ```bash
@@ -94,10 +98,12 @@ pnpm vp run @peng/scripts#embed -- --kind occupation --pack ca --dir ../../peng-
 pnpm vp run @peng/scripts#embed -- --kind occupation --pack us --dir ../../peng-data-raw/us --out out/us-vectors.sql
 ```
 
+```bash
+pnpm vp run @peng/scripts#embed -- --kind occupation --pack gb --dir ../../peng-data-raw/gb --out out/gb-vectors.sql
+```
+
 Apply each file with `wrangler d1 execute` as in step 3. Add `--fake` to either command for offline,
 non-semantic vectors (fine for UI work, useless for real rankings).
-
-The UK pack is added with plan Task 16.
 
 ## Running
 

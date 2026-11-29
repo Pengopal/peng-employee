@@ -1,4 +1,5 @@
 import type { CaRates } from '../cost/ca.ts';
+import type { GbRates } from '../cost/gb.ts';
 import type { UsRates } from '../cost/us.ts';
 import type { WageInfo } from '../schemas.ts';
 
@@ -33,6 +34,14 @@ export const US_TEST_RATES: UsRates = {
   medicareRate: 0.0145,
   futa: { rate: 0.006, wageBase: 7000 },
   suta: { TX: { rate: 0.027, wageBase: 9000 }, WA: null },
+};
+
+/** Round UK test rates: employer NI 15% above £5,000, the pension band £6,240–£50,270 at 3%. */
+export const GB_TEST_RATES: GbRates = {
+  taxYear: 2000,
+  employerNi: { rate: 0.15, secondaryThreshold: 5000 },
+  pension: { rate: 0.03, trigger: 10000, lower: 6240, upper: 50270 },
+  employmentAllowance: 10500,
 };
 
 const baseWage: WageInfo = {

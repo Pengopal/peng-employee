@@ -5,7 +5,7 @@ import { COST_RULES, estimateYearlyCost, type Hours, type Plan, type PlanRole } 
 import { api, ApiError } from '@/api/client.ts';
 import { en } from '@/copy/en.ts';
 import { formatMoney } from '@/format.ts';
-import { caPlan, usPlan } from '@/test/fixtures.ts';
+import { caPlan, gbPlan, usPlan } from '@/test/fixtures.ts';
 import { renderPage } from '@/test/render.tsx';
 import { PlanPage } from './PlanPage.tsx';
 
@@ -217,5 +217,27 @@ describe('PlanPage, United States', () => {
     expect(box.getByText(/Social Security and Medicare/)).toBeInTheDocument();
     expect(box.getByText(/Workers’ compensation/)).toBeInTheDocument();
     expect(box.getByText(p.costs.taxYear(us.taxYear))).toBeInTheDocument();
+  });
+});
+
+describe('PlanPage, United Kingdom', () => {
+  const gb = COST_RULES.GB!;
+  const stylists = gbPlan.roles[0]!;
+
+  it('pounds, region-level wage label and UK cost', async () => {
+    await show(gbPlan);
+    const c = within(card('Hairdressers and barbers'));
+    expect(c.getByText(/£12\.71/)).toBeInTheDocument();
+    expect(c.getByText(p.geo('region', 'Yorkshire and The Humber'))).toBeInTheDocument();
+    const total = estimateYearlyCost(stylists.wage!, 'full', 'E12000003', gb)!.total;
+    expect(c.getByText(p.costPerYear(formatMoney(total, 'GB')))).toBeInTheDocument();
+    expect(c.getByText(p.costPerYear(formatMoney(total, 'GB'))).textContent).toMatch(/£/);
+  });
+
+  it('cost explainer carries the Employment Allowance note', async () => {
+    await show(gbPlan);
+    const box = within(screen.getByRole('region', { name: p.costs.title }));
+    expect(box.getByText(/Employment Allowance/)).toBeInTheDocument();
+    expect(box.getByText(/Employer National Insurance/)).toBeInTheDocument();
   });
 });

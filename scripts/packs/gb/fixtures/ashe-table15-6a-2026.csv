@@ -1,0 +1,9 @@
+Description,Code,(thousand),Median,change,Mean,change,10,20,25,30,40,60,70,75,80,90
+"      North East, Elected officers and representatives",'1112,x,x,,x,,x,x,x,x,x,x,x,x,x,x
+"      Yorkshire and The Humber, Bakers and flour confectioners",'5432,x,x,,13.97,-13.9,x,x,x,x,x,x,x,x,x,x
+"      Yorkshire and The Humber, Hairdressers and barbers",'6221,x,12.71,4.1,13,6.9,x,x,x,x,x,x,x,x,x,x
+"      East, Hairdressers and barbers",'6221,7,12.6,3.2,13.4,2.2,11.44,11.9,12.05,12.21,12.4,12.9,13.3,13.5,13.8,16.1
+"      London, Bakers and flour confectioners",'5432,x,x,,16.56,1,x,x,x,x,x,x,x,x,x,x
+"      London, Hairdressers and barbers",'6221,6,13.59,10.8,16.74,26.7,x,x,x,x,x,x,x,x,x,x
+a  Employees on adult rates whose pay for the survey pay-period was not affected by absence.,,,,,,,,,,,,,,,,
+Source: Annual Survey of Hours and Earnings, Office for National Statistics.,,,,,,,,,,,,,,,,

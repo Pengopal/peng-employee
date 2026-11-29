@@ -3,6 +3,7 @@
  *
  *   vp run @peng/scripts#load -- --pack ca --dir ../../peng-data-raw/ca --version CA:jobbank-2026 --out out/ca.sql
  *   vp run @peng/scripts#load -- --pack us --dir ../../peng-data-raw/us --version US:oews-2025 --out out/us.sql
+ *   vp run @peng/scripts#load -- --pack gb --dir ../../peng-data-raw/gb --version GB:ashe-2026p --out out/gb.sql
  *   vp run @peng/scripts#load -- --pack industry --dir ../../peng-data-raw/industry --version NAICS:2022-v1 --out out/industry.sql
  *
  * Then, from apps/api: wrangler d1 execute peng --remote --file ../../scripts/out/ca.sql
@@ -12,6 +13,7 @@ import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { cliArgs } from '../src/cli-args.ts';
 import { parseCa } from '../packs/ca/parse.ts';
+import { parseGb } from '../packs/gb/parse.ts';
 import { parseIndustry } from '../packs/industry/parse.ts';
 import { parseUs } from '../packs/us/parse.ts';
 import type { ParsedPack } from '../packs/types.ts';
@@ -20,6 +22,7 @@ import { buildIndustrySql, buildPackSql } from './build-sql.ts';
 const PACKS: Record<string, (dir: string, version: string) => Promise<ParsedPack>> = {
   ca: parseCa,
   us: parseUs,
+  gb: parseGb,
 };
 
 const { values } = parseArgs({
@@ -35,7 +38,7 @@ const { values } = parseArgs({
 const { pack, dir, version, out } = values;
 if (!pack || !dir || !version || !out) {
   console.error(
-    'Usage: --pack <ca|us|industry> --dir <raw folder> --version <data version> --out <file.sql>',
+    'Usage: --pack <ca|us|gb|industry> --dir <raw folder> --version <data version> --out <file.sql>',
   );
   process.exit(1);
 }

@@ -11,6 +11,10 @@ Limits of v1 and findings deliberately left for later. The reasoning behind each
 | US: unincorporated places   | Census-designated places (for example Arlington, Virginia, or The Woodlands, Texas) are not in the place search; owners pick the nearest city                                 |
 | US: state unemployment tax  | Left out in states where a new business's rate depends on its industry (Louisiana, Maryland, Minnesota, Montana, New Mexico, Utah, Washington, Wyoming); the cost box says so |
 | US: occupation matching     | The US occupation list has no example job titles or duties, so matching leans on the title and definition                                                                     |
+| UK: no UK-wide wages yet    | Until ASHE Table 14 is loaded, a Northern Ireland plan, or a role whose regional figure is hidden, shows "No wage data published"                                             |
+| UK: regions only            | ASHE has no smaller areas, so every place in a region gets the same wage                                                                                                      |
+| UK: place search order      | The Index of Place Names has no population, so results come in name order; a big city can drop out of the first eight until more letters are typed                            |
+| UK: Northern Ireland places | The index covers Great Britain only; Northern Ireland has its six cities, added by hand                                                                                       |
 
 ## Limits
 
