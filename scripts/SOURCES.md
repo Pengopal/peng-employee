@@ -41,3 +41,18 @@ Notes on the Canada files:
   as the province row.
 - Rows with no published numbers are dropped; the wage fallback goes to the next level up.
 - Each place takes the economic region holding most of its population (this matters for Halton, which is split).
+
+## Embeddings
+
+Workers AI `@cf/baai/bge-m3` (1024 dimensions), called over REST by `embed/cli.ts`. The text for each item is built by
+`occupationText` / `industryText` in `@peng/shared`.
+
+| Set                | Vectors | Approx. input tokens | Row writes |
+| ------------------ | ------- | -------------------- | ---------- |
+| Industries (`*`)   | 923     | 195,000              | 923        |
+| Canada occupations | 516     | 212,000              | 516        |
+
+bge-m3 costs 1,075 neurons per million input tokens and the free allocation is 10,000 neurons a day
+([pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)), so a full Canada + industry embed uses
+about 440 neurons. In the Worker, each index is about 2 MB (Canada) to 4 MB (industries) of Float32 data, far inside
+the 128 MB isolate memory limit, so float16 storage is not needed.

@@ -20,7 +20,7 @@ export function englishName(name: string): string {
 const JOB_BANK_PROV: Record<string, string> = { PEI: 'PE', YK: 'YT', NWT: 'NT' };
 const MAX_EXAMPLE_TITLES = 8;
 
-function parseOccupations(dir: string): ParsedOccupation[] {
+export function parseCaOccupations(dir: string): ParsedOccupation[] {
   const examples = new Map<string, { illustrative: string[]; all: string[] }>();
   const duties = new Map<string, string[]>();
   for (const r of readCsv(join(dir, CA_FILES.nocElements))) {
@@ -173,7 +173,7 @@ export async function parseCa(dir: string, dataVersion: string): Promise<ParsedP
   return {
     country: 'CA',
     dataVersion,
-    occupations: parseOccupations(dir),
+    occupations: parseCaOccupations(dir),
     wageSets: parseWages(dir),
     places: await parsePlaces(dir),
   };

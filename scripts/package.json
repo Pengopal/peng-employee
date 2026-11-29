@@ -9,7 +9,8 @@
   },
   "scripts": {
     "test": "vp test",
-    "load": "vpx ./load/cli.ts"
+    "load": "vpx ./load/cli.ts",
+    "embed": "vpx ./embed/cli.ts"
   },
   "dependencies": {
     "@peng/db": "workspace:*",

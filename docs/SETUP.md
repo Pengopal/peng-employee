@@ -70,7 +70,26 @@ pnpm vp run @peng/scripts#load -- --pack ca --dir ../../peng-data-raw/ca --versi
 wrangler d1 execute peng --remote --file ../../scripts/out/ca.sql
 ```
 
-The US and UK packs and the embedding step are added with plan Tasks 7, 15 and 16.
+4. Embed industries and occupations with Workers AI. Create a Cloudflare API token with **Workers AI: Read**
+   (dash.cloudflare.com → My Profile → API Tokens), then set it in your own shell only. Never put it in a file in the
+   repo, and never paste it into a chat:
+
+```powershell
+$env:CLOUDFLARE_ACCOUNT_ID = Read-Host "Cloudflare account ID"; $env:CLOUDFLARE_API_TOKEN = [System.Net.NetworkCredential]::new("", (Read-Host "Cloudflare API token" -AsSecureString)).Password
+```
+
+```bash
+pnpm vp run @peng/scripts#embed -- --kind industry --dir ../../peng-data-raw/industry --out out/industry-vectors.sql
+```
+
+```bash
+pnpm vp run @peng/scripts#embed -- --kind occupation --pack ca --dir ../../peng-data-raw/ca --out out/ca-vectors.sql
+```
+
+Apply both files with `wrangler d1 execute` as in step 3. Add `--fake` to either command for offline,
+non-semantic vectors (fine for UI work, useless for real rankings).
+
+The US and UK packs are added with plan Tasks 15 and 16.
 
 ## Running
 
