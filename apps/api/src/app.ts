@@ -1,4 +1,4 @@
-import { IndustryMatchRequestSchema } from '@peng/shared';
+import { IndustryMatchRequestSchema, PlanRequestSchema } from '@peng/shared';
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
@@ -6,10 +6,13 @@ import type { z } from 'zod';
 import type { AppDeps } from './deps.ts';
 import { errorBody, HttpError, type ErrorStatus } from './errors.ts';
 import { matchIndustry } from './services/industry.ts';
+import { createPlan, getPlan } from './services/plan.ts';
 
 export type Env = { Variables: { requestId: string } };
 
 const MAX_BODY = 8 * 1024;
+/** Plan IDs are nanoid(21). Anything else is a 404 without touching the database. */
+const PLAN_ID = /^[A-Za-z0-9_-]{21}$/;
 
 /** Parse and validate a JSON body. Anything wrong is a plain 400; Zod's details are not sent. */
 export async function readJson<T>(c: Context<Env>, schema: z.ZodType<T>): Promise<T> {
@@ -47,6 +50,24 @@ export function createApp(deps: AppDeps): Hono<Env> {
   app.post('/api/industry/match', async (c) => {
     const req = await readJson(c, IndustryMatchRequestSchema);
     return c.json(await matchIndustry(deps, req));
+  });
+
+  app.post('/api/plans', async (c) => {
+    const req = await readJson(c, PlanRequestSchema);
+    const ip = c.req.header('CF-Connecting-IP') ?? 'unknown';
+    // Guards run before any embedding or LLM work.
+    if (!(await deps.rateLimit(ip))) throw new HttpError(429);
+    if (!(await deps.verifyTurnstile(req.turnstileToken, ip))) throw new HttpError(403);
+    return c.json(await createPlan(deps, req), 201);
+  });
+
+  app.get('/api/plans/:id', async (c) => {
+    const id = c.req.param('id');
+    if (!PLAN_ID.test(id)) throw new HttpError(404);
+    const found = await getPlan(deps, id);
+    if (!found) throw new HttpError(404);
+    c.header('X-Robots-Tag', 'noindex');
+    return c.json(found);
   });
 
   app.notFound((c) => c.json(errorBody(404, c.get('requestId') ?? crypto.randomUUID()), 404));
