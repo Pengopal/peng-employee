@@ -2,12 +2,18 @@
 
 The React app: the intake flow (country, business, place, team size, industry, mode) and the hiring plan page.
 
-- Vite+, TanStack Router and Query, Tailwind with shadcn/ui, lucide icons. Patterns: `UI-PATTERNS.md`.
+- Vite+, TanStack Router and Query, Tailwind with shadcn/ui (`components.json`), lucide icons, sonner toasts.
+- The look: `DESIGN.md`. Who it is for: `PRODUCT.md`. Which piece fills which role: `UI-PATTERNS.md`.
 - All copy lives in `src/copy/en.ts`. Plain language, no codes on the main path.
-- The only build-time variable allowed is `VITE_TURNSTILE_SITE_KEY`.
+- All API calls go through `src/api/client.ts`, which checks every response against `@peng/shared` schemas.
+- Money is formatted only by `src/format.ts`.
+- The only build-time variable allowed is `VITE_TURNSTILE_SITE_KEY`; `env-guard.ts` stops the build otherwise.
+- Security headers for the deployed site: `public/_headers`.
 
 **May import:** `@peng/shared` only.
 
 ```bash
-vp run @peng/web#dev
+vp run @peng/web#dev     # http://localhost:5190, /api proxied to wrangler dev on :8787
+vp run @peng/web#test
+vp run @peng/web#build   # then: node scripts/security/scan-bundle.ts apps/web/dist
 ```

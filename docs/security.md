@@ -28,6 +28,19 @@ only allowed client variable), model names and `LLM_DAILY_CAP`.
 - Clients only ever see generic error messages with a request ID (`apps/api/src/errors.ts`).
 - `wrangler.jsonc` and `.dev.vars.example` are checked by a test for secret-looking values.
 - The pre-commit hook runs gitleaks on staged files; CI runs it on the whole history.
+- The web build stops if any `VITE_*` variable other than `VITE_TURNSTILE_SITE_KEY` is set, naming the variable but
+  never its value (`apps/web/env-guard.ts`).
+- After every build, CI scans the built site for key shapes (Groq, Google, OpenRouter, OpenAI-style, PEM blocks) and
+  fails on any match: `node scripts/security/scan-bundle.ts apps/web/dist`. It prints file names only.
+- The browser checks every API response against the shared schemas before a page sees it (`apps/web/src/api/client.ts`).
+
+## Site headers
+
+`apps/web/public/_headers` sets, for every page: a Content-Security-Policy that allows only this site plus
+Cloudflare Turnstile (`challenges.cloudflare.com`), with no `unsafe-eval`, no inline scripts, `frame-ancestors 'none'`
+and `connect-src 'self'`; HSTS for a year; `nosniff`; a strict referrer policy; and camera, microphone and location
+turned off. Saved plans (`/plan/*`) also get `X-Robots-Tag: noindex`. Fonts are bundled with the site, so no font
+CDN is needed. A test (`apps/web/headers.test.ts`) keeps these in place.
 
 ## Abuse limits
 

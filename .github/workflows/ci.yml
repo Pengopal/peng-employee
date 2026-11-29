@@ -44,5 +44,4 @@ jobs:
       - name: Build
         run: pnpm exec vp run -r build
       - name: Scan the built site for secrets
-        if: hashFiles('scripts/security/scan-bundle.ts') != ''
-        run: pnpm exec vpx scripts/security/scan-bundle.ts apps/web/dist
+        run: node scripts/security/scan-bundle.ts apps/web/dist
