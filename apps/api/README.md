@@ -16,6 +16,12 @@ The Cloudflare Worker: a small Hono REST API that also serves the built web app 
 vp run @peng/api#test
 ```
 
+```bash
+vp run @peng/api#dev:offline
+```
+
+`dev` needs `wrangler login` for Workers AI; `dev:offline` doesn't. See `docs/SETUP.md`.
+
 ## Layout
 
 | Path                      | What it does                                                                                   |

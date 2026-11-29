@@ -1,0 +1,66 @@
+// Cloudflare Worker config. Secrets are NOT set here: see docs/security.md.
+// Secrets (Wrangler secrets in production, apps/api/.dev.vars locally):
+//   GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, TURNSTILE_SECRET
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "peng-employee",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "peng",
+      // Filled in by `wrangler d1 create peng` before the first deploy (docs/DEPLOY.md). Not a secret.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/migrations",
+    },
+  ],
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      // Workers rate limits allow only 10 s or 60 s windows; see docs/known-issues.md.
+      "name": "PLAN_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 },
+    },
+  ],
+  "triggers": { "crons": ["0 3 * * *"] },
+  "observability": { "enabled": true },
+  "vars": {
+    "LLM_DAILY_CAP": "800",
+    "LLM_GROQ_MODEL": "openai/gpt-oss-120b",
+    "LLM_GEMINI_MODEL": "gemini-flash-lite-latest",
+    "LLM_OPENROUTER_MODEL": "openrouter/free",
+  },
+  "env": {
+    // Local only: `wrangler dev --env offline`. No Workers AI binding, so no Cloudflare login is needed.
+    // Query embeddings are fake (non-semantic) and match vectors made with the embed script's --fake.
+    // Never deployed: the deploy workflow uses the top-level config.
+    "offline": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "peng",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "../../packages/db/migrations",
+        },
+      ],
+      "ratelimits": [
+        { "name": "PLAN_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
+      ],
+      "vars": {
+        "EMBEDDINGS": "fake",
+        "LLM_DAILY_CAP": "800",
+        "LLM_GROQ_MODEL": "openai/gpt-oss-120b",
+        "LLM_GEMINI_MODEL": "gemini-flash-lite-latest",
+        "LLM_OPENROUTER_MODEL": "openrouter/free",
+      },
+    },
+  },
+}

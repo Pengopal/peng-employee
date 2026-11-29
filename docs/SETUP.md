@@ -70,9 +70,9 @@ pnpm vp run @peng/scripts#load -- --pack ca --dir ../../peng-data-raw/ca --versi
 wrangler d1 execute peng --remote --file ../../scripts/out/ca.sql
 ```
 
-4. Embed industries and occupations with Workers AI. Create a Cloudflare API token with **Workers AI: Read**
-   (dash.cloudflare.com → My Profile → API Tokens), then set it in your own shell only. Never put it in a file in the
-   repo, and never paste it into a chat:
+4. Embed industries and occupations with Workers AI. Create a Cloudflare API token from the **Workers AI** template
+   (step by step: [guides/cloudflare-setup.md](guides/cloudflare-setup.md)), then set it in your own shell only. Never
+   put it in a file in the repo, and never paste it into a chat:
 
 ```powershell
 $env:CLOUDFLARE_ACCOUNT_ID = Read-Host "Cloudflare account ID"; $env:CLOUDFLARE_API_TOKEN = [System.Net.NetworkCredential]::new("", (Read-Host "Cloudflare API token" -AsSecureString)).Password
@@ -93,4 +93,25 @@ The US and UK packs are added with plan Tasks 15 and 16.
 
 ## Running
 
-Added with plan Task 11 (`wrangler dev`) and Task 12 (web dev server).
+The Worker serves the API and the built web app on one origin, http://127.0.0.1:8787. First create the local
+database once (from `apps/api`), then load data as above with `--local`:
+
+```bash
+pnpm vp run @peng/api#db:migrate:local
+```
+
+**Offline** — no Cloudflare login. Query embeddings are fake, so load vectors made with `--fake`. Matches are poor
+but everything else is real (wages, places, LLM ranking with your keys):
+
+```bash
+pnpm vp run @peng/api#dev:offline
+```
+
+**With Workers AI** — run `pnpm exec wrangler login` once in `apps/api`, load real vectors, then:
+
+```bash
+pnpm vp run @peng/api#dev
+```
+
+Plan creation needs a Turnstile token. Locally, set `TURNSTILE_SECRET` in `.dev.vars` to Cloudflare's always-pass
+test secret `1x0000000000000000000000000000000AA`; any token then passes. The web dev server comes with plan Task 12.

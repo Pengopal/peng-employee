@@ -9,7 +9,8 @@
   },
   "scripts": {
     "test": "vp test --passWithNoTests",
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --port 8787",
+    "dev:offline": "wrangler dev --env offline --port 8787",
     "db:migrate:local": "wrangler d1 migrations apply peng --local"
   },
   "dependencies": {

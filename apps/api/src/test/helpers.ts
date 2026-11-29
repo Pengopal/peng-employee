@@ -199,7 +199,7 @@ export const HALIFAX = {
   nameNormalized: 'halifax',
   regionCode: 'NS',
   regionName: 'Nova Scotia',
-  areaCode: 'ER1250',
+  areaCode: '1250',
   areaName: 'Halifax',
   population: 439819,
 };
@@ -211,7 +211,7 @@ export const MONCTON = {
   nameNormalized: 'moncton',
   regionCode: 'NB',
   regionName: 'New Brunswick',
-  areaCode: 'ER1320',
+  areaCode: '1320',
   areaName: 'Moncton--Richibucto',
   population: 79470,
 };
@@ -235,7 +235,7 @@ export async function seedPlanData(db: TestDb): Promise<void> {
           ? [
               wageRow('national', 'CA', 'Canada', 20),
               wageRow('region', 'NS', 'Nova Scotia', 18),
-              wageRow('area', 'ER1250', 'Halifax', 17),
+              wageRow('area', '1250', 'Halifax', 17),
             ]
           : [wageRow('national', 'CA', 'Canada', 25)],
     })),

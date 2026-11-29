@@ -1,0 +1,8 @@
+# Copy to .dev.vars (git-ignored) and replace each value with your own key.
+# Never commit .dev.vars, never paste keys into chats or issues. See docs/security.md.
+# A key left as replace-me is treated as missing; the app runs with any subset of the LLM keys.
+GROQ_API_KEY=replace-me
+GEMINI_API_KEY=replace-me
+OPENROUTER_API_KEY=replace-me
+# Local development can use Cloudflare's always-passes test secret: 1x0000000000000000000000000000000AA
+TURNSTILE_SECRET=replace-me

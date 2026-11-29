@@ -65,3 +65,23 @@ describe('app', () => {
     expect(res.headers.get('Cache-Control')).toBe('no-store');
   });
 });
+
+describe('health and places', () => {
+  it('GET /api/health reports data versions and no secret-looking values', async () => {
+    const res = await (await app()).request('/api/health');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      ok: true,
+      dataVersions: { CA: null, US: null, GB: null },
+      embeddingModel: '@cf/baai/bge-m3',
+    });
+    expect(await (await (await app()).request('/api/health')).text()).not.toMatch(
+      /key|secret|token/i,
+    );
+  });
+  it('GET /api/places validates the country', async () => {
+    expect((await (await app()).request('/api/places?country=XX&q=hali')).status).toBe(400);
+    const res = await (await app()).request('/api/places?country=CA&q=h');
+    expect(await res.json()).toEqual([]);
+  });
+});

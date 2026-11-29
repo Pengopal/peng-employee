@@ -1,4 +1,12 @@
-import { IndustryMatchRequestSchema, PlanRequestSchema } from '@peng/shared';
+import { getMeta } from '@peng/db';
+import {
+  COUNTRY_CODES,
+  CountrySchema,
+  EMBEDDING_MODEL,
+  IndustryMatchRequestSchema,
+  PlanRequestSchema,
+  type CountryCode,
+} from '@peng/shared';
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
@@ -6,6 +14,7 @@ import type { z } from 'zod';
 import type { AppDeps } from './deps.ts';
 import { errorBody, HttpError, type ErrorStatus } from './errors.ts';
 import { matchIndustry } from './services/industry.ts';
+import { searchPlaces } from './services/places.ts';
 import { createPlan, getPlan } from './services/plan.ts';
 
 export type Env = { Variables: { requestId: string } };
@@ -46,6 +55,22 @@ export function createApp(deps: AppDeps): Hono<Env> {
       onError: (c) => c.json(errorBody(413, c.get('requestId')), 413),
     }),
   );
+
+  app.get('/api/health', async (c) => {
+    const dataVersions = Object.fromEntries(
+      await Promise.all(
+        COUNTRY_CODES.map(async (cc) => [cc, await getMeta(deps.db, `dataVersion:${cc}`)]),
+      ),
+    ) as Record<CountryCode, string | null>;
+    return c.json({ ok: true, dataVersions, embeddingModel: EMBEDDING_MODEL });
+  });
+
+  app.get('/api/places', async (c) => {
+    const country = CountrySchema.safeParse(c.req.query('country'));
+    if (!country.success) throw new HttpError(400);
+    const q = (c.req.query('q') ?? '').slice(0, 64);
+    return c.json(await searchPlaces(deps.db, country.data, q));
+  });
 
   app.post('/api/industry/match', async (c) => {
     const req = await readJson(c, IndustryMatchRequestSchema);

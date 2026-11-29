@@ -28,16 +28,16 @@ The import rules in the last column are enforced by `scripts/repo/boundaries.tes
 
 ## Commands
 
-| Task                      | Command                                                                            |
-| ------------------------- | ---------------------------------------------------------------------------------- |
-| Install                   | `pnpm install`                                                                     |
-| Lint + format + typecheck | `vp check` (add `--fix` to fix)                                                    |
-| All unit tests            | `vp run -r test`                                                                   |
-| One package's tests       | `vp run @peng/shared#test`                                                         |
-| Build everything          | `vp run -r build`                                                                  |
-| Web dev server            | `vp run @peng/web#dev`                                                             |
-| API + site locally        | `wrangler dev` in `apps/api` (needs `apps/api/.dev.vars`, see `.dev.vars.example`) |
-| Load a country pack       | see [docs/SETUP.md](docs/SETUP.md)                                                 |
+| Task                      | Command                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| Install                   | `pnpm install`                                                               |
+| Lint + format + typecheck | `vp check` (add `--fix` to fix)                                              |
+| All unit tests            | `vp run -r test`                                                             |
+| One package's tests       | `vp run @peng/shared#test`                                                   |
+| Build everything          | `vp run -r build`                                                            |
+| Web dev server            | `vp run @peng/web#dev`                                                       |
+| API + site locally        | `vp run @peng/api#dev:offline` (no login) or `#dev` (needs `wrangler login`) |
+| Load a country pack       | see [docs/SETUP.md](docs/SETUP.md)                                           |
 
 Vite+ is a project dev dependency. Without the global `vp` CLI, prefix commands with `pnpm exec` (for example
 `pnpm exec vp check`). The pre-commit hook runs `vp staged`: gitleaks on staged files, then `vp check --fix`.
@@ -72,6 +72,9 @@ Vite+ is a project dev dependency. Without the global `vp` CLI, prefix commands 
 | Country data parsers                  | `scripts/packs/<country>/parse.ts`                                   |
 | Raw data files, URLs and licences     | `scripts/SOURCES.md`                                                 |
 | Security headers for the site         | `apps/web/public/_headers`                                           |
+| Secrets inventory and rotation        | `docs/security.md`                                                   |
+| Cloudflare account, tokens, keys      | `docs/guides/cloudflare-setup.md`                                    |
+| Worker bindings and vars              | `apps/api/wrangler.jsonc`                                            |
 
 ## Never
 
