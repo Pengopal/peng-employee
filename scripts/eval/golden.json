@@ -1,0 +1,351 @@
+{
+  "$comment": "Golden set for vp run @peng/scripts#eval. naics: industries that count as a hit. codes: roles that count as relevant for precision@5. vague: expects needsMoreDetail.",
+  "cases": [
+    {
+      "id": "ca-bakery",
+      "country": "CA",
+      "place": "Halifax",
+      "region": "NS",
+      "teamSize": "2-5",
+      "description": "A bakery and café. We bake bread every morning and sell coffee and lunch.",
+      "naics": ["311811", "445291", "722512"],
+      "codes": ["63202", "65201", "63200", "62020", "65100", "64100", "62200"]
+    },
+    {
+      "id": "ca-plumbing",
+      "country": "CA",
+      "place": "Calgary",
+      "region": "AB",
+      "teamSize": "2-5",
+      "description": "A small plumbing company. We fix leaks and install water heaters in homes.",
+      "naics": ["238220"],
+      "codes": ["72300", "72402", "75110", "75119", "13110", "14100", "14101"]
+    },
+    {
+      "id": "ca-dental",
+      "country": "CA",
+      "place": "Toronto",
+      "region": "ON",
+      "teamSize": "6+",
+      "description": "A family dental clinic with two dentists and a front desk.",
+      "naics": ["621210"],
+      "codes": ["32111", "33100", "13112", "14101", "12200", "32112"]
+    },
+    {
+      "id": "ca-salon",
+      "country": "CA",
+      "place": "Vancouver",
+      "region": "BC",
+      "teamSize": "1",
+      "description": "A hair salon. I cut and colour hair and want to add nails and facials.",
+      "naics": ["812115", "812114"],
+      "codes": ["63210", "63211", "14101", "64100", "65310"]
+    },
+    {
+      "id": "ca-accounting",
+      "country": "CA",
+      "place": "Ottawa",
+      "region": "ON",
+      "teamSize": "2-5",
+      "description": "An accounting firm that does bookkeeping, payroll and tax returns for small businesses.",
+      "naics": ["541212", "541213", "541215"],
+      "codes": ["11100", "12200", "14200", "13110", "14100", "14101"]
+    },
+    {
+      "id": "ca-software",
+      "country": "CA",
+      "place": "Waterloo",
+      "region": "ON",
+      "teamSize": "2-5",
+      "description": "We build custom web and mobile apps for local businesses.",
+      "naics": ["541514", "513211"],
+      "codes": ["21232", "21231", "21234", "21230", "22221", "22222", "21233"]
+    },
+    {
+      "id": "ca-landscaping",
+      "country": "CA",
+      "place": "Winnipeg",
+      "region": "MB",
+      "teamSize": "2-5",
+      "description": "Landscaping company. We mow lawns, plant gardens and clear snow in winter.",
+      "naics": ["561730"],
+      "codes": ["85121", "82031", "22114", "75119", "85103"]
+    },
+    {
+      "id": "ca-dairy",
+      "country": "CA",
+      "place": "Saskatoon",
+      "region": "SK",
+      "teamSize": "2-5",
+      "description": "A family dairy farm with 120 cows. We milk twice a day and grow our own hay.",
+      "naics": ["112120"],
+      "codes": ["84120", "85100", "82030", "85101", "72401"]
+    },
+    {
+      "id": "ca-greenhouse",
+      "country": "CA",
+      "place": "Leamington",
+      "region": "ON",
+      "teamSize": "6+",
+      "description": "We grow tomatoes and peppers in greenhouses and sell to grocery stores.",
+      "naics": ["111219", "111421"],
+      "codes": ["85103", "85101", "82030", "22114", "84120"]
+    },
+    {
+      "id": "ca-restaurant-qc",
+      "country": "CA",
+      "place": "Montréal",
+      "region": "QC",
+      "teamSize": "6+",
+      "description": "A sit-down restaurant serving Quebec dishes, open for lunch and dinner, with a bar.",
+      "naics": ["722511"],
+      "codes": ["63200", "62200", "65200", "65201", "64301", "62020"]
+    },
+    {
+      "id": "ca-daycare-qc",
+      "country": "CA",
+      "place": "Québec",
+      "region": "QC",
+      "teamSize": "2-5",
+      "description": "A home daycare for young children. We look after kids from one to five years old.",
+      "naics": ["624410"],
+      "codes": ["42202", "65310", "65201", "63200"]
+    },
+    {
+      "id": "ca-convenience-yt",
+      "country": "CA",
+      "place": "Whitehorse",
+      "region": "YT",
+      "teamSize": "1",
+      "description": "A corner convenience store selling snacks, drinks, milk and lottery tickets.",
+      "naics": ["445131"],
+      "codes": ["65100", "64100", "65102", "62010"]
+    },
+    {
+      "id": "ca-electrician-nt",
+      "country": "CA",
+      "place": "Yellowknife",
+      "region": "NT",
+      "teamSize": "2-5",
+      "description": "An electrical contractor wiring new houses and fixing power problems for businesses.",
+      "naics": ["238210"],
+      "codes": ["72200", "75110", "75119", "13110", "14100"]
+    },
+    {
+      "id": "ca-outfitter-nu",
+      "country": "CA",
+      "place": "Iqaluit",
+      "region": "NU",
+      "teamSize": "1",
+      "description": "I run guided fishing and snowmobile trips for visitors on the land.",
+      "naics": ["561520"],
+      "codes": ["64322", "64320", "62022"]
+    },
+    {
+      "id": "ca-bnb",
+      "country": "CA",
+      "place": "Charlottetown",
+      "region": "PE",
+      "teamSize": "1",
+      "description": "A bed and breakfast with six rooms. We serve a hot breakfast every morning.",
+      "naics": ["721191", "721111", "721114"],
+      "codes": ["65310", "64314", "63200", "62021", "65201"]
+    },
+    {
+      "id": "ca-auto",
+      "country": "CA",
+      "place": "Moncton",
+      "region": "NB",
+      "teamSize": "2-5",
+      "description": "A car repair garage. We do oil changes, brakes, tires and engine repairs.",
+      "naics": ["811111"],
+      "codes": ["72410", "72020", "14101", "13110", "75119"]
+    },
+    {
+      "id": "ca-homecare",
+      "country": "CA",
+      "place": "Edmonton",
+      "region": "AB",
+      "teamSize": "6+",
+      "description": "We send caregivers to seniors' homes to help with bathing, meals and medicine.",
+      "naics": ["621610"],
+      "codes": ["44101", "33102", "32101", "31301", "13112"]
+    },
+    {
+      "id": "ca-fishing",
+      "country": "CA",
+      "place": "St. John's",
+      "region": "NL",
+      "teamSize": "2-5",
+      "description": "A fishing boat that catches crab and cod off the coast.",
+      "naics": ["114113"],
+      "codes": ["83121", "84121", "83120", "95107"]
+    },
+    {
+      "id": "ca-vague-1",
+      "country": "CA",
+      "place": "Halifax",
+      "region": "NS",
+      "teamSize": "1",
+      "description": "I want to start something and hire people.",
+      "vague": true
+    },
+    {
+      "id": "ca-vague-2",
+      "country": "CA",
+      "place": "Toronto",
+      "region": "ON",
+      "teamSize": "2-5",
+      "description": "We are a small company that helps clients.",
+      "vague": true
+    },
+    {
+      "id": "us-taco",
+      "country": "US",
+      "place": "Austin",
+      "region": "TX",
+      "teamSize": "1",
+      "description": "A taco truck. We sell tacos and burritos at lunch and on weekends.",
+      "naics": ["722330", "722512"],
+      "codes": ["35-2014", "35-2011", "35-3023", "35-2021", "35-1012", "41-2011"]
+    },
+    {
+      "id": "us-landscaping",
+      "country": "US",
+      "place": "Charlotte",
+      "region": "NC",
+      "teamSize": "2-5",
+      "description": "A landscaping company that mows lawns and plants gardens for homeowners.",
+      "naics": ["561730"],
+      "codes": ["37-3011", "37-1012", "37-3013", "37-3019", "53-3033"]
+    },
+    {
+      "id": "us-candles",
+      "country": "US",
+      "place": "Portland",
+      "region": "OR",
+      "teamSize": "1",
+      "description": "An online shop selling handmade candles and soaps. I make them and ship orders myself.",
+      "naics": ["459999", "459420", "325610"],
+      "codes": ["53-7064", "43-5071", "43-4051", "13-1161", "41-2031", "27-1024"]
+    },
+    {
+      "id": "us-dental",
+      "country": "US",
+      "place": "Phoenix",
+      "region": "AZ",
+      "teamSize": "6+",
+      "description": "A family dental office with two dentists, cleanings and fillings.",
+      "naics": ["621210"],
+      "codes": ["29-1292", "31-9091", "43-6013", "43-4171", "43-3031"]
+    },
+    {
+      "id": "us-auto",
+      "country": "US",
+      "place": "Columbus",
+      "region": "OH",
+      "teamSize": "2-5",
+      "description": "An auto repair shop. Oil changes, brakes, engine and body work.",
+      "naics": ["811111", "811121"],
+      "codes": ["49-3023", "49-3021", "43-4171", "43-9061", "11-1021"]
+    },
+    {
+      "id": "us-salon",
+      "country": "US",
+      "place": "Miami",
+      "region": "FL",
+      "teamSize": "2-5",
+      "description": "A beauty salon offering haircuts, color, nails and skin care.",
+      "naics": ["812115", "812114"],
+      "codes": ["39-5012", "39-5011", "39-5092", "39-5094", "43-4171"]
+    },
+    {
+      "id": "us-childcare",
+      "country": "US",
+      "place": "Denver",
+      "region": "CO",
+      "teamSize": "6+",
+      "description": "A childcare center for babies and preschoolers, open weekdays from 7 to 6.",
+      "naics": ["624410"],
+      "codes": ["39-9011", "25-2011", "11-9031", "35-2012", "37-2011"]
+    },
+    {
+      "id": "us-vague",
+      "country": "US",
+      "place": "Chicago",
+      "region": "IL",
+      "teamSize": "2-5",
+      "description": "Small business, need staff soon.",
+      "vague": true
+    },
+    {
+      "id": "gb-salon",
+      "country": "GB",
+      "place": "Leeds",
+      "region": "E12000003",
+      "teamSize": "2-5",
+      "description": "A hair salon. We cut, colour and style hair for adults and children.",
+      "naics": ["812115", "812114"],
+      "codes": ["6221", "6222", "4216", "1253", "7111"]
+    },
+    {
+      "id": "gb-builder",
+      "country": "GB",
+      "place": "Bristol",
+      "region": "E12000009",
+      "teamSize": "2-5",
+      "description": "A small building firm that fits kitchens and bathrooms.",
+      "naics": ["236110", "238350", "238220"],
+      "codes": ["5316", "5315", "5241", "5319", "9129", "5330", "4122"]
+    },
+    {
+      "id": "gb-cafe",
+      "country": "GB",
+      "place": "Manchester",
+      "region": "E12000002",
+      "teamSize": "2-5",
+      "description": "A café serving breakfast, lunch and homemade cakes.",
+      "naics": ["722512", "722511"],
+      "codes": ["9266", "5435", "5434", "9263", "9264", "1222", "9261", "5432"]
+    },
+    {
+      "id": "gb-homecare",
+      "country": "GB",
+      "place": "Cardiff",
+      "region": "W92000004",
+      "teamSize": "6+",
+      "description": "A home care agency. Our carers visit older people to help with washing, meals and medicine.",
+      "naics": ["621610"],
+      "codes": ["6135", "6136", "4216", "4159"]
+    },
+    {
+      "id": "gb-plumbing",
+      "country": "GB",
+      "place": "Glasgow",
+      "region": "S92000003",
+      "teamSize": "1",
+      "description": "A plumbing and heating business. I fit boilers and fix leaks in homes.",
+      "naics": ["238220"],
+      "codes": ["5315", "9129", "5319", "4122", "4216"]
+    },
+    {
+      "id": "gb-farm",
+      "country": "GB",
+      "place": "Norwich",
+      "region": "E12000006",
+      "teamSize": "2-5",
+      "description": "A vegetable farm growing potatoes, carrots and leeks, with a farm shop.",
+      "naics": ["111219", "111211"],
+      "codes": ["9111", "5111", "5112", "9119", "1211", "7111"]
+    },
+    {
+      "id": "gb-vague",
+      "country": "GB",
+      "place": "London",
+      "region": "E12000007",
+      "teamSize": "1",
+      "description": "Looking for help with my business.",
+      "vague": true
+    }
+  ]
+}

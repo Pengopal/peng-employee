@@ -39,6 +39,7 @@ The import rules in the last column are enforced by `scripts/repo/boundaries.tes
 | Browser journeys          | `pnpm --filter @peng/web test:e2e` (set `PW_CHANNEL=msedge` or `chrome`)     |
 | API + site locally        | `vp run @peng/api#dev:offline` (no login) or `#dev` (needs `wrangler login`) |
 | Load a country pack       | see [docs/SETUP.md](docs/SETUP.md)                                           |
+| Golden-set eval           | `vp run @peng/scripts#eval` (local API only; see docs/eval-results.md)       |
 
 Vite+ is a project dev dependency. Without the global `vp` CLI, prefix commands with `pnpm exec` (for example
 `pnpm exec vp check`). The pre-commit hook runs `vp staged`: gitleaks on staged files, then `vp check --fix`.
@@ -68,6 +69,7 @@ Vite+ is a project dev dependency. Without the global `vp` CLI, prefix commands 
 | Request/response shapes               | `packages/shared/src/schemas.ts`                                     |
 | Employer cost rates and their sources | `packages/shared/src/cost/<country>.ts`                              |
 | Retrieval thresholds and top-k        | `apps/api/src/retrieval-config.ts`                                   |
+| Golden set and its latest results     | `scripts/eval/golden.json`, `docs/eval-results.md`                   |
 | LLM providers and fallback            | `apps/api/src/llm/`                                                  |
 | Prompts                               | `apps/api/src/services/industry.ts`, `apps/api/src/services/plan.ts` |
 | Country data parsers                  | `scripts/packs/<country>/parse.ts`                                   |
