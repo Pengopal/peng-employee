@@ -39,7 +39,7 @@ const CHAIN: {
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
     key: 'GEMINI_API_KEY',
     modelVar: 'LLM_GEMINI_MODEL',
-    defaultModel: 'gemini-flash-latest',
+    defaultModel: 'gemini-flash-lite-latest',
   },
   {
     name: 'openrouter',

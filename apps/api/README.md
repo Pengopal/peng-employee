@@ -15,3 +15,19 @@ The Cloudflare Worker: a small Hono REST API that also serves the built web app 
 ```bash
 vp run @peng/api#test
 ```
+
+## Layout
+
+| Path                      | What it does                                                                                   |
+| ------------------------- | ---------------------------------------------------------------------------------------------- |
+| `src/app.ts`              | `createApp(deps)`: routes, request IDs, 8 KB body limit, security headers, generic JSON errors |
+| `src/deps.ts`             | `AppDeps`: database, embedder, LLM providers, guards, clock and ID maker. Tests pass stubs     |
+| `src/errors.ts`           | The only error messages clients see. Every error body is `{ error, requestId }`                |
+| `src/retrieval-config.ts` | Retrieval thresholds and top-k                                                                 |
+| `src/services/`           | `industry.ts` (match), plus the cache and text helpers. Prompts live with their service        |
+| `src/llm/`                | Providers and `generateStructured`                                                             |
+| `src/vector/`             | In-memory vector search                                                                        |
+| `src/test/helpers.ts`     | Test-only builders                                                                             |
+
+User text goes into prompts only inside `<business_description>` tags, with anything tag-like removed first.
+LLM sentences with digits, currency or links are dropped and replaced with the definition's first sentence.

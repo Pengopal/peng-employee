@@ -8,14 +8,14 @@ peng-employee uses free LLM tiers only, through each provider's OpenAI-compatibl
 Each plan makes at most two LLM calls. Each call tries the providers in this order and moves to the next one on a
 rate limit (429), an error, a 15-second timeout, or output that doesn't match the schema.
 
-| Order | Provider   | Base URL                                                  | Default model         | Model variable         | Key secret           |
-| ----- | ---------- | --------------------------------------------------------- | --------------------- | ---------------------- | -------------------- |
-| 1     | Groq       | `https://api.groq.com/openai/v1`                          | `openai/gpt-oss-120b` | `LLM_GROQ_MODEL`       | `GROQ_API_KEY`       |
-| 2     | Gemini     | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-flash-latest` | `LLM_GEMINI_MODEL`     | `GEMINI_API_KEY`     |
-| 3     | OpenRouter | `https://openrouter.ai/api/v1`                            | `openrouter/free`     | `LLM_OPENROUTER_MODEL` | `OPENROUTER_API_KEY` |
+| Order | Provider   | Base URL                                                  | Default model              | Model variable         | Key secret           |
+| ----- | ---------- | --------------------------------------------------------- | -------------------------- | ---------------------- | -------------------- |
+| 1     | Groq       | `https://api.groq.com/openai/v1`                          | `openai/gpt-oss-120b`      | `LLM_GROQ_MODEL`       | `GROQ_API_KEY`       |
+| 2     | Gemini     | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-flash-lite-latest` | `LLM_GEMINI_MODEL`     | `GEMINI_API_KEY`     |
+| 3     | OpenRouter | `https://openrouter.ai/api/v1`                            | `openrouter/free`          | `LLM_OPENROUTER_MODEL` | `OPENROUTER_API_KEY` |
 
 - A provider with no key (or the `replace-me` placeholder) is skipped, so the app runs with any subset of keys.
-- `gemini-flash-latest` is Google's alias for the current Flash model. Gemini 2.5 models were shut down in
+- `gemini-flash-lite-latest` is Google's alias for the current Flash-Lite model (the spec's pick: the highest free limits). Gemini 2.5 models were shut down in
   October 2026, so pinned 2.x IDs no longer work.
 - `openrouter/free` is OpenRouter's router. It picks a free model that supports the requested features, including
   structured output.

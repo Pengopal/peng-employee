@@ -1,0 +1,61 @@
+import { IndustryMatchRequestSchema } from '@peng/shared';
+import { Hono, type Context } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import { secureHeaders } from 'hono/secure-headers';
+import type { z } from 'zod';
+import type { AppDeps } from './deps.ts';
+import { errorBody, HttpError, type ErrorStatus } from './errors.ts';
+import { matchIndustry } from './services/industry.ts';
+
+export type Env = { Variables: { requestId: string } };
+
+const MAX_BODY = 8 * 1024;
+
+/** Parse and validate a JSON body. Anything wrong is a plain 400; Zod's details are not sent. */
+export async function readJson<T>(c: Context<Env>, schema: z.ZodType<T>): Promise<T> {
+  let raw: unknown;
+  try {
+    raw = await c.req.json();
+  } catch {
+    throw new HttpError(400);
+  }
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) throw new HttpError(400);
+  return parsed.data;
+}
+
+/** The API. Routes are added by `routes` so tests can build the app with stub dependencies. */
+export function createApp(deps: AppDeps): Hono<Env> {
+  const app = new Hono<Env>();
+
+  app.use('/api/*', async (c, next) => {
+    const id = crypto.randomUUID();
+    c.set('requestId', id);
+    c.header('X-Request-Id', id);
+    c.header('Cache-Control', 'no-store');
+    await next();
+  });
+  app.use('/api/*', secureHeaders());
+  app.use(
+    '/api/*',
+    bodyLimit({
+      maxSize: MAX_BODY,
+      onError: (c) => c.json(errorBody(413, c.get('requestId')), 413),
+    }),
+  );
+
+  app.post('/api/industry/match', async (c) => {
+    const req = await readJson(c, IndustryMatchRequestSchema);
+    return c.json(await matchIndustry(deps, req));
+  });
+
+  app.notFound((c) => c.json(errorBody(404, c.get('requestId') ?? crypto.randomUUID()), 404));
+  app.onError((err, c) => {
+    const requestId = c.get('requestId') ?? crypto.randomUUID();
+    const status: ErrorStatus = err instanceof HttpError ? err.status : 500;
+    // Log the error type only: messages can carry user text or provider details.
+    if (status === 500) deps.log({ event: 'unhandled_error', requestId, name: err.name });
+    return c.json(errorBody(status, requestId), status);
+  });
+  return app;
+}
