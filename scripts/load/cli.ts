@@ -9,6 +9,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { cliArgs } from '../src/cli-args.ts';
 import { parseCa } from '../packs/ca/parse.ts';
 import { parseIndustry } from '../packs/industry/parse.ts';
 import type { ParsedPack } from '../packs/types.ts';
@@ -19,6 +20,7 @@ const PACKS: Record<string, (dir: string, version: string) => Promise<ParsedPack
 };
 
 const { values } = parseArgs({
+  args: cliArgs(),
   options: {
     pack: { type: 'string' },
     dir: { type: 'string' },

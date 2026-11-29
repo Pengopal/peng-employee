@@ -10,6 +10,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { cliArgs } from '../src/cli-args.ts';
 import {
   fakeEmbedder,
   industryText,
@@ -29,6 +30,7 @@ const OCCUPATIONS: Record<string, { country: string; parse: (dir: string) => Par
   };
 
 const { values } = parseArgs({
+  args: cliArgs(),
   options: {
     kind: { type: 'string' },
     pack: { type: 'string' },
