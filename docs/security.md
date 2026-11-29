@@ -19,6 +19,40 @@ machine, git-ignored). Nothing else: not `wrangler.jsonc`, not a `VITE_*` variab
 Not secrets, and fine to commit: the D1 `database_id`, the Turnstile **site** key (`VITE_TURNSTILE_SITE_KEY`, the
 only allowed client variable), model names and `LLM_DAILY_CAP`.
 
+### Cloudflare token scopes
+
+Make two tokens, each limited to **this account only**, so one leaking does not give the other's powers:
+
+- **Embedding (your shell):** the **Workers AI** template (Workers AI: Read). It can run models and nothing else.
+- **Deploy (GitHub Actions):** the **Edit Cloudflare Workers** template plus **D1: Edit**. Remove any zone or account
+  permission the template adds that the deploy does not use.
+
+Step by step: [guides/cloudflare-setup.md](guides/cloudflare-setup.md).
+
+### The old project's key
+
+The university project this app replaces used an OpenAI key. This app never uses it. If it still exists, revoke it at
+platform.openai.com → API keys.
+
+## If a key leaks
+
+1. **Rotate it now**, before anything else: create a new key at the provider (the "Rotate" column above), then
+   `wrangler secret put <NAME>` from `apps/api` (or update the GitHub secret), then delete the old key at the
+   provider. Deleting is what stops the leak; adding the new one only keeps the app running.
+2. **Check for misuse.** Look at the provider's own usage page for calls you did not make. For the LLM keys, compare
+   with this app's own count of calls per day:
+
+   ```bash
+   wrangler d1 execute peng --remote --command "SELECT date(created_at / 1000, 'unixepoch') AS day, provider, outcome, COUNT(*) AS calls FROM llm_call_log GROUP BY day, provider, outcome ORDER BY day DESC LIMIT 60"
+   ```
+
+   Calls at the provider that this table does not show came from somebody else.
+
+3. **Find how it leaked** (a commit, a screenshot, a pasted log) and remove it. A key in git history stays readable
+   after it is deleted from the latest commit, so rotating is the fix; rewriting history is not.
+4. If the Cloudflare deploy token leaked, also check the Workers and D1 audit log (dashboard → Manage account →
+   Audit log) for deploys or database changes you did not make.
+
 ## What the code guarantees
 
 - Keys are sent only in the `Authorization` header to their own provider, and never appear in errors or logs.

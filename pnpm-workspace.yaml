@@ -47,3 +47,5 @@ onlyBuiltDependencies:
 
 overrides:
   vite@*: 'catalog:'
+  # exceljs (scripts only) asks for uuid 8; 11.1.1 fixes GHSA-w5hq-g745-h8pq and still serves require('uuid').v4.
+  exceljs>uuid: ^11.1.1
