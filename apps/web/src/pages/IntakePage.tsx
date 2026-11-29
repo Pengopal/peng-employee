@@ -145,7 +145,10 @@ export function IntakePage() {
               <StepAboutForm
                 about={about}
                 onChange={updateAbout}
-                onContinue={() => matchIndustry.mutate()}
+                onContinue={() => {
+                  setNeedsMoreDetail(false);
+                  matchIndustry.mutate();
+                }}
                 checking={matchIndustry.isPending}
                 needsMoreDetail={needsMoreDetail}
                 error={matchIndustry.error}

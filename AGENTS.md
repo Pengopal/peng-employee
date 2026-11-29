@@ -36,6 +36,7 @@ The import rules in the last column are enforced by `scripts/repo/boundaries.tes
 | One package's tests       | `vp run @peng/shared#test`                                                   |
 | Build everything          | `vp run -r build`                                                            |
 | Web dev server            | `vp run @peng/web#dev`                                                       |
+| Browser journeys          | `pnpm --filter @peng/web test:e2e` (set `PW_CHANNEL=msedge` or `chrome`)     |
 | API + site locally        | `vp run @peng/api#dev:offline` (no login) or `#dev` (needs `wrangler login`) |
 | Load a country pack       | see [docs/SETUP.md](docs/SETUP.md)                                           |
 

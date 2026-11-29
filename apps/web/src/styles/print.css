@@ -1,0 +1,28 @@
+/* Printing a plan (Print or save as PDF): no controls, every "Details" open, the sources in the footer kept. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    font-size: 11pt;
+  }
+  header,
+  [data-print-hide],
+  [role='radiogroup'] {
+    display: none !important;
+  }
+  details > summary {
+    list-style: none;
+  }
+  details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  article {
+    break-inside: avoid;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+  }
+}

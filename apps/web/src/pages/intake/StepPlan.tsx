@@ -8,7 +8,8 @@ import { Label } from '@/components/ui/label.tsx';
 import { en } from '@/copy/en.ts';
 import { currencySymbol } from '@/format.ts';
 import { cn } from '@/lib/utils.ts';
-import { ErrorNote, StepActions } from './shared.tsx';
+import { ErrorNote } from '@/components/ErrorNote.tsx';
+import { StepActions } from './shared.tsx';
 
 const s3 = en.intake.step3;
 const MAX_BUDGET = 100_000_000;

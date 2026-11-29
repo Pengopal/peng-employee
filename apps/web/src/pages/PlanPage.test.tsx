@@ -1,0 +1,199 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
+import { COST_RULES, estimateYearlyCost, type Hours, type Plan, type PlanRole } from '@peng/shared';
+import { api, ApiError } from '@/api/client.ts';
+import { en } from '@/copy/en.ts';
+import { formatMoney } from '@/format.ts';
+import { caPlan } from '@/test/fixtures.ts';
+import { renderPage } from '@/test/render.tsx';
+import { PlanPage } from './PlanPage.tsx';
+
+vi.mock('@/api/client.ts', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/api/client.ts')>();
+  return {
+    ...real,
+    api: { matchIndustry: vi.fn(), createPlan: vi.fn(), getPlan: vi.fn(), searchPlaces: vi.fn() },
+  };
+});
+
+const p = en.plan;
+const rules = COST_RULES.CA!;
+
+function yearly(role: PlanRole, hours: Hours): number {
+  return estimateYearlyCost(role.wage!, hours, caPlan.location.regionCode, rules)!.total;
+}
+const cost = (role: PlanRole, hours: Hours) =>
+  p.costPerYear(formatMoney(yearly(role, hours), 'CA'));
+const role = (title: string) => caPlan.roles.find((r) => r.title === title)!;
+const card = (title: string) => screen.getByRole('article', { name: title });
+
+async function show(plan: Plan) {
+  vi.mocked(api.getPlan).mockResolvedValue(plan);
+  const r = await renderPage(<PlanPage id={plan.id} />);
+  await screen.findByRole('heading', { level: 1, name: p.title });
+  return r;
+}
+
+afterEach(() => vi.mocked(api.getPlan).mockReset());
+
+describe('PlanPage', () => {
+  it('ranked: Hire first / Hire next / As you grow, in order', async () => {
+    await show(caPlan);
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(headings.filter((h) => (Object.values(p.tiers) as string[]).includes(h!))).toEqual([
+      p.tiers.first,
+      p.tiers.next,
+      p.tiers.grow,
+    ]);
+    const titles = screen.getAllByRole('article').map((a) => a.getAttribute('aria-label') ?? '');
+    expect(titles).toEqual([
+      'Bakers',
+      'Food counter attendants',
+      'Cooks',
+      'Food service supervisors',
+    ]);
+  });
+
+  it('card: reason, low · median · high, geo label, "Estimate" cost', async () => {
+    await show(caPlan);
+    const c = within(card('Bakers'));
+    expect(c.getByText(role('Bakers').reason!)).toBeInTheDocument();
+    expect(c.getByText('$17.00 – $17.00 – $25.70 /hr')).toBeInTheDocument();
+    expect(c.getByText(p.wageRange)).toBeInTheDocument();
+    expect(c.getByText(p.geo('area', 'Halifax'))).toBeInTheDocument();
+    expect(c.getByText(p.estimate)).toBeInTheDocument();
+    expect(c.getByText(cost(role('Bakers'), 'full'))).toBeInTheDocument();
+  });
+
+  it('Full/Part toggle recalculates with no network call', async () => {
+    const user = userEvent.setup();
+    await show(caPlan);
+    const c = within(card('Bakers'));
+    await user.click(c.getByRole('radio', { name: p.part }));
+    expect(c.getByText(cost(role('Bakers'), 'part'))).toBeInTheDocument();
+    expect(c.queryByText(cost(role('Bakers'), 'full'))).not.toBeInTheDocument();
+    expect(api.getPlan).toHaveBeenCalledTimes(1);
+  });
+
+  it('total sums the "first" tier only', async () => {
+    const user = userEvent.setup();
+    await show(caPlan);
+    expect(
+      screen.getByText(p.totalFirst(1, formatMoney(yearly(role('Bakers'), 'full'), 'CA'))),
+    ).toBeInTheDocument();
+    await user.click(within(card('Bakers')).getByRole('radio', { name: p.part }));
+    expect(
+      screen.getByText(p.totalFirst(1, formatMoney(yearly(role('Bakers'), 'part'), 'CA'))),
+    ).toBeInTheDocument();
+  });
+
+  it('budget: Fits / When you have more room + summary bar', async () => {
+    await show({ ...caPlan, mode: 'budget', budget: { amount: 50000, period: 'year' } });
+    const fits = screen.getByRole('region', { name: p.budget.fits });
+    const later = screen.getByRole('region', { name: p.budget.later });
+    expect(
+      within(fits)
+        .getAllByRole('article')
+        .map((a) => a.getAttribute('aria-label')),
+    ).toEqual(['Bakers']);
+    expect(
+      within(later)
+        .getAllByRole('article')
+        .map((a) => a.getAttribute('aria-label')),
+    ).toEqual(['Food counter attendants', 'Cooks', 'Food service supervisors']);
+    expect(
+      screen.getByText(
+        p.budget.summary(
+          formatMoney(yearly(role('Bakers'), 'full'), 'CA'),
+          formatMoney(50000, 'CA'),
+        ),
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: p.tiers.first })).not.toBeInTheDocument();
+  });
+
+  it('budget too small: nothing-fits message naming cheapest role and cost', async () => {
+    await show({ ...caPlan, mode: 'budget', budget: { amount: 1000, period: 'month' } });
+    expect(
+      screen.getByText(
+        p.budget.nothingFits(
+          'Bakers',
+          p.part.toLowerCase(),
+          formatMoney(yearly(role('Bakers'), 'part'), 'CA'),
+        ),
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: p.budget.fits })).not.toBeInTheDocument();
+  });
+
+  it('wage null: "No wage data published", excluded from totals', async () => {
+    const plan: Plan = {
+      ...caPlan,
+      roles: caPlan.roles.map((r) => (r.tier === 'first' ? { ...r, wage: null } : r)),
+    };
+    await show(plan);
+    expect(within(card('Bakers')).getByText(p.noWage)).toBeInTheDocument();
+    expect(within(card('Bakers')).queryByRole('radio')).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Total for/)).not.toBeInTheDocument();
+  });
+
+  it('degraded: AI-busy note, no tier headings', async () => {
+    await show({
+      ...caPlan,
+      degraded: true,
+      roles: caPlan.roles.map((r) => ({ ...r, tier: null, reason: null })),
+    });
+    expect(screen.getByText(p.degraded)).toBeInTheDocument();
+    for (const t of Object.values(p.tiers))
+      expect(screen.queryByRole('heading', { name: t })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(4);
+  });
+
+  it('cost explainer lists rules.included and rules.notIncluded and rules.notes', async () => {
+    await show(caPlan);
+    const ex = screen.getByRole('region', { name: p.costs.title });
+    for (const line of [...rules.included, ...rules.notIncluded, ...rules.notes]) {
+      expect(within(ex).getByText(line)).toBeInTheDocument();
+    }
+  });
+
+  it('Details: occupation code, source, ref period, data version', async () => {
+    const user = userEvent.setup();
+    await show(caPlan);
+    const c = within(card('Bakers'));
+    expect(c.getByText('63202')).not.toBeVisible();
+    await user.click(c.getByText(p.details));
+    expect(c.getByText('63202')).toBeVisible();
+    expect(c.getByText('Job Bank wages (LFS)')).toBeVisible();
+    expect(c.getByText('2024-2025')).toBeVisible();
+    expect(c.getByText(caPlan.dataVersion)).toBeVisible();
+  });
+
+  it('Save & share copies /plan/:id', async () => {
+    const user = userEvent.setup();
+    await show(caPlan);
+    await user.click(screen.getByRole('button', { name: p.share }));
+    await expect(navigator.clipboard.readText()).resolves.toBe(
+      `${window.location.origin}/plan/${caPlan.id}`,
+    );
+  });
+
+  it('unknown id → not found + Start over', async () => {
+    vi.mocked(api.getPlan).mockRejectedValue(new ApiError(404, 'req-1'));
+    await renderPage(<PlanPage id="p_missing0" />);
+    expect(await screen.findByText(en.errors.notFound)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: en.app.startOver })).toHaveAttribute('href', '/');
+  });
+
+  it('renders role text as plain text', async () => {
+    await show({
+      ...caPlan,
+      roles: [
+        { ...caPlan.roles[0]!, reason: '<b>bold</b> reason', whatTheyDo: '<script>x</script>' },
+      ],
+    });
+    expect(screen.getByText('<b>bold</b> reason')).toBeInTheDocument();
+    expect(document.querySelector('main b, main script')).toBeNull();
+  });
+});

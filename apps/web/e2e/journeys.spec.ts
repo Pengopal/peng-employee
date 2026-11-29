@@ -1,0 +1,77 @@
+import { expect, test, type Page } from '@playwright/test';
+import { en } from '../src/copy/en.ts';
+import { mockApi } from './mock-api.ts';
+
+const s1 = en.intake.step1;
+
+async function fillIntake(page: Page) {
+  await page.goto('/');
+  await expect(page.getByRole('combobox', { name: s1.country })).toContainText('Canada');
+  await page.getByLabel(s1.description).fill('A bakery and café. We bake bread every morning.');
+  await page.getByRole('combobox', { name: s1.place }).fill('hal');
+  await page.getByRole('option', { name: /Halifax/ }).click();
+  await page.getByText(en.intake.teamSizes['2-5'], { exact: true }).click();
+  await page.getByRole('button', { name: s1.continue }).click();
+  await expect(page.getByText('Retail bakeries')).toBeVisible();
+  await page.getByRole('button', { name: en.intake.step2.yes }).click();
+}
+
+const makePlan = (page: Page) => page.getByRole('button', { name: en.intake.step3.submit }).click();
+
+test('bakery in Halifax → confirm industry → ranked plan → toggle part-time → share link opens the same plan', async ({
+  page,
+  context,
+}) => {
+  await mockApi(page);
+  await fillIntake(page);
+  await makePlan(page);
+
+  await expect(page).toHaveURL(/\/plan\/p_e2e0$/);
+  await expect(page.getByRole('heading', { level: 1, name: en.plan.title })).toBeVisible();
+  await expect(page.getByRole('heading', { name: en.plan.tiers.first })).toBeVisible();
+
+  const bakers = page.getByRole('article', { name: 'Bakers' });
+  const cost = bakers.getByText(/^~\$[\d,]+ a year$/);
+  const fullTime = await cost.textContent();
+  await bakers.getByText(en.plan.part, { exact: true }).click();
+  await expect(cost).not.toHaveText(fullTime!);
+
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: en.plan.share }).click();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toMatch(/\/plan\/p_e2e0$/);
+
+  const other = await context.newPage();
+  await other.goto(link);
+  await expect(other.getByRole('article', { name: 'Bakers' })).toBeVisible();
+  await expect(other.getByRole('heading', { name: en.plan.tiers.first })).toBeVisible();
+});
+
+test('budget mode with a tiny budget shows the nothing-fits message', async ({ page }) => {
+  const { requests } = await mockApi(page);
+  await fillIntake(page);
+  await page.getByText(en.intake.step3.budget).click();
+  await page.getByLabel(en.intake.step3.amount).fill('500');
+  await page.getByText(en.intake.step3.perMonth, { exact: true }).click();
+  await makePlan(page);
+
+  await expect(page.getByText(/Your budget does not cover any of these roles yet/)).toBeVisible();
+  await expect(page.getByRole('region', { name: en.plan.budget.later })).toBeVisible();
+  expect(requests[0]).toMatchObject({ mode: 'budget', budget: { amount: 500, period: 'month' } });
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
+
+  test('mobile viewport 375 px completes the flow', async ({ page }) => {
+    await mockApi(page);
+    await fillIntake(page);
+    await makePlan(page);
+    await expect(page.getByRole('heading', { level: 1, name: en.plan.title })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    await expect(page.getByRole('button', { name: en.plan.share })).toBeInViewport();
+  });
+});

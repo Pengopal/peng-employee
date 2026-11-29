@@ -19,7 +19,8 @@ import {
 } from '@/components/ui/select.tsx';
 import { Textarea } from '@/components/ui/textarea.tsx';
 import { en } from '@/copy/en.ts';
-import { ErrorNote, StepActions } from './shared.tsx';
+import { ErrorNote } from '@/components/ErrorNote.tsx';
+import { StepActions } from './shared.tsx';
 
 const s1 = en.intake.step1;
 export const MIN_DESCRIPTION = 10;

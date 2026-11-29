@@ -12,6 +12,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["--filter", "@peng/api", "dev"],
       "port": 8787
+    },
+    {
+      "name": "peng-employee-api-offline",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@peng/api", "dev:offline"],
+      "port": 8787
     }
   ]
 }

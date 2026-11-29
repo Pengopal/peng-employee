@@ -45,3 +45,7 @@ jobs:
         run: pnpm exec vp run -r build
       - name: Scan the built site for secrets
         run: node scripts/security/scan-bundle.ts apps/web/dist
+      - name: Install the browser for the journeys
+        run: pnpm --filter @peng/web exec playwright install --with-deps chromium
+      - name: Browser journeys
+        run: pnpm --filter @peng/web test:e2e

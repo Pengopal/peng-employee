@@ -157,6 +157,22 @@ describe('IntakePage', () => {
     expect(screen.getByLabelText(s1.description)).toHaveFocus();
   });
 
+  it('a second Continue clears the ask-for-detail message', async () => {
+    vi.mocked(api.matchIndustry).mockResolvedValueOnce({
+      needsMoreDetail: true,
+      top: null,
+      alternatives: [],
+    });
+    const user = userEvent.setup();
+    await renderPage(<IntakePage />);
+    await fillStep1(user, 'stuff and things');
+    await user.click(screen.getByRole('button', { name: s1.continue }));
+    await screen.findByText(s1.needsMoreDetail);
+    vi.mocked(api.matchIndustry).mockReturnValueOnce(new Promise(() => {}));
+    await user.click(screen.getByRole('button', { name: s1.continue }));
+    expect(screen.queryByText(s1.needsMoreDetail)).not.toBeInTheDocument();
+  });
+
   it('ranked is default; budget reveals amount + month/year in the country currency', async () => {
     const user = userEvent.setup();
     await renderPage(<IntakePage />);
