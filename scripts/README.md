@@ -13,9 +13,10 @@ and download date is in [SOURCES.md](SOURCES.md).
 ## Adding or refreshing a country pack
 
 1. Download the files into `../peng-data-raw/<country>/` and record them in `SOURCES.md`.
-2. `packs/<country>/parse.ts` returns a `ParsedPack` (`packs/types.ts`). Shared CSV helpers are in `packs/csv.ts`.
+2. `packs/<country>/parse.ts` returns a `ParsedPack` (`packs/types.ts`). Shared CSV helpers are in `packs/csv.ts`;
+   `packs/table.ts` streams a CSV or the first sheet of an `.xlsx` (government spreadsheets) keyed by its header row.
 3. Copy a handful of real rows into `packs/<country>/fixtures/` and test against them. Commit fixtures only.
-4. Register the parser in `load/cli.ts` and run `vp run @peng/scripts#load -- --pack <country> …`
+4. Register the parser in `load/cli.ts` (and its occupations in `embed/cli.ts`) and run `vp run @peng/scripts#load -- --pack <country> …`
    (see [docs/SETUP.md](../docs/SETUP.md)). `buildPackSql` refuses loads over 90,000 row writes.
 
 **May import:** `@peng/shared`, `@peng/db`.

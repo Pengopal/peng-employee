@@ -13,7 +13,8 @@
   "dependencies": {
     "@peng/db": "workspace:*",
     "@peng/shared": "workspace:*",
-    "csv-parse": "catalog:"
+    "csv-parse": "catalog:",
+    "exceljs": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

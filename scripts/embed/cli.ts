@@ -20,14 +20,18 @@ import {
 } from '@peng/shared';
 import { parseCaOccupations } from '../packs/ca/parse.ts';
 import { parseIndustry } from '../packs/industry/parse.ts';
+import { parseUsOccupations } from '../packs/us/parse.ts';
 import type { ParsedOccupation } from '../packs/types.ts';
 import { buildVectorSql } from './vector-sql.ts';
 
 const BATCH = 50;
-const OCCUPATIONS: Record<string, { country: string; parse: (dir: string) => ParsedOccupation[] }> =
-  {
-    ca: { country: 'CA', parse: parseCaOccupations },
-  };
+const OCCUPATIONS: Record<
+  string,
+  { country: string; parse: (dir: string) => ParsedOccupation[] | Promise<ParsedOccupation[]> }
+> = {
+  ca: { country: 'CA', parse: parseCaOccupations },
+  us: { country: 'US', parse: parseUsOccupations },
+};
 
 const { values } = parseArgs({
   args: cliArgs(),
@@ -48,7 +52,7 @@ function fail(message: string): never {
 const { kind, pack, dir, out, fake } = values;
 if ((kind !== 'industry' && kind !== 'occupation') || !dir || !out) {
   fail(
-    'Usage: --kind <industry|occupation> [--pack <ca>] --dir <raw folder> --out <file.sql> [--fake]',
+    'Usage: --kind <industry|occupation> [--pack <ca|us>] --dir <raw folder> --out <file.sql> [--fake]',
   );
 }
 
@@ -75,7 +79,10 @@ if (kind === 'industry') {
   const source = pack ? OCCUPATIONS[pack] : undefined;
   if (!source) fail(`Unknown pack "${pack}". Known: ${Object.keys(OCCUPATIONS).join(', ')}`);
   country = source.country;
-  items = source.parse(resolve(dir)).map((o) => ({ code: o.code, text: occupationText(o) }));
+  items = (await source.parse(resolve(dir))).map((o) => ({
+    code: o.code,
+    text: occupationText(o),
+  }));
 }
 
 const vectors: { code: string; vector: Float32Array }[] = [];

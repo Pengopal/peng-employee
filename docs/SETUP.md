@@ -64,7 +64,11 @@ pnpm vp run @peng/scripts#load -- --pack industry --dir ../../peng-data-raw/indu
 pnpm vp run @peng/scripts#load -- --pack ca --dir ../../peng-data-raw/ca --version CA:jobbank-2026 --out out/ca.sql
 ```
 
-3. Apply it to D1 from `apps/api` (drop `--remote` for the local database):
+```bash
+pnpm vp run @peng/scripts#load -- --pack us --dir ../../peng-data-raw/us --version US:oews-2025 --out out/us.sql
+```
+
+3. Apply each file to D1 from `apps/api` (use `--local` instead of `--remote` for the local database):
 
 ```bash
 wrangler d1 execute peng --remote --file ../../scripts/out/ca.sql
@@ -86,10 +90,14 @@ pnpm vp run @peng/scripts#embed -- --kind industry --dir ../../peng-data-raw/ind
 pnpm vp run @peng/scripts#embed -- --kind occupation --pack ca --dir ../../peng-data-raw/ca --out out/ca-vectors.sql
 ```
 
-Apply both files with `wrangler d1 execute` as in step 3. Add `--fake` to either command for offline,
+```bash
+pnpm vp run @peng/scripts#embed -- --kind occupation --pack us --dir ../../peng-data-raw/us --out out/us-vectors.sql
+```
+
+Apply each file with `wrangler d1 execute` as in step 3. Add `--fake` to either command for offline,
 non-semantic vectors (fine for UI work, useless for real rankings).
 
-The US and UK packs are added with plan Tasks 15 and 16.
+The UK pack is added with plan Task 16.
 
 ## Running
 

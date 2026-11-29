@@ -5,9 +5,12 @@ Limits of v1 and findings deliberately left for later. The reasoning behind each
 
 ## Data
 
-| Issue                       | Effect                                                                                                          |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Free LLM tiers change often | If every provider's free quota is used up, plans fall back to "closest matching roles" without reasons or order |
+| Issue                       | Effect                                                                                                                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Free LLM tiers change often | If every provider's free quota is used up, plans fall back to "closest matching roles" without reasons or order                                                               |
+| US: unincorporated places   | Census-designated places (for example Arlington, Virginia, or The Woodlands, Texas) are not in the place search; owners pick the nearest city                                 |
+| US: state unemployment tax  | Left out in states where a new business's rate depends on its industry (Louisiana, Maryland, Minnesota, Montana, New Mexico, Utah, Washington, Wyoming); the cost box says so |
+| US: occupation matching     | The US occupation list has no example job titles or duties, so matching leans on the title and definition                                                                     |
 
 ## Limits
 

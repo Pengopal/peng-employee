@@ -5,7 +5,7 @@ import { COST_RULES, estimateYearlyCost, type Hours, type Plan, type PlanRole } 
 import { api, ApiError } from '@/api/client.ts';
 import { en } from '@/copy/en.ts';
 import { formatMoney } from '@/format.ts';
-import { caPlan } from '@/test/fixtures.ts';
+import { caPlan, usPlan } from '@/test/fixtures.ts';
 import { renderPage } from '@/test/render.tsx';
 import { PlanPage } from './PlanPage.tsx';
 
@@ -195,5 +195,27 @@ describe('PlanPage', () => {
     });
     expect(screen.getByText('<b>bold</b> reason')).toBeInTheDocument();
     expect(document.querySelector('main b, main script')).toBeNull();
+  });
+});
+
+describe('PlanPage, United States', () => {
+  const us = COST_RULES.US!;
+  const cooks = usPlan.roles[0]!;
+
+  it('dollars per hour, metro-area wage label and US cost', async () => {
+    await show(usPlan);
+    const c = within(card('Cooks, Restaurant'));
+    expect(c.getByText('$14.00 – $18.10 – $23.10 /hr')).toBeInTheDocument();
+    expect(c.getByText(p.geo('area', 'Austin-Round Rock-San Marcos, TX'))).toBeInTheDocument();
+    const total = estimateYearlyCost(cooks.wage!, 'full', 'TX', us)!.total;
+    expect(c.getByText(p.costPerYear(formatMoney(total, 'US')))).toBeInTheDocument();
+  });
+
+  it('cost explainer shows the US rules', async () => {
+    await show(usPlan);
+    const box = within(screen.getByRole('region', { name: p.costs.title }));
+    expect(box.getByText(/Social Security and Medicare/)).toBeInTheDocument();
+    expect(box.getByText(/Workers’ compensation/)).toBeInTheDocument();
+    expect(box.getByText(p.costs.taxYear(us.taxYear))).toBeInTheDocument();
   });
 });

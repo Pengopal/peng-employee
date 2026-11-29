@@ -100,3 +100,55 @@ export const caPlan: Plan = {
   ],
   dataVersion: 'ca-jobbank-2025',
 };
+
+const usWage = (low: number, median: number, high: number, geoName: string) => ({
+  low,
+  median,
+  high,
+  average: null,
+  isAnnual: false,
+  geoLevel: 'area' as const,
+  geoName,
+  source: 'BLS OEWS',
+  refPeriod: 'May 2025',
+  comment: null,
+});
+
+/** A ranked United States plan for a taco truck in Austin, with metro-area wages. */
+export const usPlan: Plan = {
+  id: 'p_us123456',
+  createdAt: '2026-11-29T12:00:00.000Z',
+  country: 'US',
+  mode: 'ranked',
+  budget: null,
+  teamSize: '1',
+  industry: { code: '722330', title: 'Mobile food services' },
+  location: {
+    placeName: 'Austin',
+    regionCode: 'TX',
+    regionName: 'Texas',
+    areaName: 'Austin-Round Rock-San Marcos, TX',
+  },
+  degraded: false,
+  roles: [
+    {
+      code: '35-2014',
+      title: 'Cooks, Restaurant',
+      whatTheyDo: 'Prepare, season, and cook dishes such as soups, meats and vegetables.',
+      tier: 'first',
+      reason: 'A second cook keeps orders moving while you take payments at the window.',
+      suggestedHours: 'full',
+      wage: usWage(14, 18.1, 23.1, 'Austin-Round Rock-San Marcos, TX'),
+    },
+    {
+      code: '35-3023',
+      title: 'Fast Food and Counter Workers',
+      whatTheyDo: 'Take orders and serve food and drinks at a counter or window.',
+      tier: 'next',
+      reason: 'Someone at the window lets you stay at the grill during the lunch rush.',
+      suggestedHours: 'part',
+      wage: usWage(11.5, 14.2, 17.4, 'Austin-Round Rock-San Marcos, TX'),
+    },
+  ],
+  dataVersion: 'US:oews-2025',
+};

@@ -1,4 +1,5 @@
 import type { CaRates } from '../cost/ca.ts';
+import type { UsRates } from '../cost/us.ts';
 import type { WageInfo } from '../schemas.ts';
 
 /** Fixed, round test rates so cost tests don't change with tax years. Not real rates. */
@@ -23,6 +24,15 @@ export const CA_TEST_RATES: CaRates = {
     NT: 0.015,
     NU: 0.015,
   },
+};
+
+/** Round US test rates: the 2025 Social Security wage base, Texas at 2.7% on $9,000, one state left out. */
+export const US_TEST_RATES: UsRates = {
+  taxYear: 2000,
+  socialSecurity: { rate: 0.062, wageBase: 176100 },
+  medicareRate: 0.0145,
+  futa: { rate: 0.006, wageBase: 7000 },
+  suta: { TX: { rate: 0.027, wageBase: 9000 }, WA: null },
 };
 
 const baseWage: WageInfo = {
