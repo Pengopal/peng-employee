@@ -32,7 +32,12 @@ role matches.
 
    This uses about 440 of the 10,000 free Workers AI "neurons" a day.
 
-5. **Load them into your local database** (from `apps/api`):
+5. **Load them into your local database.** Wrangler is installed in `apps/api`, so move there first (steps 5
+   and 6 both run from there):
+
+   ```powershell
+   cd apps/api
+   ```
 
    ```powershell
    pnpm exec wrangler d1 execute peng --local --file ../../scripts/out/industry-vectors.sql
@@ -48,7 +53,7 @@ role matches.
    pnpm exec wrangler login
    ```
 
-   Then `pnpm vp run @peng/api#dev` runs the app with real AI at http://127.0.0.1:8787.
+   Then `cd ../..` back to the repo folder, where `pnpm vp run @peng/api#dev` runs the app with real AI at http://127.0.0.1:8787.
 
 Close the terminal when you're done; the token only lived in that session.
 
