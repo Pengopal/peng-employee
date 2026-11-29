@@ -8,9 +8,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vp test",
-    "load": "vpx ./load/cli.ts",
-    "embed": "vpx ./embed/cli.ts"
+    "test": "vp test"
   },
   "dependencies": {
     "@peng/db": "workspace:*",
