@@ -32,4 +32,16 @@ describe('routes', () => {
       await screen.findByRole('heading', { level: 1, name: en.intake.title }),
     ).toBeInTheDocument();
   });
+
+  it('/guides lists the AI guides', async () => {
+    await open('/guides');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: en.guides.title }),
+    ).toBeInTheDocument();
+  });
+
+  it('/guides/<slug> opens one guide', async () => {
+    await open('/guides/reply-to-google-reviews');
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/Google review/);
+  });
 });

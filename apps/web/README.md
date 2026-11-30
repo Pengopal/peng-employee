@@ -13,6 +13,9 @@ The React app: the intake flow (country, business, place, team size, industry, m
   `src/components/Turnstile.tsx`: it uses `VITE_TURNSTILE_SITE_KEY`, or Cloudflare's always-pass test key in `vp dev` only.
 - The plan page is `src/pages/PlanPage.tsx` with `RoleCard` and `CostExplainer`; costs and budget fits come from
   `@peng/shared`, so the Full/Part switch recalculates without a request. `src/styles/print.css` is the printout.
+- AI guides: the plan page's "Get more done with AI" section (`GuideCard`), `/guides` (`GuidesPage`, filters
+  in the URL) and `/guides/$slug` (`GuidePage`). The guide library is loaded on demand by `src/guides/load.ts`, so
+  it builds into its own chunk; only the schema (`@peng/shared/guides/schema`) is in the main bundle.
 - Browser journeys live in `e2e/` (Playwright). They run against the built site with the API and the Turnstile
   script answered by `e2e/mock-api.ts`.
 - Page tests render through `src/test/render.tsx` (QueryClient + memory router) with fixtures in `src/test/fixtures.ts`.

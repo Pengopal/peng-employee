@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./guides": "./src/guides/index.ts"
+    "./guides": "./src/guides/index.ts",
+    "./guides/schema": "./src/guides/schema.ts"
   },
   "scripts": {
     "test": "vp test"

@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { COST_RULES, estimateYearlyCost, type Hours, type Plan, type PlanRole } from '@peng/shared';
+import { guideCandidates } from '@peng/shared/guides';
 import { api, ApiError } from '@/api/client.ts';
 import { en } from '@/copy/en.ts';
 import { formatMoney } from '@/format.ts';
@@ -242,5 +243,30 @@ describe('PlanPage, United Kingdom', () => {
     const box = within(screen.getByRole('region', { name: p.costs.title }));
     expect(box.getByText(/Employment Allowance/)).toBeInTheDocument();
     expect(box.getByText(/Employer National Insurance/)).toBeInTheDocument();
+  });
+
+  describe('AI guides', () => {
+    const guide = guideCandidates('CA', 'food-drink')[0]!;
+    const withGuides: Plan = {
+      ...caPlan,
+      guides: [
+        { slug: guide.slug, why: 'You take orders by message.' },
+        { slug: 'removed-guide', why: null },
+      ],
+    };
+    it('shows known guides in their own section, skipping removed ones', async () => {
+      await show(withGuides);
+      const section = await screen.findByRole('region', { name: en.guides.section });
+      expect(await within(section).findAllByRole('article')).toHaveLength(1);
+      expect(within(section).getByText('You take orders by message.')).toBeInTheDocument();
+      expect(within(section).getByRole('link', { name: en.guides.open })).toHaveAttribute(
+        'href',
+        `/guides/${guide.slug}?from=${caPlan.id}`,
+      );
+    });
+    it('a plan with no guides has no guides section', async () => {
+      await show({ ...caPlan, guides: [] });
+      expect(screen.queryByRole('region', { name: en.guides.section })).not.toBeInTheDocument();
+    });
   });
 });

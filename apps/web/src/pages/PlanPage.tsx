@@ -10,11 +10,13 @@ import {
   type CostRules,
   type Hours,
   type Plan,
+  type PlanGuide,
   type PlanRole,
   type Tier,
 } from '@peng/shared';
 import { api, ApiError } from '@/api/client.ts';
 import { CostExplainer } from '@/components/CostExplainer.tsx';
+import { GuideCard } from '@/components/GuideCard.tsx';
 import { RoleCard, roleCost } from '@/components/RoleCard.tsx';
 import { Shell } from '@/components/Shell.tsx';
 import { Button } from '@/components/ui/button.tsx';
@@ -22,6 +24,7 @@ import { Skeleton } from '@/components/ui/skeleton.tsx';
 import { en } from '@/copy/en.ts';
 import { formatMoney } from '@/format.ts';
 import { ErrorNote } from '@/components/ErrorNote.tsx';
+import { useGuides } from '@/guides/load.ts';
 import '@/styles/print.css';
 
 const p = en.plan;
@@ -36,6 +39,29 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
       </h2>
       {children}
     </section>
+  );
+}
+
+/** The plan's AI guides (spec §8). Skeletons while the library loads; hidden if it cannot load or none are known. */
+function GuidesGroup({ picks, planId }: { picks: PlanGuide[]; planId: string }) {
+  const guides = useGuides();
+  if (picks.length === 0 || guides.isError) return null;
+  const known = guides.data
+    ? picks.flatMap((pick) => {
+        const guide = guides.data.bySlug(pick.slug);
+        return guide ? [{ guide, why: pick.why }] : [];
+      })
+    : null;
+  if (known && known.length === 0) return null;
+  return (
+    <Group title={en.guides.section}>
+      <p className="text-[13px] text-muted-foreground">{en.guides.note}</p>
+      {known
+        ? known.map(({ guide, why }) => (
+            <GuideCard key={guide.slug} guide={guide} why={why} from={planId} />
+          ))
+        : picks.map((pick) => <Skeleton key={pick.slug} className="h-40 w-full" />)}
+    </Group>
   );
 }
 
@@ -215,6 +241,7 @@ function PlanView({ plan }: { plan: Plan }) {
           {headline}
           {!rules && <p className="text-sm text-muted-foreground">{p.noCostRules}</p>}
           {body}
+          <GuidesGroup picks={plan.guides} planId={plan.id} />
         </div>
 
         <aside className="grid gap-6 lg:sticky lg:top-6">
