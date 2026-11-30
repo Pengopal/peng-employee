@@ -21,7 +21,8 @@ Limits of v1 and findings deliberately left for later. The reasoning behind each
 | Issue                                                 | Effect                                                                                                                                                                                          |
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rate limit is 3 plans a minute per IP, not 10 an hour | Workers rate limits only allow 10- or 60-second windows, and they are approximate per Cloudflare location. `LLM_DAILY_CAP` bounds total cost. A strict hourly limit would need a Durable Object |
-| Golden set not yet run with real vectors              | Retrieval thresholds keep their starting values until the owner runs the eval with real embeddings and LLM keys ([eval-results.md](eval-results.md))                                            |
+| Golden set below target                               | First run (Groq only): industry hit 29–75%, precision@5 0.46–0.54 against 80% and 0.6. Vague descriptions are not caught by score alone ([eval-results.md](eval-results.md))                    |
+| Loader write count is about half of D1's              | D1 also counts index entries, so a pack that prints 17,907 writes costs about 35,800. Every pack still fits a day; a full reload of all four does not ([DEPLOY.md](DEPLOY.md))                  |
 | Rate limiter fails open                               | If the binding errors, plans are allowed; Turnstile and the daily cap still apply                                                                                                               |
 
 ## Not in v1

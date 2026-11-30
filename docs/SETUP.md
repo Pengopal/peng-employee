@@ -54,7 +54,8 @@ Every secret, where it lives in production and how to rotate it is listed in [se
 1. Download the raw files listed in [scripts/SOURCES.md](../scripts/SOURCES.md) into `../peng-data-raw/<pack>/`
    (next to the repo folder, never inside it), using the local names shown there.
 2. Build the SQL. The loader prints the row writes; each run must stay under 90,000 (D1's free plan allows 100,000
-   per day, and replacing an earlier load costs about the same again).
+   per day, and replacing an earlier load costs about the same again). D1 itself counts about twice the printed
+   figure, because it also counts index entries (the UK pack prints 17,907 and D1 reports 35,814).
 
 ```bash
 pnpm vp run @peng/scripts#load -- --pack industry --dir ../../peng-data-raw/industry --version NAICS:2022-v1 --out out/industry.sql

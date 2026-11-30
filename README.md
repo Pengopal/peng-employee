@@ -21,6 +21,8 @@ and the UK.**
 
 </div>
 
+**Live:** [employee.pengopal.com](https://employee.pengopal.com)
+
 ![A hiring plan for a bakery in Halifax: bakers first, with the local wage range and the yearly cost](docs/images/plan-ca.png)
 
 ## The problem
