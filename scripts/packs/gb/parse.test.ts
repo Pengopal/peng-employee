@@ -129,6 +129,22 @@ describe.skipIf(!existsSync(`${raw}${GB_FILES.wages}.xlsx`))('the real UK files'
       expect(regions).toContain(code);
     }
   });
+  it.skipIf(!existsSync(`${raw}${GB_FILES.nationalWages}.xlsx`))(
+    'UK-wide rows from Table 14 come first',
+    () => {
+      const bakers = real.wageSets.find((w) => w.occupationCode === '5432')!.set.rows;
+      expect(bakers[0]).toMatchObject({
+        geoLevel: 'national',
+        geoCode: 'GB',
+        low: 12.71,
+        median: 14.01,
+        high: null,
+        average: 14.91,
+      });
+      const national = real.wageSets.filter((w) => w.set.rows[0]?.geoLevel === 'national');
+      expect(national.length).toBeGreaterThan(400);
+    },
+  );
   it('cities land in their own regions', () => {
     const region = (name: string) => real.places.find((pl) => pl.name === name)?.regionCode;
     expect(region('Leeds')).toBe('E12000003');
