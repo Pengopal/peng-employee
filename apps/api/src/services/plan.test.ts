@@ -1,4 +1,5 @@
-import { plan } from '@peng/db';
+import { llmCache, plan } from '@peng/db';
+import { fallbackGuides, guideCandidates, GUIDES } from '@peng/shared/guides';
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vite-plus/test';
 import {
@@ -23,7 +24,7 @@ const r = (code: string, o: Partial<Role> = {}): Role => ({
   suggested_hours: 'full',
   ...o,
 });
-const out = (roles: Role[]): RankOutput => ({ roles });
+const out = (roles: Role[], guides: RankOutput['guides'] = []): RankOutput => ({ roles, guides });
 const cands = new Set(['A', 'B', 'C']);
 const count = (s: { tier: string | null }[], t: string) => s.filter((x) => x.tier === t).length;
 
@@ -190,5 +191,64 @@ describe('createPlan', () => {
   });
   it('getPlan returns null for an unknown id', async () => {
     expect(await getPlan(await deps(), 'x'.repeat(21))).toBeNull();
+  });
+
+  describe('guides', () => {
+    const cands = guideCandidates('CA', 'food-drink');
+    const why = 'It helps a busy bakery keep up with customers.';
+    const rankedWithGuides = (slugs: string[]) => () =>
+      chatOk(
+        out(
+          ['63202', '65201', '62020'].map((c, i) => r(c, { tier: i < 2 ? 'first' : 'next' })),
+          slugs.map((slug) => ({ slug, why })),
+        ),
+      );
+
+    it('keeps the guides the LLM picked, with their why', async () => {
+      const slugs = cands.slice(0, 3).map((g) => g.slug);
+      const p = await createPlan(await deps(llmFetch(rankedWithGuides(slugs))), req);
+      expect(p.guides).toEqual(slugs.map((slug) => ({ slug, why })));
+    });
+    it('lists only this country and sector in <guides>', async () => {
+      const d = await deps();
+      await createPlan(d, req);
+      const msg = rankUserMsg(d.spy);
+      expect(msg).toMatch(/<guides>[\s\S]*<\/guides>/);
+      for (const g of cands) expect(msg).toContain(`${g.slug}:`);
+      const others = GUIDES.filter((g) => !cands.includes(g));
+      expect(others.length).toBeGreaterThan(0);
+      for (const g of others) expect(msg).not.toContain(`${g.slug}:`);
+    });
+    it('LLM down → 3 fallback guides with why null', async () => {
+      const p = await createPlan(await deps(llmDown()), req);
+      expect(p.degraded).toBe(true);
+      expect(p.guides).toEqual(
+        fallbackGuides('CA', 'food-drink').map((g) => ({ slug: g.slug, why: null })),
+      );
+    });
+    it('an old cached ranking without guides → 3 fallback guides, not degraded', async () => {
+      const d = await deps();
+      await createPlan(d, req);
+      const rows = await d.db.select().from(llmCache);
+      for (const row of rows) {
+        const { guides: _g, ...old } = row.value as Record<string, unknown>;
+        await d.db.update(llmCache).set({ value: old }).where(eq(llmCache.key, row.key));
+      }
+      const p = await createPlan(d, req);
+      expect(d.spy).toHaveBeenCalledTimes(1);
+      expect(p.degraded).toBe(false);
+      expect(p.guides).toHaveLength(3);
+      expect(p.guides.every((g) => g.why === null)).toBe(true);
+    });
+    it('a new guides version misses the cache', async () => {
+      const d = await deps(
+        llmFetch(ranked('63202', '65201', '62020'), ranked('63202', '65201', '62020')),
+      );
+      await createPlan(d, req, { guidesVersion: 'v1' });
+      await createPlan(d, req, { guidesVersion: 'v1' });
+      expect(d.spy).toHaveBeenCalledTimes(1);
+      await createPlan(d, req, { guidesVersion: 'v2' });
+      expect(d.spy).toHaveBeenCalledTimes(2);
+    });
   });
 });

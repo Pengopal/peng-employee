@@ -10,11 +10,13 @@ import {
   pickWage,
   type Hours,
   type Plan,
+  type PlanGuide,
   type PlanRequest,
   type PlanRole,
   type Tier,
   type WageSet,
 } from '@peng/shared';
+import { fallbackGuides, guideCandidates, GUIDES_VERSION, sectorOf } from '@peng/shared/guides';
 import { and, eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import type { AppDeps } from '../deps.ts';
@@ -24,6 +26,7 @@ import { EXCLUDED_TITLES } from '../packs/excluded.ts';
 import { CACHE_TTL_MS, RETRIEVAL } from '../retrieval-config.ts';
 import { getIndex } from '../vector/index.ts';
 import { cacheGet, cacheSet } from './cache.ts';
+import { pickGuides, sanitizeGuides } from './guides.ts';
 import { asData, firstSentences, hasNumbersOrLinks } from './text.ts';
 
 export const RankOutputSchema = z.strictObject({
@@ -35,6 +38,7 @@ export const RankOutputSchema = z.strictObject({
       suggested_hours: HoursSchema,
     }),
   ),
+  guides: z.array(z.strictObject({ slug: z.string(), why: z.string() })).default([]),
 });
 export type RankOutput = z.infer<typeof RankOutputSchema>;
 
@@ -87,6 +91,8 @@ const SYSTEM = [
   'Never write numbers, wages, prices, money or links in a reason.',
   'Suggest "part" hours when the work is light for a business this size, otherwise "full".',
   'Consider the team size: a business with one person needs help with the work the owner cannot cover.',
+  'Also choose 3 to 5 guides from <guides> that would help this business most. Use only the slugs listed.',
+  'For each guide write "why": one plain sentence about why it fits this business. Never write numbers, prices or links.',
   'Write for a reader at about a grade 8 level.',
 ].join('\n');
 
@@ -106,11 +112,18 @@ const WageRowSchema = z.object({
 
 interface Ranking {
   roles: RankedRole[];
+  /** Missing in rankings cached before guides existed; read as []. */
+  guides?: PlanGuide[];
   provider: string | null;
   model: string | null;
 }
 
-async function rank(deps: AppDeps, user: string, candidates: Set<string>): Promise<Ranking | null> {
+async function rank(
+  deps: AppDeps,
+  user: string,
+  candidates: Set<string>,
+  guideSlugs: Set<string>,
+): Promise<Ranking | null> {
   const call = (providers: AppDeps['providers']) =>
     generateStructured({
       kind: 'rank',
@@ -131,6 +144,7 @@ async function rank(deps: AppDeps, user: string, candidates: Set<string>): Promi
   }
   let best: Ranking = {
     roles: sanitizeRanked(first.value, candidates),
+    guides: sanitizeGuides(first.value.guides, guideSlugs),
     provider: first.provider,
     model: first.model,
   };
@@ -139,7 +153,12 @@ async function rank(deps: AppDeps, user: string, candidates: Set<string>): Promi
       const second = await call(deps.providers.slice(first.providerIndex + 1));
       const roles = sanitizeRanked(second.value, candidates);
       if (roles.length > best.roles.length)
-        best = { roles, provider: second.provider, model: second.model };
+        best = {
+          roles,
+          guides: sanitizeGuides(second.value.guides, guideSlugs),
+          provider: second.provider,
+          model: second.model,
+        };
     } catch (e) {
       if (!(e instanceof LlmUnavailableError)) throw e;
     }
@@ -147,8 +166,17 @@ async function rank(deps: AppDeps, user: string, candidates: Set<string>): Promi
   return best.roles.length > 0 ? best : null;
 }
 
+export interface CreatePlanOptions {
+  /** Part of the rank cache key, so a changed guide library is picked from afresh. */
+  guidesVersion?: string;
+}
+
 /** Make a hiring plan: retrieval, one or two LLM calls, then wages from the tables. See spec §8. */
-export async function createPlan(deps: AppDeps, req: PlanRequest): Promise<Plan> {
+export async function createPlan(
+  deps: AppDeps,
+  req: PlanRequest,
+  { guidesVersion = GUIDES_VERSION }: CreatePlanOptions = {},
+): Promise<Plan> {
   const now = deps.now();
   const [where] = await deps.db
     .select()
@@ -191,6 +219,8 @@ export async function createPlan(deps: AppDeps, req: PlanRequest): Promise<Plan>
           .where(and(eq(occupation.country, req.country), inArray(occupation.code, hitCodes)));
   const occ = new Map(occRows.map((o) => [o.code, o]));
   const candidates = hitCodes.filter((c) => occ.has(c));
+  const sector = sectorOf(ind.code);
+  const guideCands = guideCandidates(req.country, sector);
 
   const descHash = await sha256Hex(normalizeText(req.description));
   const cacheKey = `rank:${await sha256Hex(
@@ -202,6 +232,7 @@ export async function createPlan(deps: AppDeps, req: PlanRequest): Promise<Plan>
       req.mode,
       descHash,
       dataVersion,
+      guidesVersion,
     ]),
   )}`;
   let ranking = await cacheGet<Ranking>(deps.db, cacheKey, now);
@@ -214,8 +245,9 @@ export async function createPlan(deps: AppDeps, req: PlanRequest): Promise<Plan>
       `Industry: ${ind.title}`,
       `Team size: ${req.teamSize === '1' ? 'just the owner' : `${req.teamSize} people`}`,
       `<candidates>\n${list.join('\n')}\n</candidates>`,
+      `<guides>\n${guideCands.map((g) => `${g.slug}: ${g.title}. ${g.summary}`).join('\n')}\n</guides>`,
     ].join('\n');
-    ranking = await rank(deps, user, new Set(candidates));
+    ranking = await rank(deps, user, new Set(candidates), new Set(guideCands.map((g) => g.slug)));
     if (ranking) await cacheSet(deps.db, cacheKey, ranking, now, CACHE_TTL_MS);
   }
   const degraded = !ranking && candidates.length > 0;
@@ -224,6 +256,14 @@ export async function createPlan(deps: AppDeps, req: PlanRequest): Promise<Plan>
     candidates
       .slice(0, RETRIEVAL.degradedRoles)
       .map((code) => ({ code, tier: null, reason: null, suggestedHours: 'full' }));
+
+  const guides = pickGuides(
+    sanitizeGuides(
+      (ranking?.guides ?? []).map((g) => ({ slug: g.slug, why: g.why ?? '' })),
+      new Set(guideCands.map((g) => g.slug)),
+    ),
+    fallbackGuides(req.country, sector).map((g) => g.slug),
+  );
 
   const codes = chosen.map((r) => r.code);
   const sets =
@@ -272,6 +312,7 @@ export async function createPlan(deps: AppDeps, req: PlanRequest): Promise<Plan>
     },
     degraded,
     roles,
+    guides,
     dataVersion,
   });
 

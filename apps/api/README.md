@@ -8,6 +8,9 @@ The Cloudflare Worker: a small Hono REST API that also serves the built web app 
   isolate (about 2–4 MB each). `src/embed/workers-ai.ts` embeds the user's query through the `AI` binding.
 - LLM: free-tier fallback chain (Groq → Gemini → OpenRouter) in `src/llm/`, at most two calls per plan, never
   producing numbers. Providers without a key are skipped. See `docs/llm-providers.md`.
+- AI guides: the same rank call also picks 3 to 5 guides from the library in `@peng/shared/guides`, for the
+  plan's country and sector (`src/services/guides.ts` cleans the picks). If the LLM is down or picks too few, the
+  library's top guides fill the gap. The guide library's version is part of the rank cache key.
 - Secrets come only from Wrangler secrets or `.dev.vars` (git-ignored). See `docs/security.md`.
 
 **May import:** `@peng/shared`, `@peng/db`.
