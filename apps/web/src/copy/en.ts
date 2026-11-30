@@ -109,6 +109,18 @@ export const en = {
       ],
       rule: 'Any reason from the AI that contains a number, a price or a link is removed before you see it.',
     },
+    guides: {
+      id: 'guides',
+      nav: 'AI guides',
+      title: 'Get more done with AI',
+      lead: 'Every plan comes with a few step-by-step guides to free and low-cost AI tools that fit your type of business. No tech skills needed.',
+      examples: [
+        'Take pre-orders and collection orders on WhatsApp Business',
+        'Turn site-visit notes into a clear, professional quote',
+        'Reply to every Google review in a few minutes a week',
+      ],
+      all: 'See all guides',
+    },
     privacy: {
       id: 'privacy',
       nav: 'Your data',

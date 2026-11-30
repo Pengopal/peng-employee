@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils.ts';
 import { SAMPLE } from './landing/sample.ts';
 
 const l = en.landing;
-const SECTIONS = [l.how, l.cost, l.data, l.privacy] as const;
+const SECTIONS = [l.how, l.cost, l.guides, l.data, l.privacy] as const;
 
 function Cta({ size = 'lg' }: { size?: 'lg' | 'default' }) {
   return (
@@ -158,6 +158,21 @@ export function LandingPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id={l.guides.id} title={l.guides.title} lead={l.guides.lead}>
+        <ul className="grid gap-px overflow-hidden rounded-lg border bg-border">
+          {l.guides.examples.map((title) => (
+            <li key={title} className="bg-background p-5 font-medium">
+              {title}
+            </li>
+          ))}
+        </ul>
+        <Button asChild variant="outline" className="mt-5">
+          <Link to="/guides">
+            {l.guides.all} <ArrowRight aria-hidden />
+          </Link>
+        </Button>
       </Section>
 
       <Section id={l.data.id} title={l.data.title} lead={l.data.lead}>

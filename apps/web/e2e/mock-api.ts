@@ -36,7 +36,8 @@ export async function mockApi(
     requests.push(req);
     const plan: Plan = {
       ...caPlan,
-      id: `p_e2e${requests.length - 1}`,
+      // Real plan ids are 21 characters (nanoid); the guide page only links back to one that looks real.
+      id: `p_e2e${requests.length - 1}`.padEnd(21, 'x'),
       mode: req.mode,
       budget: req.budget ?? null,
       teamSize: req.teamSize,

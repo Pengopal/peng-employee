@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { COST_RULES, estimateYearlyCost } from '@peng/shared';
+import { GUIDES } from '@peng/shared/guides';
 import { describe, expect, it } from 'vite-plus/test';
 import { en } from '@/copy/en.ts';
 import { formatMoney } from '@/format.ts';
@@ -21,11 +22,26 @@ describe('LandingPage', () => {
 
   it('has a section for each part of the story, linked from the top bar', async () => {
     await renderPage(<LandingPage />);
-    for (const s of [l.how, l.cost, l.data, l.privacy]) {
+    for (const s of [l.how, l.cost, l.guides, l.data, l.privacy]) {
       const region = screen.getByRole('region', { name: s.title });
       expect(region).toHaveAttribute('id', s.id);
       expect(screen.getByRole('link', { name: s.nav })).toHaveAttribute('href', `#${s.id}`);
     }
+  });
+
+  it('shows three real AI guides and links to all of them', async () => {
+    await renderPage(<LandingPage />);
+    const region = screen.getByRole('region', { name: l.guides.title });
+    const titles = GUIDES.map((g) => g.title);
+    expect(l.guides.examples).toHaveLength(3);
+    for (const t of l.guides.examples) {
+      expect(titles).toContain(t);
+      expect(within(region).getByText(t)).toBeInTheDocument();
+    }
+    expect(within(region).getByRole('link', { name: l.guides.all })).toHaveAttribute(
+      'href',
+      '/guides',
+    );
   });
 
   it('shows a real role card: Halifax bakers at the published Job Bank wage', async () => {

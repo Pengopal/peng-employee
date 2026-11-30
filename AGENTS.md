@@ -69,6 +69,7 @@ Vite+ is a project dev dependency. Without the global `vp` CLI, prefix commands 
 | Request/response shapes               | `packages/shared/src/schemas.ts`                                     |
 | Employer cost rates and their sources | `packages/shared/src/cost/<country>.ts`                              |
 | Retrieval thresholds and top-k        | `apps/api/src/retrieval-config.ts`                                   |
+| AI guides, sector groups, guide rules | `packages/shared/src/guides/`, `docs/guides-maintenance.md`          |
 | Golden set and its latest results     | `scripts/eval/golden.json`, `docs/eval-results.md`                   |
 | LLM providers and fallback            | `apps/api/src/llm/`                                                  |
 | Prompts                               | `apps/api/src/services/industry.ts`, `apps/api/src/services/plan.ts` |

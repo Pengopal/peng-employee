@@ -68,6 +68,13 @@ Retrieval narrows the country's occupations to a short list; a free LLM only ord
 Wages come from the wage tables and costs from tested code. A reason containing a digit, a currency sign or a link is
 dropped before anyone sees it.
 
+### Get more done with AI
+
+Each plan also suggests three to five step-by-step guides to free and low-cost AI tools that fit the business, such as
+answering reviews, taking orders by message or turning site notes into a quote. Every guide is written by hand, checked
+against the tool makers' help pages and real user reviews, and re-checked at least every six months. Browse them all
+at `/guides`.
+
 ### Save, share and print
 
 Every plan has its own link. Print or save it as a PDF with all the details open. No account needed.
@@ -189,6 +196,7 @@ The response is shortened. Every endpoint, field and error is in [docs/guides/ap
 - [Data sources and licences](scripts/SOURCES.md)
 - [LLM providers](docs/llm-providers.md), [security](docs/security.md) and [known issues](docs/known-issues.md)
 - [Golden-set results](docs/eval-results.md)
+- [Keeping the AI guides honest](docs/guides-maintenance.md) and the [batch 1 research](docs/guides/batch-1-research.md)
 - [Design spec](docs/superpowers/specs/2026-11-28-peng-employee-design.md),
   [plan](docs/superpowers/plans/2026-11-28-peng-employee.md) and
   [build log](docs/superpowers/build-log-2026-11-28.md)

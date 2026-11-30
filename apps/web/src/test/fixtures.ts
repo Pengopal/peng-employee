@@ -98,7 +98,17 @@ export const caPlan: Plan = {
       wage: null,
     },
   ],
-  guides: [],
+  guides: [
+    {
+      slug: 'take-orders-on-whatsapp-business',
+      why: 'Customers can order bread for pickup by message while you bake.',
+    },
+    {
+      slug: 'write-menu-descriptions-and-allergen-notes',
+      why: 'A clear allergen chart helps staff answer questions at the counter.',
+    },
+    { slug: 'reply-to-google-reviews', why: null },
+  ],
   dataVersion: 'ca-jobbank-2025',
 };
 

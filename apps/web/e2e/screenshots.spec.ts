@@ -84,3 +84,11 @@ test('UK plan', async ({ page }) => {
   await settle(page);
   await page.screenshot({ path: out('plan-gb'), fullPage: true });
 });
+
+test('guide', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/guides/take-orders-on-whatsapp-business');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await settle(page);
+  await page.screenshot({ path: out('guide') });
+});

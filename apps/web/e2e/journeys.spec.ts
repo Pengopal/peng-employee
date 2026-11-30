@@ -36,7 +36,7 @@ test('bakery in Halifax → confirm industry → ranked plan → toggle part-tim
   await fillIntake(page);
   await makePlan(page);
 
-  await expect(page).toHaveURL(/\/plan\/p_e2e0$/);
+  await expect(page).toHaveURL(/\/plan\/p_e2e0x+$/);
   await expect(page.getByRole('heading', { level: 1, name: en.plan.title })).toBeVisible();
   await expect(page.getByRole('heading', { name: en.plan.tiers.first })).toBeVisible();
 
@@ -49,7 +49,7 @@ test('bakery in Halifax → confirm industry → ranked plan → toggle part-tim
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.getByRole('button', { name: en.plan.share }).click();
   const link = await page.evaluate(() => navigator.clipboard.readText());
-  expect(link).toMatch(/\/plan\/p_e2e0$/);
+  expect(link).toMatch(/\/plan\/p_e2e0x+$/);
 
   const other = await context.newPage();
   await other.goto(link);
@@ -70,6 +70,21 @@ test('budget mode with a tiny budget shows the nothing-fits message', async ({ p
   expect(requests[0]).toMatchObject({ mode: 'budget', budget: { amount: 500, period: 'month' } });
 });
 
+test('the plan suggests AI guides, and a guide links back to the plan', async ({ page }) => {
+  await mockApi(page);
+  await fillIntake(page);
+  await makePlan(page);
+  const section = page.getByRole('region', { name: en.guides.section });
+  await expect(section.getByRole('article').first()).toBeVisible();
+  expect(await section.getByRole('article').count()).toBeGreaterThanOrEqual(3);
+  await section.getByRole('link', { name: en.guides.open }).first().click();
+  await expect(page).toHaveURL(/\/guides\/[a-z0-9-]+\?from=p_e2e0x+$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.getByRole('link', { name: en.guides.back }).click();
+  await expect(page).toHaveURL(/\/plan\/p_e2e0x+$/);
+  await expect(page.getByRole('heading', { level: 1, name: en.plan.title })).toBeVisible();
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
 
@@ -85,6 +100,22 @@ test.describe('on a phone', () => {
       expect(overflow).toBeLessThanOrEqual(0);
       await expect(page.getByRole('link', { name: en.landing.cta }).first()).toBeInViewport();
     });
+  }
+
+  for (const width of [375, 320]) {
+    for (const path of ['/guides', '/guides/take-orders-on-whatsapp-business']) {
+      test(`${path} fits a ${width} px screen`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 812 });
+        await mockApi(page);
+        await page.goto(path);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.getByRole('article').first()).toBeVisible();
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(0);
+      });
+    }
   }
 
   test('mobile viewport 375 px completes the flow', async ({ page }) => {
