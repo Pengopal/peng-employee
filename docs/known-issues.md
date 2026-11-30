@@ -13,7 +13,7 @@ Limits of v1 and findings deliberately left for later. The reasoning behind each
 | US: occupation matching     | The US occupation list has no example job titles or duties, so matching leans on the title and definition                                                                     |
 | UK: Northern Ireland wages  | ASHE publishes no Northern Ireland occupation table, so a Northern Ireland plan shows UK-wide wages (Table 14) and says so                                                    |
 | UK: regions only            | ASHE has no smaller areas, so every place in a region gets the same wage                                                                                                      |
-| UK: place search order      | The Index of Place Names has no population, so results come in name order; a big city can drop out of the first eight until more letters are typed                            |
+| UK: place search order      | The Index of Place Names has no population. Names that start with the typed word come first ("Leeds" before "Carlton (Leeds)"), then name order                               |
 | UK: Northern Ireland places | The index covers Great Britain only; Northern Ireland has its six cities, added by hand                                                                                       |
 
 ## Limits

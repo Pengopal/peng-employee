@@ -29,11 +29,13 @@ export async function searchPlaces(
     .slice(0, 5);
   if (words.join('').length < 2) return [];
   const match = words.map((w) => `"${w}"*`).join(' ');
+  // Words are [a-z0-9] only, so the LIKE pattern has no wildcards of its own.
+  const startsWith = `${words[0]}%`;
   const rows = await db.all<Row>(sql`
     SELECT p.id, p.country, p.name, p.region_code, p.region_name, p.area_code, p.area_name
     FROM place_fts f JOIN place p ON p.n = f.rowid
     WHERE place_fts MATCH ${match} AND p.country = ${country}
-    ORDER BY p.population IS NULL, p.population DESC, p.name
+    ORDER BY p.name_normalized LIKE ${startsWith} DESC, p.population IS NULL, p.population DESC, p.name
     LIMIT ${Math.min(Math.max(limit, 1), 20)}`);
   return rows.map((r) => ({
     id: r.id,

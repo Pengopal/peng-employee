@@ -52,6 +52,20 @@ describe('searchPlaces', () => {
       areaName: null,
     });
   });
+  it('names that start with the query come first (UK places have no population)', async () => {
+    await db
+      .insert(place)
+      .values([
+        p(10, 'Carlton (Leeds)', 'E12000003', null, 'GB'),
+        p(11, 'Leeds', 'E12000003', null, 'GB'),
+        p(12, 'Bramley (Leeds)', 'E12000003', null, 'GB'),
+      ]);
+    expect((await searchPlaces(db, 'GB', 'leeds')).map((x) => x.name)).toEqual([
+      'Leeds',
+      'Bramley (Leeds)',
+      'Carlton (Leeds)',
+    ]);
+  });
   it('is accent-insensitive', async () =>
     expect((await searchPlaces(db, 'CA', 'montreal'))[0]!.name).toBe('Montréal'));
   it('matches every word as a prefix', async () =>

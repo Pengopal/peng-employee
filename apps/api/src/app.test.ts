@@ -64,6 +64,13 @@ describe('app', () => {
     expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff');
     expect(res.headers.get('Cache-Control')).toBe('no-store');
   });
+  it('API responses carry a locked-down CSP and cannot be framed', async () => {
+    const res = await (await app()).request('/api/health');
+    expect(res.headers.get('Content-Security-Policy')).toBe(
+      "default-src 'none'; frame-ancestors 'none'",
+    );
+    expect(res.headers.get('X-Frame-Options')).toBe('DENY');
+  });
 });
 
 describe('health and places', () => {

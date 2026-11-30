@@ -47,7 +47,14 @@ export function createApp(deps: AppDeps): Hono<Env> {
     c.header('Cache-Control', 'no-store');
     await next();
   });
-  app.use('/api/*', secureHeaders());
+  // JSON only: nothing in an API response may load, run or be framed.
+  app.use(
+    '/api/*',
+    secureHeaders({
+      contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      xFrameOptions: 'DENY',
+    }),
+  );
   app.use(
     '/api/*',
     bodyLimit({
