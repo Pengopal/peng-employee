@@ -48,7 +48,11 @@ async function status(url: string): Promise<string> {
 let broken = 0;
 // `check-guide-links.ts https://a https://b` checks those URLs before they go into a guide.
 const loose = process.argv.slice(2).filter((a) => a.startsWith('https://'));
-for (const url of loose) console.log(`${url}\n    ${await status(url)}`);
+for (const url of loose) {
+  const s = await status(url);
+  if (s.startsWith('BROKEN')) broken++;
+  console.log(`${url}\n    ${s}`);
+}
 for (const file of loose.length ? [] : files) {
   const g = ((await import(pathToFileURL(file).href)) as { default: Guide }).default;
   for (const url of [...g.tools.map((t) => t.url), ...g.sources.map((s) => s.url)]) {

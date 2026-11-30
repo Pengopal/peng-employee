@@ -125,3 +125,108 @@ Grok (xAI) is popular, but it has far fewer business reviews. It is named in gui
   - Google Sheets and Excel to remove private columns first.
 - **Reviews:** G2 ChatGPT. Reviewers report wrong answers on large files, so the guide asks the owner to check one
   number by hand.
+
+## take-bookings-online
+
+- **Kept:**
+  - Google Calendar appointment schedules: one booking page free on a personal account or Workspace Business Starter
+    (Calendar Help 11608416). It can only be created on a computer, and the default minimum notice is four hours
+    (Calendar Help 10729749).
+  - Calendly: free plan; Capterra about 4.7 (about 4,100 reviews).
+  - Square Appointments: free plan for one staff member.
+  - Microsoft Bookings, for businesses already on Microsoft 365.
+- **Reviews:** Calendly reviewers say advanced features are paid, which became a check line.
+
+## make-the-staff-rota-on-your-phone
+
+- **Kept:**
+  - Connecteam: free Small Business plan up to ten users, CA, US and GB; one schedule on free (Connecteam page, and
+    third-party reviews).
+  - Homebase: free Basic plan, one location, CA and US; messaging is paid (Homebase pages, Capterra Canada).
+- **Dropped:** Deputy and When I Work (no free plan for this use).
+- **Not confirmed:** exact menu names inside each app (they differ by version), so the guide names the section
+  ("Job scheduling", "Schedule") and not the button.
+
+## turn-calls-and-meetings-into-notes
+
+- **Kept:**
+  - Otter: free plan with a monthly limit and a per-conversation limit (2026 reviews); in-person recording in the
+    phone app.
+  - Google Meet "Take notes for me": eligible Workspace or Google AI plan, eight languages, button at the top right
+    (Meet Help 14754931).
+  - ChatGPT for the summary and follow-up email.
+- **Links:** Otter's help centre refuses scripts. The guide links otter.ai and the Google Play listing for reviews.
+- **Legal:** consent before recording became step 1 and a check line.
+
+## plan-your-week-with-an-assistant
+
+- **Kept:** ChatGPT (Projects, OpenAI Help 10169521), Claude, Gemini and Copilot, all with free plans.
+- **Reviews:** G2 ChatGPT and Claude, both about 4.6. Overconfidence is a common complaint, which became a check
+  line.
+
+## write-a-job-ad-and-interview-questions
+
+- **Kept:** ChatGPT and Claude, with free plans, for drafting the ad and the interview questions.
+- **Rules:** each country's official guidance on fair hiring is linked: Acas recruitment (UK), EEOC prohibited
+  practices (US), and the Canadian Human Rights Commission.
+- **Check lines:** no questions about protected traits, and the owner checks the ad against the real job and pay.
+
+## set-safe-ai-rules-for-your-team
+
+- **Sources:** Canadian Centre for Cyber Security ITSAP.00.041, the ISED SME AI toolkit, and the NCSC small
+  business guide.
+- **The rules:** no customer, staff or payment data in free chat tools, check facts, and the owner signs off
+  anything sent out. These follow the shared points of the three government sources.
+
+## keep-your-google-listing-fresh
+
+- **Kept:** Google Business Profile (free) for posts, photos and hours, with Gemini or ChatGPT drafting the posts.
+- **Sources:** Business Profile Help 7342169 and 17142585 (checked live). Reviews come from G2 for ChatGPT, the
+  drafting tool; the Business Profile itself is a free Google service with no paid tier to review.
+
+## keep-a-simple-customer-list
+
+- **Kept:** HubSpot free CRM (G2 hubspot-crm reviews) and a Google Sheets fallback.
+- **Privacy:** a consent and privacy check line (CASL, CAN-SPAM, UK GDPR named in plain words, no legal claims).
+
+## write-your-website-text
+
+- **Kept:** Claude Projects (Help 9517075) and ChatGPT for drafting; Squarespace as one website builder among
+  Wix and GoDaddy.
+- **Rule:** Google Search Central's "helpful, reliable, people-first content" page backs the check line against
+  copied or unchecked AI text.
+
+## understand-official-letters-and-forms
+
+- **Kept:** Claude, ChatGPT and Gemini, all of which take PDFs and photos on free plans (Claude Help 8241126).
+- **Safety first:** step 1 sends owners to the CRA, IRS and HMRC scam pages, all checked live today.
+- **Boundaries:** it explains documents and lists questions for an adviser. It never gives tax or legal advice.
+
+## draft-letters-and-agreements-to-check
+
+- **Kept:** Claude, ChatGPT and Copilot (free; inside Word only on Microsoft 365 plans that include it).
+- **Boundaries:** [CHECK] markers, plus a step on when a professional must review. Made-up legal references are a
+  check line.
+
+## write-a-staff-handbook
+
+- **Sources:** Canada federal labour standards, US DOL Wage and Hour Division, and Acas employment contracts.
+- **Not used:** the Acas written-statement pages return 404. The day-one written statement rule is stated without a
+  deep link, and the Acas contracts page covers it.
+
+## write-checklists-and-how-to-guides
+
+- **Kept:** ChatGPT voice in the phone app (OpenAI Help 8400625), Claude, and Google Docs for storage.
+- **Check lines:** safety, hygiene and cash steps are checked against local rules, and no codes or passwords go in
+  a checklist.
+
+## get-spreadsheet-help
+
+- **Kept:** Google Sheets (function list, Help table 25273) and Excel on the web (free with a Microsoft account;
+  Copilot in Excel needs an eligible plan).
+- **Not used:** the support.google.com/docs/answer/25273 URL is broken, so the guide uses the table URL.
+
+## learn-a-new-business-skill
+
+- **Kept:** ChatGPT study mode (OpenAI Help 11780217, free), Claude, and Grow with Google free courses.
+- **Check line:** tax and law differ by region, so owners check against official sources.
