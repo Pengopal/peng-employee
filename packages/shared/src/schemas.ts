@@ -92,6 +92,11 @@ export const PlanRoleSchema = z.strictObject({
 });
 export type PlanRole = z.infer<typeof PlanRoleSchema>;
 
+/** A guide picked for a plan. Its text is read from the library when shown, so fixes reach old plans. */
+export const PlanGuideSchema = z.strictObject({ slug: z.string(), why: z.string().nullable() });
+export type PlanGuide = z.infer<typeof PlanGuideSchema>;
+export const MAX_GUIDES = 5;
+
 export const PlanSchema = z.strictObject({
   id: z.string(),
   createdAt: z.iso.datetime(),
@@ -108,6 +113,8 @@ export const PlanSchema = z.strictObject({
   }),
   degraded: z.boolean(),
   roles: z.array(PlanRoleSchema).max(MAX_ROLES),
+  /** Missing on plans saved before guides existed. */
+  guides: z.array(PlanGuideSchema).max(MAX_GUIDES).default([]),
   dataVersion: z.string(),
 });
 export type Plan = z.infer<typeof PlanSchema>;

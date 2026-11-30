@@ -32,7 +32,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('api client', () => {
   it('returns a response that passes its schema', async () => {
     vi.stubGlobal('fetch', reply(200, plan));
-    await expect(api.getPlan('p_abc123')).resolves.toEqual(plan);
+    await expect(api.getPlan('p_abc123')).resolves.toEqual({ ...plan, guides: [] }); // a plan saved before guides gets none
   });
 
   it('throws ApiError with status and requestId', async () => {

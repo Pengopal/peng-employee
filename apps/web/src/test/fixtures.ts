@@ -98,6 +98,7 @@ export const caPlan: Plan = {
       wage: null,
     },
   ],
+  guides: [],
   dataVersion: 'ca-jobbank-2025',
 };
 
@@ -150,6 +151,7 @@ export const usPlan: Plan = {
       wage: usWage(10.81, 14.09, 17.73, 'Austin-Round Rock-San Marcos, TX'),
     },
   ],
+  guides: [],
   dataVersion: 'US:oews-2025',
 };
 
@@ -209,6 +211,7 @@ export const gbPlan: Plan = {
       wage: gbRegionWage(13.15, 13.93),
     },
   ],
+  guides: [],
   dataVersion: 'GB:ashe-2026p',
 };
 

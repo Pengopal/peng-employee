@@ -9,6 +9,15 @@ The code both the API and the browser run, so a number on a plan is computed the
   vector byte encoding, the REST embedder used by the import scripts and a fake one for tests (`src/embed.ts`). The
   Worker and the scripts must embed with the same model, which is why it lives here.
 - **Wages and budgets:** `pickWage()` (area → region → national) and `fitBudget()`.
+- **AI guides** (`src/guides/`, imported as `@peng/shared/guides` so the browser can load it lazily):
+  - the guide schema
+  - sector groups (NAICS prefixes, longest match wins)
+  - `guideCandidates()` and `fallbackGuides()` for picking guides for a plan
+  - one file per guide under `library/`
+
+  `library.test.ts` fails CI when a guide is more than six months past its `checkedOn` date, has a non-`https` or
+  tracking link, mentions a price, or cites no user reviews. It also fails when a sector in `COVERED_SECTORS` has
+  fewer than four guides in any country.
 
 **New tax year:** add a new rates constant (for example `CA_RATES_2027`) next to the old one in
 `src/cost/<country>.ts`, put a source URL for every figure in that file's sources map, point `COST_RULES` at it, and

@@ -104,6 +104,17 @@ describe('PlanRequestSchema', () => {
 });
 
 describe('PlanSchema', () => {
+  it('a plan saved before guides existed still parses, with no guides', () => {
+    const parsed = PlanSchema.parse(plan);
+    expect(parsed.guides).toEqual([]);
+  });
+
+  it('a plan holds at most 5 guides', () => {
+    const guides = Array.from({ length: 6 }, (_, i) => ({ slug: `g${i}`, why: null }));
+    expect(PlanSchema.safeParse({ ...plan, guides }).success).toBe(false);
+    expect(PlanSchema.safeParse({ ...plan, guides: guides.slice(0, 5) }).success).toBe(true);
+  });
+
   it('accepts a valid plan', () => {
     expect(PlanSchema.safeParse(plan).success).toBe(true);
   });

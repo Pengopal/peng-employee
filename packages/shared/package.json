@@ -5,7 +5,8 @@
   "description": "API contract, country metadata, cost model, wage fallback and budget fit.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./guides": "./src/guides/index.ts"
   },
   "scripts": {
     "test": "vp test"
