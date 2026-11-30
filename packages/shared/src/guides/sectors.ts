@@ -34,4 +34,4 @@ export function sectorOf(industryCode: string): SectorGroup | null {
 }
 
 /** Sectors whose guide batch has shipped. The library test requires at least 4 guides per country for each. */
-export const COVERED_SECTORS: SectorGroup[] = [];
+export const COVERED_SECTORS: SectorGroup[] = ['food-drink', 'retail', 'trades'];

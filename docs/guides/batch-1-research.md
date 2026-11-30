@@ -230,3 +230,63 @@ Grok (xAI) is popular, but it has far fewer business reviews. It is named in gui
 
 - **Kept:** ChatGPT study mode (OpenAI Help 11780217, free), Claude, and Grow with Google free courses.
 - **Check line:** tax and law differ by region, so owners check against official sources.
+
+## Food and drink
+
+- **write-menu-descriptions-and-allergen-notes:**
+  - Allergen columns come from the official lists: FSA (UK, 14), FDA (US, 9 major) and Health Canada (priority
+    allergens).
+  - The assistant marks CHECK instead of guessing. The owner is legally responsible, which became a check line.
+- **post-your-daily-specials:** reuses the verified Meta Business Suite pages (609176706604372, 1170295510042639),
+  Canva and the Capterra Facebook reviews.
+- **make-supplier-order-lists:**
+  - Google Sheets and ChatGPT data analysis (OpenAI Help 8437071).
+  - Prices and account numbers are kept out of the chat.
+- **take-orders-on-whatsapp-business:**
+  - The WhatsApp Business app is free, with a catalogue, quick replies, and greeting and away messages
+    (whatsappbusiness.com features page; several 2026 guides agree).
+  - The away message needs the phone online, which became a check line.
+  - faq.whatsapp.com did not show in search, so the guide links the official features page and the Google Play
+    reviews.
+- **plan-prep-to-cut-food-waste:**
+  - ChatGPT data analysis, and WRAP's food and drink guidance (checked live).
+  - Food safety beats waste, which became a check line.
+
+## Retail
+
+- **write-product-descriptions-that-sell:**
+  - Shopify Magic product descriptions are included with Shopify plans (App Store listing).
+  - The Help Center (help.shopify.com) refuses scripts, so the guide links the App Store page instead.
+  - At least two features are needed before generating text.
+- **reorder-stock-from-your-sales-export:** ChatGPT data analysis (8437071) and Claude uploads (8241126).
+- **list-items-on-ebay-with-ai:**
+  - eBay's "Use AI description" and background tools (pages.ebay.com/sellingwithai, Seller Center photo tips).
+  - Reviews note wrong or flowery AI text, and eBay says sellers are responsible for accuracy. Both became steps
+    and check lines.
+- **plan-a-year-of-promotions:**
+  - ChatGPT and Google Calendar (Help 72143).
+  - Holidays fall on different dates in CA, US and GB, so dates must be checked.
+- **take-clean-product-photos-on-your-phone:**
+  - eBay photo tips. Canva's background remover is on paid plans (Canva AI access page).
+  - Phone subject-lift features differ by model, so the guide points to the phone's own help.
+
+## Trades
+
+- **write-quotes-from-job-notes:**
+  - The free Square Invoices plan sends unlimited estimates. Multi-package estimates and auto-convert are paid (Square
+    Support 7215 and 7642).
+  - ChatGPT Voice for notes on site.
+  - Jobber was considered, but it has no free plan (Capterra 4.6, 14-day trial), so it is not used.
+- **send-job-photo-reports:**
+  - The free path is Google Docs plus ChatGPT.
+  - CompanyCam is named as the paid option: no free plan and a 14-day trial. Reviews are 4.7 on Capterra and G2,
+    and the main complaint is cost.
+- **plan-your-daily-route:**
+  - Google Maps allows up to ten stops in total and keeps the order you set (Maps Help 144339).
+  - The vendors that call this a limit sell optimisers, so the guide only says a paid app "may" pay off.
+- **follow-up-and-ask-for-reviews:**
+  - The review link and QR code come from Business Profile Help 16816815. The QR code only works on a computer.
+  - No incentives for reviews (Help 7035772), which became a check line.
+- **write-toolbox-talks-and-safety-checklists:**
+  - Sources: HSE construction, CCOHS and NIOSH construction (all checked live).
+  - osha.gov refuses scripts (403), so the guide names OSHA in the text but links NIOSH.
