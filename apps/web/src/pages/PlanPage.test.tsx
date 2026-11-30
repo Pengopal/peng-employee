@@ -183,7 +183,10 @@ describe('PlanPage', () => {
     vi.mocked(api.getPlan).mockRejectedValue(new ApiError(404, 'req-1'));
     await renderPage(<PlanPage id="p_missing0" />);
     expect(await screen.findByText(en.errors.notFound)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: en.app.startOver })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: en.app.startOver })).toHaveAttribute(
+      'href',
+      '/plan/new',
+    );
   });
 
   it('renders role text as plain text', async () => {

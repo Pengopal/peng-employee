@@ -24,9 +24,17 @@ async function settle(page: Page) {
   await page.mouse.move(0, 0);
 }
 
-test('intake and industry confirm', async ({ page }) => {
+test('landing page', async ({ page }) => {
   await mockApi(page);
   await page.goto('/');
+  await expect(page.getByRole('article', { name: 'Bakers' })).toBeVisible();
+  await settle(page);
+  await page.screenshot({ path: out('landing') });
+});
+
+test('intake and industry confirm', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/plan/new');
   await page
     .getByLabel(s1.description)
     .fill('A bakery and café. We bake bread every morning and sell coffee and lunch.');
@@ -45,7 +53,7 @@ test('intake and industry confirm', async ({ page }) => {
 
 test('ranked Canadian plan', async ({ page }) => {
   await mockApi(page);
-  await page.goto('/');
+  await page.goto('/plan/new');
   await page
     .getByLabel(s1.description)
     .fill('A bakery and café. We bake bread every morning and sell coffee and lunch.');

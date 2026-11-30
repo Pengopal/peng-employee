@@ -5,7 +5,7 @@ import { mockApi } from './mock-api.ts';
 const s1 = en.intake.step1;
 
 async function fillIntake(page: Page) {
-  await page.goto('/');
+  await page.goto('/plan/new');
   await expect(page.getByRole('combobox', { name: s1.country })).toContainText('Canada');
   await page.getByLabel(s1.description).fill('A bakery and café. We bake bread every morning.');
   await page.getByRole('combobox', { name: s1.place }).fill('hal');
@@ -17,6 +17,16 @@ async function fillIntake(page: Page) {
 }
 
 const makePlan = (page: Page) => page.getByRole('button', { name: en.intake.step3.submit }).click();
+
+test('landing page → "Make a hiring plan" opens the form', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: en.landing.hero.title })).toBeVisible();
+  await expect(page.getByRole('article', { name: 'Bakers' })).toBeVisible();
+  await page.getByRole('link', { name: en.landing.cta }).first().click();
+  await expect(page).toHaveURL(/\/plan\/new$/);
+  await expect(page.getByRole('heading', { level: 1, name: en.intake.title })).toBeVisible();
+});
 
 test('bakery in Halifax → confirm industry → ranked plan → toggle part-time → share link opens the same plan', async ({
   page,
@@ -62,6 +72,16 @@ test('budget mode with a tiny budget shows the nothing-fits message', async ({ p
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
+
+  test('landing page fits a 375 px screen', async ({ page }) => {
+    await mockApi(page);
+    await page.goto('/');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    await expect(page.getByRole('link', { name: en.landing.cta }).first()).toBeInViewport();
+  });
 
   test('mobile viewport 375 px completes the flow', async ({ page }) => {
     await mockApi(page);

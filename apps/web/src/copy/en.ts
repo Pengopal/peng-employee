@@ -26,6 +26,106 @@ export const en = {
     notAdvice: 'Costs are estimates, not tax or legal advice.',
     owner: '© 2026 Pengopal Technologies',
   },
+  landing: {
+    cta: 'Make a hiring plan',
+    ctaNote: 'Free. No account. About two minutes.',
+    navLabel: 'Sections',
+    hero: {
+      title: 'Know who to hire first, and what they will really cost.',
+      lead: 'Describe your business in a sentence or two. Get a short, ordered list of the people to hire, what each one earns near you, and the full yearly cost to you as the employer.',
+      countries: [
+        { name: 'Canada', source: 'Job Bank wages' },
+        { name: 'United States', source: 'Bureau of Labor Statistics wages' },
+        { name: 'United Kingdom', source: 'Office for National Statistics wages' },
+      ],
+      sampleLabel: 'Example: a bakery in Halifax',
+    },
+    how: {
+      id: 'how',
+      nav: 'How it works',
+      title: 'How it works',
+      lead: 'Three short steps. You can change any answer before you get your plan.',
+      steps: [
+        {
+          title: 'Tell us about your business',
+          body: 'What you make, sell or do, where you are, and how many people work there now.',
+        },
+        {
+          title: 'Check your industry',
+          body: 'We suggest the closest match in plain words. Pick another if it is not quite right.',
+        },
+        {
+          title: 'Get your plan',
+          body: 'Who to hire first, next and as you grow, or which hires fit a budget you set.',
+        },
+      ],
+    },
+    cost: {
+      id: 'cost',
+      nav: 'The real cost',
+      title: 'The real cost, not just the wage',
+      lead: 'Every role shows its local pay and what you add on top as the employer.',
+      items: [
+        {
+          title: 'Local wages',
+          body: 'The low, middle and high pay for the job in your city, region or country, whichever is the closest published figure.',
+        },
+        {
+          title: 'Employer costs added',
+          body: 'Pension plans, employment insurance, payroll taxes and National Insurance, worked out for your country and region.',
+        },
+        {
+          title: 'Full-time or part-time',
+          body: 'Switch each role between full-time and part-time and the cost updates at once.',
+        },
+        {
+          title: 'A plan you can keep',
+          body: 'Every plan gets its own link. Share it, or print it or save it as a PDF.',
+        },
+      ],
+    },
+    data: {
+      id: 'data',
+      nav: 'Where the numbers come from',
+      title: 'Where the numbers come from',
+      lead: 'Every wage comes from a government survey. The AI helps put the roles in order and explains each one, but it never makes up a number.',
+      headers: { country: 'Country', source: 'Wage data', area: 'Most local level' },
+      rows: [
+        {
+          country: 'Canada',
+          source: 'Job Bank, Government of Canada',
+          area: 'Economic region',
+        },
+        {
+          country: 'United States',
+          source: 'Bureau of Labor Statistics',
+          area: 'Metropolitan area',
+        },
+        {
+          country: 'United Kingdom',
+          source: 'Office for National Statistics',
+          area: 'Region',
+        },
+      ],
+      rule: 'Any reason from the AI that contains a number, a price or a link is removed before you see it.',
+    },
+    privacy: {
+      id: 'privacy',
+      nav: 'Your data',
+      title: 'Your data stays small',
+      lead: 'We only keep what the plan needs.',
+      items: [
+        'No account and no sign-up.',
+        'We do not ask for your name or email, and plans do not store them.',
+        'Plans are deleted after 12 months.',
+        'Costs are estimates, not tax or legal advice.',
+      ],
+    },
+    closing: {
+      title: 'Ready to plan your next hire?',
+      lead: 'It takes about two minutes, and you can change your answers at any step.',
+    },
+  },
   intake: {
     title: 'Who should you hire first?',
     lead: 'Tell us about your business. We will show who to hire, what they earn near you and what they really cost. Wages come from government data.',

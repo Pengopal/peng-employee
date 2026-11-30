@@ -42,7 +42,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function StartOver() {
   return (
     <Button asChild variant="outline">
-      <Link to="/">{en.app.startOver}</Link>
+      <Link to="/plan/new">{en.app.startOver}</Link>
     </Button>
   );
 }
