@@ -37,7 +37,10 @@ function HeaderActions() {
           </a>
         ))}
       </nav>
-      <Cta size="default" />
+      {/* Too wide beside the logo on a phone; the hero's own button sits just below there. */}
+      <div className="hidden sm:block">
+        <Cta size="default" />
+      </div>
     </div>
   );
 }

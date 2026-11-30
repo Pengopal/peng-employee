@@ -73,15 +73,19 @@ test('budget mode with a tiny budget shows the nothing-fits message', async ({ p
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
 
-  test('landing page fits a 375 px screen', async ({ page }) => {
-    await mockApi(page);
-    await page.goto('/');
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-    await expect(page.getByRole('link', { name: en.landing.cta }).first()).toBeInViewport();
-  });
+  // 320 px too: fonts differ between machines, so 375 alone can pass locally and fail in CI.
+  for (const width of [375, 320]) {
+    test(`landing page fits a ${width} px screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 812 });
+      await mockApi(page);
+      await page.goto('/');
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+      await expect(page.getByRole('link', { name: en.landing.cta }).first()).toBeInViewport();
+    });
+  }
 
   test('mobile viewport 375 px completes the flow', async ({ page }) => {
     await mockApi(page);
