@@ -43,16 +43,16 @@
   /* The Pengopal palette, as approved for this app on 2026-11-29 (DESIGN.md): navy ink on white, cool
      navy-tinted greys, Pengopal blue for the one main action and links, the opal mosaic for the logo only. */
   --background: #ffffff;
-  --canvas: #ffffff;
+  --canvas: #f4f7fc;
   --foreground: #12224a;
   --ink: #12224a;
   --card: #ffffff;
   --card-foreground: #12224a;
   --popover: #ffffff;
   --popover-foreground: #12224a;
-  --primary: #2b77c0; /* 4.7:1 on white */
+  --primary: #2164aa;
   --primary-foreground: #ffffff;
-  --secondary: #e9ebf0;
+  --secondary: #e8effa;
   --secondary-foreground: #12224a;
   --muted: #f5f6fa;
   --muted-foreground: #4a5a86; /* 6.6:1 on white */
@@ -61,7 +61,7 @@
   --destructive: #dc2626;
   --border: #dfe3ef;
   --input: #dfe3ef;
-  --ring: #2b77c0;
+  --ring: #2164aa;
   --radius: 0.5rem;
   --success: #15803d;
   --success-muted: #ecfdf3;
@@ -71,6 +71,13 @@
   /* Deepened on light grounds so the texture holds 3:1 on white. */
   --opal-mosaic-dim: brightness(0.7) saturate(1.25);
   --opal-text-fallback: linear-gradient(90deg, #1789ad, #2b77c0, #5f6bff, #d14a87);
+}
+
+.landing-hero {
+  color: white;
+  background:
+    radial-gradient(ellipse at 87% 18%, #24538a 0%, transparent 61%),
+    linear-gradient(125deg, #101f42, #132b55 69%, #193865);
 }
 
 /* Text clipped to the opal mosaic: the "Employee" half of the wordmark only. */

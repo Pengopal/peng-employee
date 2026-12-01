@@ -6,7 +6,7 @@ import {
   type Place,
   type TeamSize,
 } from '@peng/shared';
-import { PlaceSearch, placeLabel } from '@/components/PlaceSearch.tsx';
+import { PlaceSearch } from '@/components/PlaceSearch.tsx';
 import { Segmented } from '@/components/Segmented.tsx';
 import { Button } from '@/components/ui/button.tsx';
 import { Label } from '@/components/ui/label.tsx';
@@ -66,34 +66,41 @@ export function StepAboutForm({
     description: `${id}-description`,
     hint: `${id}-hint`,
     detail: `${id}-detail`,
-    team: `${id}-team`,
   };
 
   return (
     <form
-      className="grid gap-6"
+      className="grid gap-5"
       onSubmit={(e) => {
         e.preventDefault();
         if (aboutReady(about) && !checking) onContinue();
       }}
     >
-      <div className="grid gap-2">
-        <Label htmlFor={ids.country}>{s1.country}</Label>
-        <Select
-          value={about.country}
-          onValueChange={(v) => onChange({ country: v as CountryCode, place: null })}
-        >
-          <SelectTrigger id={ids.country} className="w-full sm:w-72">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {COUNTRY_CODES.map((c) => (
-              <SelectItem key={c} value={c} className="min-h-10">
-                <span aria-hidden>{COUNTRIES[c].flag}</span> {COUNTRIES[c].name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+      <div className="grid gap-5 sm:grid-cols-2 sm:items-start">
+        <div className="grid gap-2">
+          <Label htmlFor={ids.country}>{s1.country}</Label>
+          <Select
+            value={about.country}
+            onValueChange={(v) => onChange({ country: v as CountryCode, place: null })}
+          >
+            <SelectTrigger id={ids.country} className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {COUNTRY_CODES.map((c) => (
+                <SelectItem key={c} value={c} className="min-h-10">
+                  <span aria-hidden>{COUNTRIES[c].flag}</span> {COUNTRIES[c].name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <PlaceSearch
+          key={about.country}
+          country={about.country}
+          value={about.place}
+          onChange={(place) => onChange({ place })}
+        />
       </div>
 
       <div className="grid gap-2">
@@ -103,7 +110,7 @@ export function StepAboutForm({
           ref={descriptionRef}
           value={about.description}
           maxLength={600}
-          rows={3}
+          rows={2}
           aria-invalid={needsMoreDetail || undefined}
           aria-describedby={needsMoreDetail ? `${ids.detail} ${ids.hint}` : ids.hint}
           onChange={(e) => onChange({ description: e.target.value })}
@@ -116,15 +123,15 @@ export function StepAboutForm({
         <p id={ids.hint} className="text-[13px] text-muted-foreground">
           {s1.descriptionHint}
         </p>
-        <div className="grid gap-1.5">
-          <p className="text-[13px] text-muted-foreground">{s1.examplesLabel}</p>
-          <ul className="grid gap-1.5">
+        <div className="mt-2 grid gap-2 rounded-xl bg-canvas p-3 sm:p-4">
+          <p className="text-sm font-medium">{s1.examplesLabel}</p>
+          <ul className="grid gap-2 lg:grid-cols-3">
             {en.intake.examples[about.country].map((ex) => (
-              <li key={ex}>
+              <li key={ex} className="flex">
                 <button
                   type="button"
                   onClick={() => onChange({ description: ex })}
-                  className="min-h-9 rounded-md border bg-muted px-3 py-1.5 text-left text-[13px] hover:bg-secondary"
+                  className="w-full rounded-lg border bg-card px-3 py-2 text-left text-[13px] text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
                 >
                   {ex}
                 </button>
@@ -134,17 +141,8 @@ export function StepAboutForm({
         </div>
       </div>
 
-      <PlaceSearch
-        key={about.country}
-        country={about.country}
-        value={about.place}
-        onChange={(place) => onChange({ place })}
-      />
-
       <div className="grid gap-2">
-        <p id={ids.team} className="text-sm font-medium">
-          {s1.teamSize}
-        </p>
+        <p className="text-sm font-medium">{s1.teamSize}</p>
         <Segmented
           label={s1.teamSize}
           options={TEAM_SIZES}
@@ -162,21 +160,5 @@ export function StepAboutForm({
         </Button>
       </StepActions>
     </form>
-  );
-}
-
-/** Step 1 once done: one line with the answers and a way back. */
-export function StepAboutSummary({ about, onEdit }: { about: About; onEdit: () => void }) {
-  const meta = COUNTRIES[about.country];
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-      <p className="text-muted-foreground">
-        <span aria-hidden>{meta.flag}</span> {about.place ? placeLabel(about.place) : meta.name}
-        {about.teamSize ? ` · ${en.intake.teamSizes[about.teamSize]}` : ''}
-      </p>
-      <Button variant="link" className="h-auto px-0" onClick={onEdit}>
-        {en.intake.step2.edit}
-      </Button>
-    </div>
   );
 }

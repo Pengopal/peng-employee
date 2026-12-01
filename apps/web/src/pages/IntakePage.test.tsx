@@ -186,6 +186,25 @@ describe('IntakePage', () => {
     expect(screen.getByRole('radio', { name: s3.perYear })).toBeChecked();
   });
 
+  it('focuses the active step and lets the owner go back without losing business answers', async () => {
+    const user = userEvent.setup();
+    await renderPage(<IntakePage />);
+    await toStep3(user);
+    expect(screen.getByRole('heading', { name: s3.title })).toHaveFocus();
+    expect(screen.queryByRole('textbox', { name: s1.description })).toBeNull();
+    await user.click(screen.getByRole('radio', { name: new RegExp(s3.budget) }));
+    await user.type(screen.getByLabelText(s3.amount), '40000');
+    await user.click(screen.getByRole('button', { name: 'Back to industry' }));
+    expect(screen.getByRole('heading', { name: s2.title })).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: s2.yes }));
+    expect(screen.getByLabelText(s3.amount)).toHaveValue('40000');
+    await user.click(screen.getByRole('button', { name: 'Back to industry' }));
+    await user.click(screen.getByRole('button', { name: s2.edit }));
+    expect(screen.getByRole('heading', { name: s1.title })).toHaveFocus();
+    expect(screen.getByLabelText(s1.description)).toHaveValue('A bakery and café in Halifax');
+    expect(screen.getByRole('combobox', { name: s1.place })).toHaveValue('Halifax, Nova Scotia');
+  });
+
   it('submit sends the plan request and goes to the plan page', async () => {
     vi.mocked(api.createPlan).mockResolvedValue(caPlan);
     const user = userEvent.setup();

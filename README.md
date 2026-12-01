@@ -25,6 +25,8 @@ and the UK.**
 
 ![A hiring plan for a bakery in Halifax: bakers first, with the local wage range and the yearly cost](docs/images/plan-ca.png)
 
+[Landing page](docs/images/landing-full.png) · [Business details](docs/images/intake.png) · [Industry match](docs/images/industry.png) · [Plan type](docs/images/plan-type.png)
+
 ## The problem
 
 A small business that is ready to hire has three questions: **who** should come first, **what** do they earn around
@@ -41,6 +43,9 @@ yearly cost, using only official numbers.
 
 - **Ranked:** who to hire first, next, and as you grow, each with a one-line reason.
 - **Budget:** tell it what you can spend a month or a year, and it shows which roles fit now and which wait.
+
+Each stage or budget group has a tab, such as [Hire next](docs/images/plan-ca-full.png). Separate tabs show the [cost breakdown](docs/images/plan-costs.png) and
+[suggested AI guides](docs/images/plan-guides.png) when available.
 
 ![Budget mode for a taco truck in Austin, Texas](docs/images/plan-us-budget.png)
 
@@ -73,11 +78,11 @@ dropped before anyone sees it.
 Each plan also suggests three to five step-by-step guides to free and low-cost AI tools that fit the business, such as
 answering reviews, taking orders by message or turning site notes into a quote. Every guide is written by hand, checked
 against the tool makers' help pages and real user reviews, and re-checked at least every six months. Browse them all
-at `/guides`.
+at `/guides`. [Guide library](docs/images/guides.png) · [Example guide](docs/images/guide.png)
 
 ### Save, share and print
 
-Every plan has its own link. Print or save it as a PDF with all the details open. No account needed.
+Every plan has its own link. Print or save it as a PDF with every tab included and all the details open. No account needed.
 
 ### Works when the AI is busy
 

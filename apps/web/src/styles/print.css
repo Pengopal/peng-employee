@@ -11,6 +11,20 @@
   [role='radiogroup'] {
     display: none !important;
   }
+  [data-plan-layout],
+  [data-plan-panel][hidden] {
+    display: block !important;
+  }
+  [data-plan-layout] {
+    padding: 1rem 0;
+  }
+  [data-plan-layout] aside {
+    position: static;
+    margin-bottom: 1rem;
+  }
+  [data-plan-panel] {
+    margin-bottom: 1rem;
+  }
   details > summary {
     list-style: none;
   }

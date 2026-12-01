@@ -18,12 +18,12 @@ export function GuideCard({
   return (
     <article
       aria-label={guide.title}
-      className="grid gap-3 rounded-lg border bg-card p-4 break-inside-avoid sm:p-5"
+      className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border bg-card p-4 break-inside-avoid shadow-sm sm:p-5"
     >
-      <h3 className="text-lg leading-snug font-semibold tracking-[-0.01em]">{guide.title}</h3>
-      <p className="text-sm text-muted-foreground">
+      <p className="rounded-lg bg-secondary/70 px-2.5 py-1 text-[13px] font-medium text-foreground">
         {g.cost[guide.cost]} · {g.effort[guide.effort]}
       </p>
+      <h3 className="text-lg leading-snug font-semibold tracking-[-0.02em]">{guide.title}</h3>
       {why ? (
         <p className="text-[15px]">
           <span className="font-medium">{en.plan.why}</span> <span>{why}</span>
@@ -35,7 +35,7 @@ export function GuideCard({
         <span className="text-muted-foreground">{g.tools}: </span>
         {guide.tools.map((t) => t.name).join(', ')}
       </p>
-      <div data-print-hide>
+      <div data-print-hide className="mt-auto pt-1">
         <Button asChild variant="outline">
           <Link to="/guides/$slug" params={{ slug: guide.slug }} search={from ? { from } : {}}>
             {g.open}

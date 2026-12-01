@@ -31,14 +31,16 @@ export const en = {
     ctaNote: 'Free. No account. About two minutes.',
     navLabel: 'Sections',
     hero: {
-      title: 'Know who to hire first, and what they will really cost.',
+      title: 'Know who to hire first and what they’ll cost.',
       lead: 'Describe your business in a sentence or two. Get a short, ordered list of the people to hire, what each one earns near you, and the full yearly cost to you as the employer.',
       countries: [
         { name: 'Canada', source: 'Job Bank wages' },
         { name: 'United States', source: 'Bureau of Labor Statistics wages' },
         { name: 'United Kingdom', source: 'Office for National Statistics wages' },
       ],
-      sampleLabel: 'Example: a bakery in Halifax',
+      sampleLabel: 'Retail bakery',
+      samplePlace: 'Halifax, Canada',
+      sampleBusiness: 'Example hiring plan',
     },
     how: {
       id: 'how',
@@ -89,7 +91,6 @@ export const en = {
       nav: 'Where the numbers come from',
       title: 'Where the numbers come from',
       lead: 'Every wage comes from a government survey. The AI helps put the roles in order and explains each one, but it never makes up a number.',
-      headers: { country: 'Country', source: 'Wage data', area: 'Most local level' },
       rows: [
         {
           country: 'Canada',
@@ -119,6 +120,11 @@ export const en = {
         'Turn site-visit notes into a clear, professional quote',
         'Reply to every Google review in a few minutes a week',
       ],
+      slugs: [
+        'take-orders-on-whatsapp-business',
+        'write-quotes-from-job-notes',
+        'reply-to-google-reviews',
+      ],
       all: 'See all guides',
     },
     privacy: {
@@ -140,15 +146,21 @@ export const en = {
   },
   intake: {
     title: 'Who should you hire first?',
-    lead: 'Tell us about your business. We will show who to hire, what they earn near you and what they really cost. Wages come from government data.',
+    lead: 'Share a few details about your business to get a local hiring plan.',
     stepOf: (step: number, total: number) => `Step ${step} of ${total}`,
     progressLabel: 'Your progress',
+    rail: [
+      { title: 'Business details', hint: 'What you do and where' },
+      { title: 'Industry match', hint: 'Check the suggested industry' },
+      { title: 'Plan type', hint: 'Choose priorities or a budget' },
+    ],
+    privacy: 'Leave out names and contact details.',
     step1: {
       title: 'About your business',
       country: 'Country',
       description: 'What does your business do?',
       descriptionHint: 'One to three sentences. What you make, sell or do, and for whom.',
-      examplesLabel: 'Try an example:',
+      examplesLabel: 'Try an example',
       place: 'Where is it?',
       placeHint: 'Start typing your city or town.',
       placeSearching: 'Searching…',
@@ -164,7 +176,6 @@ export const en = {
       basedOn: 'Based on what you wrote:',
       soundsLike: 'Sounds like',
       yes: "Yes, that's right",
-      chosen: 'Chosen',
       notQuite: (n: number) => `Not quite? See ${n} other close ${n === 1 ? 'match' : 'matches'}`,
       pick: 'Pick this one',
       details: 'Details',
@@ -173,7 +184,7 @@ export const en = {
     },
     step3: {
       title: 'What do you want to know?',
-      lockedHint: 'Opens after you confirm your industry.',
+      back: 'Back to industry',
       modeLabel: 'Kind of plan',
       ranked: 'What should I hire first?',
       rankedHint: 'A ranked plan of up to 8 roles.',
@@ -210,6 +221,13 @@ export const en = {
     title: 'Your hiring plan',
     loading: 'Loading your plan…',
     tiers: { first: 'Hire first', next: 'Hire next', grow: 'As you grow' },
+    sections: 'Plan sections',
+    tabs: { roles: 'Roles', costs: 'Costs', guides: 'AI guides' },
+    tierLead: {
+      first: 'Start here when you have room for your next hire.',
+      next: 'Consider these roles after your first hires are in place.',
+      grow: 'Revisit these roles as the business gets bigger.',
+    },
     why: 'Why:',
     wage: 'Local wage',
     wageRange: 'low · median · high',
@@ -239,6 +257,8 @@ export const en = {
     budget: {
       fits: 'Fits your budget',
       later: 'When you have more room',
+      fitsLead: 'These hires fit together within the budget you entered at the suggested hours.',
+      laterLead: 'Consider these roles when you can spend more on hiring.',
       summary: (used: string, budget: string) => `Uses about ${used} of your ${budget} a year`,
       nothingFits: (role: string, hours: string, money: string) =>
         `Your budget does not cover any of these roles yet. The lowest-cost option is ${role}, ${hours}, at about ${money} a year.`,
@@ -250,14 +270,17 @@ export const en = {
       taxYear: (year: number) => `Uses ${year} employer rates.`,
     },
     summary: {
-      title: 'Your plan',
-      firstHire: 'Your first hire costs about',
-      perYear: 'a year',
+      title: 'Plan at a glance',
+      ranked: 'Ranked plan',
+      budget: 'Budget plan',
+      roles: (n: number) => `${n} ${n === 1 ? 'role' : 'roles'} to explore`,
     },
     share: 'Save & share link',
+    shareShort: 'Share link',
     copied: 'Link copied. Anyone with it can see this plan.',
     copyFailed: 'Could not copy the link. Copy it from the address bar.',
     print: 'Print or save as PDF',
+    printShort: 'Print',
     sources: 'Sources',
   },
   guides: {
