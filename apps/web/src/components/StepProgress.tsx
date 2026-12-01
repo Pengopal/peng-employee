@@ -22,7 +22,7 @@ export function StepProgress({
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={cn('h-1 flex-1 rounded-full', i < step ? 'bg-primary' : 'bg-muted')}
+          className={cn('h-1.5 flex-1 rounded-full', i < step ? 'bg-primary' : 'bg-border')}
         />
       ))}
     </div>

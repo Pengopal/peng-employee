@@ -34,9 +34,12 @@ describe('LandingPage', () => {
     const region = screen.getByRole('region', { name: l.guides.title });
     const titles = GUIDES.map((g) => g.title);
     expect(l.guides.examples).toHaveLength(3);
-    for (const t of l.guides.examples) {
+    for (const [i, t] of l.guides.examples.entries()) {
       expect(titles).toContain(t);
-      expect(within(region).getByText(t)).toBeInTheDocument();
+      expect(within(region).getByRole('link', { name: t })).toHaveAttribute(
+        'href',
+        `/guides/${l.guides.slugs[i]}`,
+      );
     }
     expect(within(region).getByRole('link', { name: l.guides.all })).toHaveAttribute(
       'href',

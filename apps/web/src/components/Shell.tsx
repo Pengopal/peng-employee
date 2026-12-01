@@ -15,7 +15,7 @@ export function Shell({ children, action }: { children: ReactNode; action?: Reac
       >
         {en.app.skipToContent}
       </a>
-      <header className="border-b">
+      <header className="border-b bg-background">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <a href="/" className="rounded-md">
             <Logo />
@@ -26,16 +26,18 @@ export function Shell({ children, action }: { children: ReactNode; action?: Reac
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
-      <footer className="border-t text-[13px] text-muted-foreground">
-        <div className="mx-auto grid max-w-6xl gap-2 px-4 py-6 sm:px-6">
-          <ul className="grid gap-1">
+      <footer className="border-t bg-background text-[13px] text-muted-foreground">
+        <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-4 px-4 py-7 sm:px-6 md:grid-cols-[1.25fr_1fr]">
+          <ul aria-label={en.plan.sources} className="grid content-start gap-1.5">
             {Object.entries(en.footer.sources).map(([country, line]) => (
               <li key={country}>{line}</li>
             ))}
           </ul>
-          <p>{en.footer.privacy}</p>
-          <p>{en.footer.notAdvice}</p>
-          <p>{en.footer.owner}</p>
+          <div className="grid gap-1.5">
+            <p>{en.footer.privacy}</p>
+            <p>{en.footer.notAdvice}</p>
+            <p>{en.footer.owner}</p>
+          </div>
         </div>
       </footer>
     </div>

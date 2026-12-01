@@ -28,6 +28,7 @@ const cost = (role: PlanRole, hours: Hours) =>
   p.costPerYear(formatMoney(yearly(role, hours), 'CA'));
 const role = (title: string) => caPlan.roles.find((r) => r.title === title)!;
 const card = (title: string) => screen.getByRole('article', { name: title });
+const openTab = async (name: string) => userEvent.click(await screen.findByRole('tab', { name }));
 
 async function show(plan: Plan) {
   vi.mocked(api.getPlan).mockResolvedValue(plan);
@@ -39,21 +40,23 @@ async function show(plan: Plan) {
 afterEach(() => vi.mocked(api.getPlan).mockReset());
 
 describe('PlanPage', () => {
-  it('ranked: Hire first / Hire next / As you grow, in order', async () => {
+  it('ranked: opens on the first roles and moves between tiers with the keyboard', async () => {
+    const user = userEvent.setup();
     await show(caPlan);
-    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(headings.filter((h) => (Object.values(p.tiers) as string[]).includes(h!))).toEqual([
-      p.tiers.first,
-      p.tiers.next,
-      p.tiers.grow,
-    ]);
-    const titles = screen.getAllByRole('article').map((a) => a.getAttribute('aria-label') ?? '');
-    expect(titles).toEqual([
-      'Bakers',
-      'Food counter attendants',
-      'Cooks',
-      'Food service supervisors',
-    ]);
+    const first = screen.getByRole('tab', { name: p.tiers.first, selected: true });
+    expect(card('Bakers')).toBeVisible();
+    expect(screen.queryByRole('article', { name: 'Food counter attendants' })).toBeNull();
+    await user.click(within(card('Bakers')).getByRole('radio', { name: p.part }));
+    first.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: p.tiers.next, selected: true })).toHaveFocus();
+    expect(card('Food counter attendants')).toBeVisible();
+    expect(card('Cooks')).toBeVisible();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: p.tiers.grow, selected: true })).toHaveFocus();
+    expect(card('Food service supervisors')).toBeVisible();
+    await openTab(p.tiers.first);
+    expect(within(card('Bakers')).getByRole('radio', { name: p.part })).toBeChecked();
   });
 
   it('card: reason, low · median · high, geo label, "Estimate" cost', async () => {
@@ -92,12 +95,13 @@ describe('PlanPage', () => {
   it('budget: Fits / When you have more room + summary bar', async () => {
     await show({ ...caPlan, mode: 'budget', budget: { amount: 50000, period: 'year' } });
     const fits = screen.getByRole('region', { name: p.budget.fits });
-    const later = screen.getByRole('region', { name: p.budget.later });
     expect(
       within(fits)
         .getAllByRole('article')
         .map((a) => a.getAttribute('aria-label')),
     ).toEqual(['Bakers']);
+    await openTab(p.budget.later);
+    const later = screen.getByRole('region', { name: p.budget.later });
     expect(
       within(later)
         .getAllByRole('article')
@@ -153,6 +157,7 @@ describe('PlanPage', () => {
 
   it('cost explainer lists rules.included and rules.notIncluded and rules.notes', async () => {
     await show(caPlan);
+    await openTab('Costs');
     const ex = screen.getByRole('region', { name: p.costs.title });
     for (const line of [...rules.included, ...rules.notIncluded, ...rules.notes]) {
       expect(within(ex).getByText(line)).toBeInTheDocument();
@@ -217,6 +222,7 @@ describe('PlanPage, United States', () => {
 
   it('cost explainer shows the US rules', async () => {
     await show(usPlan);
+    await openTab('Costs');
     const box = within(screen.getByRole('region', { name: p.costs.title }));
     expect(box.getByText(/Social Security and Medicare/)).toBeInTheDocument();
     expect(box.getByText(/Workers’ compensation/)).toBeInTheDocument();
@@ -240,6 +246,7 @@ describe('PlanPage, United Kingdom', () => {
 
   it('cost explainer carries the Employment Allowance note', async () => {
     await show(gbPlan);
+    await openTab('Costs');
     const box = within(screen.getByRole('region', { name: p.costs.title }));
     expect(box.getByText(/Employment Allowance/)).toBeInTheDocument();
     expect(box.getByText(/Employer National Insurance/)).toBeInTheDocument();
@@ -256,6 +263,7 @@ describe('PlanPage, United Kingdom', () => {
     };
     it('shows known guides in their own section, skipping removed ones', async () => {
       await show(withGuides);
+      await openTab('AI guides');
       const section = await screen.findByRole('region', { name: en.guides.section });
       expect(await within(section).findAllByRole('article')).toHaveLength(1);
       expect(within(section).getByText('You take orders by message.')).toBeInTheDocument();
@@ -266,6 +274,7 @@ describe('PlanPage, United Kingdom', () => {
     });
     it('a plan with no guides has no guides section', async () => {
       await show({ ...caPlan, guides: [] });
+      expect(screen.queryByRole('tab', { name: 'AI guides' })).not.toBeInTheDocument();
       expect(screen.queryByRole('region', { name: en.guides.section })).not.toBeInTheDocument();
     });
   });

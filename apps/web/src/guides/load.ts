@@ -7,7 +7,7 @@ export interface GuideLibrary {
 }
 
 /** The guide library, loaded on demand so it stays out of the first page load. */
-export function useGuides() {
+export function useGuides(enabled = true) {
   return useQuery({
     queryKey: ['guides'],
     queryFn: async (): Promise<GuideLibrary> => {
@@ -16,6 +16,7 @@ export function useGuides() {
     },
     staleTime: Infinity,
     structuralSharing: false,
+    enabled,
   });
 }
 

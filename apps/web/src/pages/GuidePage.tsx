@@ -16,8 +16,8 @@ const LINK = 'text-primary underline-offset-4 hover:underline';
 
 function Part({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-3">
-      <h2 className="text-xl font-semibold tracking-[-0.015em]">{title}</h2>
+    <section className="grid content-start gap-3">
+      <h2 className="text-xl font-semibold tracking-[-0.025em]">{title}</h2>
       {children}
     </section>
   );
@@ -63,8 +63,8 @@ export function GuidePage({ slug, from }: { slug: string; from?: string }) {
 
   return (
     <Shell>
-      <div className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-10">
-        <div className="grid max-w-3xl gap-8">
+      <div className="mx-auto max-w-5xl px-4 pt-7 pb-14 sm:px-6 sm:pt-10">
+        <div className="grid gap-5">
           <nav data-print-hide className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {planId && (
               <Link
@@ -89,53 +89,59 @@ export function GuidePage({ slug, from }: { slug: string; from?: string }) {
 
 function GuideBody({ guide }: { guide: Guide }) {
   return (
-    <article className="grid gap-8">
-      <header className="grid gap-3">
-        <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.025em] text-balance">
+    <article className="grid gap-7 sm:gap-9">
+      <div className="grid gap-3 rounded-2xl border bg-card p-5 shadow-sm sm:p-8">
+        <h1 className="max-w-3xl text-3xl leading-tight font-semibold tracking-[-0.04em] text-pretty sm:text-4xl">
           {guide.title}
         </h1>
-        <p className="text-[17px] text-pretty text-muted-foreground">{guide.summary}</p>
-        <p className="text-sm text-muted-foreground">
-          {g.cost[guide.cost]} · {g.effort[guide.effort]} · {g.skill[guide.skill]}
-        </p>
-      </header>
-
-      <Part title={g.youNeed}>
-        <ul className="grid list-disc gap-1.5 pl-5">
-          {guide.youNeed.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </Part>
-
-      <Part title={g.tools}>
-        <ul className="grid gap-2">
-          {guide.tools.map((t) => (
-            <li key={t.name}>
-              <Outside href={t.url}>{t.name}</Outside>
-              <span className="text-muted-foreground"> · {t.note}</span>
+        <p className="max-w-3xl text-pretty text-muted-foreground">{guide.summary}</p>
+        <ul className="mt-1 flex flex-wrap gap-2 text-sm font-medium">
+          {[g.cost[guide.cost], g.effort[guide.effort], g.skill[guide.skill]].map((label) => (
+            <li key={label} className="rounded-lg bg-secondary px-2.5 py-1">
+              {label}
             </li>
           ))}
         </ul>
-      </Part>
+      </div>
+
+      <div className="grid gap-5 rounded-2xl border bg-card p-5 sm:grid-cols-2 sm:p-6">
+        <Part title={g.youNeed}>
+          <ul className="grid list-disc gap-1.5 pl-5">
+            {guide.youNeed.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Part>
+
+        <Part title={g.tools}>
+          <ul className="grid gap-2">
+            {guide.tools.map((t) => (
+              <li key={t.name}>
+                <Outside href={t.url}>{t.name}</Outside>
+                <span className="text-muted-foreground"> · {t.note}</span>
+              </li>
+            ))}
+          </ul>
+        </Part>
+      </div>
 
       <Part title={g.steps}>
-        <ol aria-label={g.steps} className="grid gap-6">
+        <ol aria-label={g.steps} className="grid gap-3">
           {guide.steps.map((s, i) => (
             <li
               key={s.title}
-              className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 break-inside-avoid"
+              className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-2xl border bg-card p-4 break-inside-avoid sm:gap-x-4 sm:p-5"
             >
               <span
                 aria-hidden
-                className="grid size-7 shrink-0 place-items-center rounded-full bg-secondary text-[13px] font-semibold"
+                className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-sm font-semibold text-primary"
                 data-numeric
               >
                 {i + 1}
               </span>
               <div className="grid min-w-0 gap-2">
                 <h3 className="text-lg leading-snug font-semibold">{s.title}</h3>
-                <p>{s.body}</p>
+                <p className="text-pretty text-muted-foreground">{s.body}</p>
                 {s.example && (
                   <figure className="grid gap-2 rounded-lg border bg-muted/40 p-3">
                     <figcaption className="flex items-center justify-between gap-3 text-[13px] text-muted-foreground">
@@ -172,16 +178,20 @@ function GuideBody({ guide }: { guide: Guide }) {
         </ul>
       </Part>
 
-      <Part title={g.sources}>
-        <ul className="grid gap-1.5 text-[15px]">
-          {guide.sources.map((s) => (
-            <li key={s.url}>
-              <Outside href={s.url}>{s.title}</Outside>
-            </li>
-          ))}
-        </ul>
-        <p className="text-[13px] text-muted-foreground">{g.checked(monthYear(guide.checkedOn))}</p>
-      </Part>
+      <div className="rounded-2xl border bg-card p-4 sm:p-5">
+        <Part title={g.sources}>
+          <ul className="grid gap-1.5 text-[15px]">
+            {guide.sources.map((s) => (
+              <li key={s.url}>
+                <Outside href={s.url}>{s.title}</Outside>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[13px] text-muted-foreground">
+            {g.checked(monthYear(guide.checkedOn))}
+          </p>
+        </Part>
+      </div>
     </article>
   );
 }

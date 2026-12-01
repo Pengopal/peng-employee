@@ -1,8 +1,10 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { toast } from 'sonner';
-import { LinkIcon, PrinterIcon } from 'lucide-react';
+import { BookOpen, Calculator, LinkIcon, MapPin, PrinterIcon } from 'lucide-react';
+import { Tabs } from 'radix-ui';
 import {
   COST_RULES,
   COUNTRIES,
@@ -10,7 +12,6 @@ import {
   type CostRules,
   type Hours,
   type Plan,
-  type PlanGuide,
   type PlanRole,
   type Tier,
 } from '@peng/shared';
@@ -30,44 +31,24 @@ import '@/styles/print.css';
 const p = en.plan;
 const TIERS: Tier[] = ['first', 'next', 'grow'];
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="grid gap-3">
-      <h2 id={id} className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-        {title}
-      </h2>
+    <section aria-labelledby={id} className="grid gap-4">
+      <div>
+        <h2 id={id} className="text-2xl font-semibold tracking-[-0.03em]">
+          {title}
+        </h2>
+        {lead && <p className="mt-1 text-muted-foreground">{lead}</p>}
+      </div>
       {children}
     </section>
   );
 }
 
-/** The plan's AI guides (spec §8). Skeletons while the library loads; hidden if it cannot load or none are known. */
-function GuidesGroup({ picks, planId }: { picks: PlanGuide[]; planId: string }) {
-  const guides = useGuides();
-  if (picks.length === 0 || guides.isError) return null;
-  const known = guides.data
-    ? picks.flatMap((pick) => {
-        const guide = guides.data.bySlug(pick.slug);
-        return guide ? [{ guide, why: pick.why }] : [];
-      })
-    : null;
-  if (known && known.length === 0) return null;
+function StartOver({ className }: { className?: string }) {
   return (
-    <Group title={en.guides.section}>
-      <p className="text-[13px] text-muted-foreground">{en.guides.note}</p>
-      {known
-        ? known.map(({ guide, why }) => (
-            <GuideCard key={guide.slug} guide={guide} why={why} from={planId} />
-          ))
-        : picks.map((pick) => <Skeleton key={pick.slug} className="h-40 w-full" />)}
-    </Group>
-  );
-}
-
-function StartOver() {
-  return (
-    <Button asChild variant="outline">
+    <Button asChild variant="outline" className={className}>
       <Link to="/plan/new">{en.app.startOver}</Link>
     </Button>
   );
@@ -111,7 +92,7 @@ export function PlanPage({ id }: { id: string }) {
       </Shell>
     );
   }
-  return <PlanView plan={plan.data} />;
+  return <PlanView key={id} plan={plan.data} />;
 }
 
 function PlanView({ plan }: { plan: Plan }) {
@@ -126,13 +107,35 @@ function PlanView({ plan }: { plan: Plan }) {
       : null;
   const pickedHours = new Map(fit?.fits.map((f) => [f.role.code, f.hours]));
   const [chosen, setChosen] = useState<Record<string, Hours>>({});
+  const [tab, setTab] = useState<string>();
+  const [printing, setPrinting] = useState(false);
+  const guideLibrary = useGuides(plan.guides.length > 0).data;
+  const guides = plan.guides.flatMap(({ slug, why }) => {
+    const guide = guideLibrary?.bySlug(slug);
+    return guide ? [{ guide, why }] : [];
+  });
 
-  // Browsers without ::details-content print closed <details> shut; open them all for the printout.
+  // Open details for print and restore the owner's expanded rows afterward.
   useEffect(() => {
-    const open = () =>
-      document.querySelectorAll('main details').forEach((d) => d.setAttribute('open', ''));
+    const opened = new Set<HTMLDetailsElement>();
+    const open = () => {
+      flushSync(() => setPrinting(true));
+      document.querySelectorAll<HTMLDetailsElement>('main details:not([open])').forEach((d) => {
+        opened.add(d);
+        d.open = true;
+      });
+    };
+    const restore = () => {
+      opened.forEach((d) => (d.open = false));
+      opened.clear();
+      setPrinting(false);
+    };
     window.addEventListener('beforeprint', open);
-    return () => window.removeEventListener('beforeprint', open);
+    window.addEventListener('afterprint', restore);
+    return () => {
+      window.removeEventListener('beforeprint', open);
+      window.removeEventListener('afterprint', restore);
+    };
   }, []);
   const hoursOf = (r: PlanRole): Hours =>
     chosen[r.code] ?? pickedHours.get(r.code) ?? r.suggestedHours;
@@ -162,7 +165,7 @@ function PlanView({ plan }: { plan: Plan }) {
       { n: 0, total: 0 },
     );
 
-  let body: ReactNode;
+  let groups: { id: string; title: string; lead?: string; roles: PlanRole[] }[];
   let headline: ReactNode = null;
   if (fit && plan.budget) {
     const fitsRoles = fit.fits.map((f) => f.role);
@@ -170,11 +173,14 @@ function PlanView({ plan }: { plan: Plan }) {
     const later = plan.roles.filter((r) => !pickedHours.has(r.code));
     headline =
       fitsRoles.length > 0 ? (
-        <p className="rounded-lg bg-secondary px-4 py-3 font-medium" data-numeric>
+        <p className="text-lg leading-snug font-semibold" data-numeric>
           {p.budget.summary(money(used), money(fit.budgetYearly))}
         </p>
       ) : fit.cheapest ? (
-        <p role="status" className="rounded-lg border border-warning/40 bg-warning-muted px-4 py-3">
+        <p
+          role="status"
+          className="rounded-xl border border-warning/30 bg-warning-muted p-3 text-sm"
+        >
           {p.budget.nothingFits(
             fit.cheapest.role.title,
             p[fit.cheapest.hours].toLowerCase(),
@@ -182,37 +188,77 @@ function PlanView({ plan }: { plan: Plan }) {
           )}
         </p>
       ) : null;
-    body = (
-      <>
-        {fitsRoles.length > 0 && <Group title={p.budget.fits}>{fitsRoles.map(card)}</Group>}
-        {later.length > 0 && <Group title={p.budget.later}>{later.map(card)}</Group>}
-      </>
-    );
+    groups = [
+      { id: 'fits', title: p.budget.fits, lead: p.budget.fitsLead, roles: fitsRoles },
+      { id: 'later', title: p.budget.later, lead: p.budget.laterLead, roles: later },
+    ];
   } else if (plan.degraded || plan.roles.every((r) => r.tier === null)) {
     headline = (
-      <p role="status" className="rounded-lg border border-warning/40 bg-warning-muted px-4 py-3">
+      <p role="status" className="rounded-xl border border-warning/30 bg-warning-muted p-3 text-sm">
         {p.degraded}
       </p>
     );
-    body = <div className="grid gap-3">{plan.roles.map(card)}</div>;
+    groups = [{ id: 'roles', title: p.tabs.roles, roles: plan.roles }];
   } else {
     const first = sum(plan.roles.filter((r) => r.tier === 'first'));
     if (first.n > 0) {
       headline = (
-        <p className="rounded-lg bg-secondary px-4 py-3 font-medium" data-numeric>
+        <p className="text-lg leading-snug font-semibold" data-numeric>
           {p.totalFirst(first.n, money(first.total))}
         </p>
       );
     }
-    body = TIERS.map((t) => {
-      const roles = plan.roles.filter((r) => r.tier === t);
-      return roles.length > 0 ? (
-        <Group key={t} title={p.tiers[t]}>
-          {roles.map(card)}
-        </Group>
-      ) : null;
-    });
+    groups = TIERS.map((t) => ({
+      id: t,
+      title: p.tiers[t],
+      lead: p.tierLead[t],
+      roles: plan.roles.filter((r) => r.tier === t),
+    }));
   }
+
+  const sections = [
+    ...groups
+      .filter((group) => group.roles.length > 0)
+      .map(({ id, title, lead, roles }) => ({
+        id,
+        title,
+        icon: null,
+        content: (
+          <Group title={title} lead={lead}>
+            {roles.map(card)}
+          </Group>
+        ),
+      })),
+    {
+      id: 'costs',
+      title: p.tabs.costs,
+      icon: Calculator,
+      content: rules ? (
+        <CostExplainer rules={rules} />
+      ) : (
+        <Group title={p.tabs.costs}>
+          <p>{p.noCostRules}</p>
+        </Group>
+      ),
+    },
+    ...(guides.length
+      ? [
+          {
+            id: 'guides',
+            title: p.tabs.guides,
+            icon: BookOpen,
+            content: (
+              <Group title={en.guides.section} lead={en.guides.note}>
+                {guides.map(({ guide, why }) => (
+                  <GuideCard key={guide.slug} guide={guide} why={why} from={plan.id} />
+                ))}
+              </Group>
+            ),
+          },
+        ]
+      : []),
+  ];
+  const active = sections.some((section) => section.id === tab) ? tab : sections[0]?.id;
 
   async function share() {
     const url = `${window.location.origin}/plan/${encodeURIComponent(plan.id)}`;
@@ -224,47 +270,98 @@ function PlanView({ plan }: { plan: Plan }) {
     }
   }
 
-  const where = [plan.location.placeName, plan.location.regionCode].join(', ');
+  const where = `${plan.location.placeName}, ${meta.regions[region] ?? region}`;
 
   return (
     <Shell>
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-28 sm:px-6 sm:pt-10 lg:grid-cols-[1fr_300px] lg:items-start lg:pb-10">
-        <div className="grid min-w-0 gap-6">
-          <div>
-            <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.025em]">
-              {p.title}
-            </h1>
-            <p className="mt-1 text-muted-foreground">
-              {plan.industry.title} · {where} <span aria-hidden>{meta.flag}</span>
+      <div className="border-b bg-background">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-9">
+          <p className="mb-1 text-sm font-semibold text-primary">{p.summary[plan.mode]}</p>
+          <h1 className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{p.title}</h1>
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted-foreground">
+            <p>{plan.industry.title}</p>
+            <p className="flex items-center gap-1.5">
+              <MapPin aria-hidden className="size-4 text-primary" />
+              {where}
             </p>
           </div>
-          {headline}
-          {!rules && <p className="text-sm text-muted-foreground">{p.noCostRules}</p>}
-          {body}
-          <GuidesGroup picks={plan.guides} planId={plan.id} />
         </div>
-
-        <aside className="grid gap-6 lg:sticky lg:top-6">
-          <div
-            data-print-hide
-            className="flex gap-2 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:overflow-x-auto max-lg:border-t max-lg:bg-background max-lg:px-4 max-lg:py-3 lg:flex-col lg:[&>*]:w-full"
-          >
-            <Button onClick={() => void share()}>
-              <LinkIcon aria-hidden />
-              {p.share}
-            </Button>
-            <Button variant="outline" onClick={() => window.print()}>
-              <PrinterIcon aria-hidden />
-              {p.print}
-            </Button>
-            <StartOver />
-          </div>
-          {rules && (
-            <div className="rounded-lg border p-4">
-              <CostExplainer rules={rules} />
+      </div>
+      <div
+        data-plan-layout
+        className="mx-auto grid max-w-6xl gap-5 px-4 pt-5 pb-24 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:items-start lg:gap-7 lg:pb-14"
+      >
+        <aside className="grid gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1">
+          <div className="grid gap-3 rounded-2xl border bg-card p-4 shadow-sm sm:p-5">
+            <div>
+              <h2 className="text-base font-semibold">{p.summary.title}</h2>
+              <p className="text-sm text-muted-foreground">
+                {p.summary.roles(plan.roles.length)} · {meta.currency}
+              </p>
             </div>
-          )}
+            {headline && (
+              <div className="border-t pt-3" aria-live="polite">
+                {headline}
+              </div>
+            )}
+            <div
+              data-print-hide
+              className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-2 border-t bg-background px-4 py-3 lg:static lg:grid-cols-1 lg:bg-transparent lg:px-0 lg:pt-4 lg:pb-0"
+            >
+              <Button aria-label={p.share} className="max-lg:px-2" onClick={() => void share()}>
+                <LinkIcon aria-hidden className="hidden lg:block" />
+                <span className="hidden lg:inline">{p.share}</span>
+                <span className="lg:hidden">{p.shareShort}</span>
+              </Button>
+              <Button
+                aria-label={p.print}
+                variant="outline"
+                className="max-lg:px-2"
+                onClick={() => window.print()}
+              >
+                <PrinterIcon aria-hidden className="hidden lg:block" />
+                <span className="hidden lg:inline">{p.print}</span>
+                <span className="lg:hidden">{p.printShort}</span>
+              </Button>
+              <StartOver className="max-lg:px-2" />
+            </div>
+          </div>
         </aside>
+
+        <Tabs.Root
+          value={active}
+          onValueChange={setTab}
+          className="grid min-w-0 gap-5 lg:col-start-1 lg:row-start-1"
+        >
+          <Tabs.List
+            data-print-hide
+            aria-label={p.sections}
+            className="flex flex-wrap gap-1 rounded-xl border bg-card p-1.5 shadow-sm"
+          >
+            {sections.map(({ id, title, icon: Icon }) => (
+              <Tabs.Trigger
+                key={id}
+                value={id}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-1.5 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[state=active]:bg-ink data-[state=active]:text-white sm:px-3.5"
+              >
+                {Icon && <Icon aria-hidden className="size-4" />}
+                {title}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+          {sections.map(({ id, content }) => (
+            <Tabs.Content
+              key={id}
+              value={id}
+              forceMount
+              hidden={!printing && active !== id}
+              data-plan-panel
+              className="min-w-0 rounded-lg"
+            >
+              {content}
+            </Tabs.Content>
+          ))}
+        </Tabs.Root>
       </div>
     </Shell>
   );

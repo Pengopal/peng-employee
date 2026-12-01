@@ -1,4 +1,5 @@
 import { useCallback, useId, useState } from 'react';
+import { ListOrdered, Wallet } from 'lucide-react';
 import type { Budget, CountryCode, Mode } from '@peng/shared';
 import { Segmented } from '@/components/Segmented.tsx';
 import { Turnstile } from '@/components/Turnstile.tsx';
@@ -18,6 +19,8 @@ const PERIODS = [
   { value: 'year', label: s3.perYear },
 ] as const;
 
+export type PlanOptions = { mode: Mode; amountText: string; period: Budget['period'] };
+
 /** "40,000" → 40000; anything that is not a usable amount → null. */
 export function parseAmount(text: string): number | null {
   const n = Number(text.replace(/[^\d.]/g, ''));
@@ -27,17 +30,17 @@ export function parseAmount(text: string): number | null {
 function ModeChoice({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
   const name = useId();
   const options = [
-    { value: 'ranked', title: s3.ranked, hint: s3.rankedHint },
-    { value: 'budget', title: s3.budget, hint: s3.budgetHint },
+    { value: 'ranked', title: s3.ranked, hint: s3.rankedHint, icon: ListOrdered },
+    { value: 'budget', title: s3.budget, hint: s3.budgetHint, icon: Wallet },
   ] as const;
   return (
-    <div role="radiogroup" aria-label={s3.modeLabel} className="grid gap-2 sm:grid-cols-2">
+    <div role="radiogroup" aria-label={s3.modeLabel} className="grid gap-3 sm:grid-cols-2">
       {options.map((o) => (
         <label
           key={o.value}
           className={cn(
-            'grid cursor-pointer gap-0.5 rounded-lg border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',
-            mode === o.value ? 'border-foreground/25 bg-secondary' : 'hover:bg-muted',
+            'grid cursor-pointer content-start gap-1 rounded-xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring sm:p-5',
+            mode === o.value ? 'border-primary bg-secondary/70' : 'hover:bg-muted',
           )}
         >
           <input
@@ -48,7 +51,16 @@ function ModeChoice({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => voi
             onChange={() => onChange(o.value)}
             className="sr-only"
           />
-          <span className="font-medium">{o.title}</span>
+          <span aria-hidden className="mb-2 flex items-center justify-between">
+            <o.icon className="size-5 text-primary" />
+            <span
+              className={cn(
+                'size-4 rounded-full border bg-card',
+                mode === o.value && 'border-[5px] border-primary',
+              )}
+            />
+          </span>
+          <span className="font-semibold">{o.title}</span>
           <span className="text-sm text-muted-foreground">{o.hint}</span>
         </label>
       ))}
@@ -62,6 +74,8 @@ function ModeChoice({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => voi
  */
 export function StepPlanForm({
   country,
+  options,
+  onOptionsChange,
   onSubmit,
   pending,
   progress,
@@ -69,6 +83,8 @@ export function StepPlanForm({
   attempt,
 }: {
   country: CountryCode;
+  options: PlanOptions;
+  onOptionsChange: (options: Partial<PlanOptions>) => void;
   onSubmit: (mode: Mode, budget: Budget | undefined, token: string) => void;
   pending: boolean;
   progress: string;
@@ -77,9 +93,7 @@ export function StepPlanForm({
   attempt: number;
 }) {
   const id = useId();
-  const [mode, setMode] = useState<Mode>('ranked');
-  const [amountText, setAmountText] = useState('');
-  const [period, setPeriod] = useState<Budget['period']>('year');
+  const { mode, amountText, period } = options;
   const [token, setToken] = useState<{ attempt: number; value: string } | null>(null);
   const [robotFailed, setRobotFailed] = useState(false);
 
@@ -115,10 +129,10 @@ export function StepPlanForm({
         submit();
       }}
     >
-      <ModeChoice mode={mode} onChange={setMode} />
+      <ModeChoice mode={mode} onChange={(mode) => onOptionsChange({ mode })} />
 
       {mode === 'budget' && (
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-wrap items-end gap-3 rounded-xl bg-canvas p-4">
           <div className="grid gap-2">
             <Label htmlFor={`${id}-amount`}>{s3.amount}</Label>
             <div className="relative">
@@ -133,13 +147,18 @@ export function StepPlanForm({
                 inputMode="decimal"
                 autoComplete="off"
                 value={amountText}
-                onChange={(e) => setAmountText(e.target.value)}
+                onChange={(e) => onOptionsChange({ amountText: e.target.value })}
                 className="w-44 pl-7"
                 data-numeric
               />
             </div>
           </div>
-          <Segmented label={s3.period} options={PERIODS} value={period} onChange={setPeriod} />
+          <Segmented
+            label={s3.period}
+            options={PERIODS}
+            value={period}
+            onChange={(period) => onOptionsChange({ period })}
+          />
         </div>
       )}
 
@@ -165,8 +184,4 @@ export function StepPlanForm({
       </StepActions>
     </form>
   );
-}
-
-export function StepPlanLocked() {
-  return <p className="text-sm text-muted-foreground">{s3.lockedHint}</p>;
 }

@@ -76,6 +76,7 @@ Vite+ is a project dev dependency. Without the global `vp` CLI, prefix commands 
 | Country data parsers                  | `scripts/packs/<country>/parse.ts`                                   |
 | Raw data files, URLs and licences     | `scripts/SOURCES.md`                                                 |
 | Security headers for the site         | `apps/web/public/_headers`                                           |
+| Web layout and screenshot workflow    | `apps/web/DESIGN.md`, `apps/web/README.md`                           |
 | Secrets inventory and rotation        | `docs/security.md`                                                   |
 | Cloudflare account, tokens, keys      | `docs/guides/cloudflare-setup.md`                                    |
 | Worker bindings and vars              | `apps/api/wrangler.jsonc`                                            |

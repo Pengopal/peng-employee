@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { SlidersHorizontal } from 'lucide-react';
 import {
   GUIDE_AREAS,
   SECTOR_GROUP_IDS,
@@ -50,7 +51,7 @@ function Filter<T extends string>({
         value={value ?? ANY}
         onValueChange={(v) => onChange(v === ANY ? undefined : (v as T))}
       >
-        <SelectTrigger id={id} className="w-full sm:w-64">
+        <SelectTrigger id={id} className="w-full">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -87,16 +88,25 @@ export function GuidesPage({
 
   return (
     <Shell>
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 pb-16 sm:px-6 sm:pt-10">
-        <div className="grid max-w-3xl gap-2">
-          <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.025em] text-balance">
+      <div className="border-b bg-background">
+        <div className="mx-auto grid max-w-6xl gap-2 px-4 py-8 sm:px-6 sm:py-9">
+          <h1 className="text-3xl leading-tight font-semibold tracking-[-0.04em] text-balance sm:text-4xl">
             {g.title}
           </h1>
-          <p className="text-pretty text-muted-foreground">{g.lead}</p>
-          <p className="text-[13px] text-muted-foreground">{g.note}</p>
+          <p className="max-w-2xl text-pretty text-muted-foreground">{g.lead}</p>
         </div>
+      </div>
 
-        <div role="group" aria-label={g.filters.label} className="flex flex-wrap gap-4">
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 py-5 sm:px-6 sm:py-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-7">
+        <div
+          role="group"
+          aria-label={g.filters.label}
+          className="grid gap-4 rounded-2xl border bg-card p-4 shadow-sm sm:grid-cols-2 sm:p-5 lg:sticky lg:top-6 lg:grid-cols-1"
+        >
+          <h2 className="flex items-center gap-2 font-semibold sm:col-span-2 lg:col-span-1">
+            <SlidersHorizontal aria-hidden className="size-4 text-primary" />
+            {g.filters.label}
+          </h2>
           <Filter
             label={g.filters.sector}
             value={sector}
@@ -123,7 +133,7 @@ export function GuidesPage({
           <ErrorNote error={guides.error} onRetry={() => void guides.refetch()} />
         ) : (
           <div className="grid gap-3">
-            <p role="status" className="text-sm text-muted-foreground">
+            <p role="status" className="text-sm font-semibold">
               {shown!.length === 0 ? g.none : g.count(shown!.length)}
             </p>
             <div className="grid gap-3 md:grid-cols-2">
@@ -131,6 +141,7 @@ export function GuidesPage({
                 <GuideCard key={guide.slug} guide={guide} why={null} />
               ))}
             </div>
+            <p className="text-sm text-muted-foreground">{g.note}</p>
           </div>
         )}
       </div>

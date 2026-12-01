@@ -23,16 +23,16 @@ export function StepIndustryChoice({
   const { top, alternatives } = match;
   return (
     <div className="grid gap-5">
-      <div className="grid gap-1">
+      <div className="grid gap-2 rounded-xl bg-canvas p-4">
         <p className="text-sm text-muted-foreground">{s2.basedOn}</p>
         <blockquote className="border-l-2 pl-3 text-sm break-words whitespace-pre-line">
           “{description}”
         </blockquote>
       </div>
 
-      <div className="grid gap-3 rounded-lg border p-4 sm:p-5">
-        <p className="text-sm text-muted-foreground">{s2.soundsLike}</p>
-        <p className="-mt-2 text-xl font-semibold tracking-[-0.015em]">{top.title}</p>
+      <div className="grid gap-3 rounded-xl border border-primary/25 bg-secondary/45 p-4 sm:p-5">
+        <p className="text-sm font-medium text-primary">{s2.soundsLike}</p>
+        <h3 className="-mt-2 text-xl font-semibold tracking-[-0.015em]">{top.title}</h3>
         <p className="text-[15px]">{top.plainSentence}</p>
         <Disclosure summary={s2.details}>
           <dl className="flex gap-2 text-muted-foreground">
@@ -42,9 +42,6 @@ export function StepIndustryChoice({
             </dd>
           </dl>
         </Disclosure>
-        <StepActions>
-          <Button onClick={() => onChoose(top)}>{s2.yes}</Button>
-        </StepActions>
       </div>
 
       {alternatives.length > 0 && (
@@ -67,16 +64,9 @@ export function StepIndustryChoice({
           </ul>
         </Disclosure>
       )}
+      <StepActions>
+        <Button onClick={() => onChoose(top)}>{s2.yes}</Button>
+      </StepActions>
     </div>
-  );
-}
-
-/** Step 2 once done. */
-export function StepIndustrySummary({ industry }: { industry: IndustryOption }) {
-  return (
-    <p className="text-sm">
-      <span className="text-muted-foreground">{s2.chosen}:</span>{' '}
-      <span className="font-medium">{industry.title}</span>
-    </p>
   );
 }

@@ -74,6 +74,7 @@ test('the plan suggests AI guides, and a guide links back to the plan', async ({
   await mockApi(page);
   await fillIntake(page);
   await makePlan(page);
+  await page.getByRole('tab', { name: en.plan.tabs.guides }).click();
   const section = page.getByRole('region', { name: en.guides.section });
   await expect(section.getByRole('article').first()).toBeVisible();
   expect(await section.getByRole('article').count()).toBeGreaterThanOrEqual(3);
@@ -83,6 +84,27 @@ test('the plan suggests AI guides, and a guide links back to the plan', async ({
   await page.getByRole('link', { name: en.guides.back }).click();
   await expect(page).toHaveURL(/\/plan\/p_e2e0x+$/);
   await expect(page.getByRole('heading', { level: 1, name: en.plan.title })).toBeVisible();
+});
+
+test('print includes every plan tab and restores closed details afterward', async ({ page }) => {
+  await mockApi(page);
+  await fillIntake(page);
+  await makePlan(page);
+  const details = page.getByRole('article', { name: 'Bakers' }).locator('details').last();
+  await expect(details).not.toHaveAttribute('open');
+  await expect(page.getByRole('heading', { name: en.plan.tiers.next })).toHaveCount(0);
+  await page.getByRole('tab', { name: en.plan.tabs.guides }).waitFor();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { name: en.plan.tiers.next })).toBeVisible();
+  await expect(page.getByRole('heading', { name: en.plan.tiers.grow })).toBeVisible();
+  await expect(page.getByRole('heading', { name: en.plan.costs.title })).toBeVisible();
+  await expect(page.getByRole('heading', { name: en.guides.section })).toBeVisible();
+  await expect(details).toHaveAttribute('open');
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(details).not.toHaveAttribute('open');
+  await expect(page.getByRole('heading', { name: en.plan.tiers.next })).toHaveCount(0);
 });
 
 test.describe('on a phone', () => {
@@ -118,15 +140,22 @@ test.describe('on a phone', () => {
     }
   }
 
-  test('mobile viewport 375 px completes the flow', async ({ page }) => {
-    await mockApi(page);
-    await fillIntake(page);
-    await makePlan(page);
-    await expect(page.getByRole('heading', { level: 1, name: en.plan.title })).toBeVisible();
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-    await expect(page.getByRole('button', { name: en.plan.share })).toBeInViewport();
-  });
+  for (const width of [375, 320]) {
+    test(`mobile viewport ${width} px completes the flow`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 812 });
+      await mockApi(page);
+      await fillIntake(page);
+      await makePlan(page);
+      await expect(page.getByRole('heading', { level: 1, name: en.plan.title })).toBeVisible();
+      await expect(page.getByRole('button', { name: en.plan.share })).toBeInViewport();
+      await expect(page.getByRole('button', { name: en.plan.print })).toBeInViewport();
+      await expect(page.getByRole('link', { name: en.app.startOver })).toBeInViewport();
+      await page.getByRole('tab', { name: en.plan.tabs.costs }).click();
+      await expect(page.getByRole('heading', { name: en.plan.costs.title })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
 });
