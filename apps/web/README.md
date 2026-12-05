@@ -9,6 +9,10 @@ The React app includes the landing page, the three-step intake, saved hiring pla
 - Money is formatted only by `src/format.ts`.
 - The only build-time variable allowed is `VITE_TURNSTILE_SITE_KEY`; `env-guard.ts` stops the build otherwise.
 - Security headers for the deployed site: `public/_headers`.
+- Search: `seo.ts` lists the public pages (home, `/guides` and every guide). At build, the `seo-pages` plugin in
+  `vite.config.ts` writes one HTML file per page with its own title, description and canonical link
+  (`guides.html`, `guides/<slug>.html`, served without a redirect), and `sitemap.xml`. `public/robots.txt` points
+  to it. Plans stay out: they are never listed, and `/plan/*` is `noindex`.
 - The intake lives in `src/pages/IntakePage.tsx` with one file per step in `src/pages/intake/`. The person check is
   `src/components/Turnstile.tsx`: it uses `VITE_TURNSTILE_SITE_KEY`, or Cloudflare's always-pass test key in `vp dev` only.
   There is one active step on every screen size. Desktop shows the whole progress rail, and phones show a compact progress bar.

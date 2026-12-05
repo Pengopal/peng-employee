@@ -1,8 +1,33 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus';
+import { defineConfig, lazyPlugins, loadEnv, type Plugin } from 'vite-plus';
 import { assertClientEnv } from './env-guard.ts';
+import { pageHtml, seoPages, sitemapXml } from './seo.ts';
+
+/** After the build: one HTML file per public page, each with its own head, and sitemap.xml (see seo.ts). */
+function seoPagesPlugin(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'seo-pages',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      const index = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const pages = seoPages();
+      for (const page of pages) {
+        const file = join(outDir, page.file);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, pageHtml(index, page));
+      }
+      writeFileSync(join(outDir, 'sitemap.xml'), sitemapXml(pages));
+    },
+  };
+}
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -29,6 +54,6 @@ export default defineConfig(({ mode }) => {
       options: { typeAware: true, typeCheck: true },
       jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     },
-    plugins: lazyPlugins(() => [react(), tailwindcss()]),
+    plugins: lazyPlugins(() => [react(), tailwindcss(), seoPagesPlugin()]),
   };
 });
